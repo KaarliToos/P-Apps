@@ -6658,7 +6658,7 @@ html.lyon .lyi{pointer-events:none}html.lyon .lyi .lytb{pointer-events:auto}
 /* ===== New Test : Agencer mes pages (réordonner / masquer les tuiles de chaque page, et le menu du bas) ===== */
 function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
 var KEY='protocol_layout_v1',Y,ON=false;
-function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19}if(Y._v<20){if(Y.dashb&&Y.dashb.order){var o=Y.dashb.order.filter(function(k){return k!=='#dbx'}),j=o.indexOf('d2card');o.splice(j<0?o.length:j+1,0,'#dbx');Y.dashb.order=o;if(Y.dashb.hid)delete Y.dashb.hid['#dbx']}Y._v=20;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
+function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19}if(Y._v<20){if(Y.dashb&&Y.dashb.order){var o=Y.dashb.order.filter(function(k){return k!=='#dbx'}),j=o.indexOf('d2card');o.splice(j<0?o.length:j+1,0,'#dbx');Y.dashb.order=o;if(Y.dashb.hid)delete Y.dashb.hid['#dbx']}Y._v=20}if(Y._v<21){if(Y.dashb&&Y.dashb.order){var o2=Y.dashb.order.filter(function(k){return k!=='#dbx'&&k!=='@d4org:'&&k!=='#lcx'}),j2=o2.indexOf('d2card');if(j2<0)j2=o2.length-1;o2.splice(j2+1,0,'@d4org:');var j3=o2.indexOf('#d2_state');o2.splice(j3<0?j2+2:j3+1,0,'#lcx');Y.dashb.order=o2;if(Y.dashb.hid){delete Y.dashb.hid['#lcx'];delete Y.dashb.hid['@d4org:']}}Y._v=21;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
 function pkey(){return (S.tab||'')+(S.sub?'/'+S.sub:'')}
 function box(){var v=document.querySelector('#main .view');if(!v)return null;var c=v;for(var i=0;i<4;i++){var k=[].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')});if(k.length===1&&k[0].children.length>1)c=k[0];else break}return c}
@@ -6668,7 +6668,7 @@ function ikey(e,i,seen){var cls=(e.className||'').toString().split(/\s+/).filter
  if(e.id)k='#'+e.id;else if(e.getAttribute('data-a'))k='@'+e.getAttribute('data-a')+':'+(e.getAttribute('data-v')||'');else if(dist)k=dist;else{var d=e.querySelector('[data-a]');k=(cls[0]||e.tagName.toLowerCase())+(d?'>'+d.getAttribute('data-a')+':'+(d.getAttribute('data-v')||''):'')}
  var n=k,j=2;while(seen[n])n=k+'~'+(j++);seen[n]=1;return n}
 function name(e){var h=e.querySelector('h1,h2,h3,b,strong')||e;return (h.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||'…'}
-var DEF={dashb:{order:['d2top','dsep','say','d2card','#dbx','#d2_state','#d2_tl','#d2_pri','#d2_todo','@d4org:'],rest:'hide',hid:{}}};
+var DEF={dashb:{order:['d2top','dsep','say','d2card','@d4org:','#d2_state','#lcx','#d2_tl','#d2_pri','#d2_todo'],rest:'hide',hid:{}}};
 function items(c){var seen={};return [].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'}).map(function(e,i){var k=ikey(e,i,seen);e.setAttribute('data-ly',k);return e})}
 function apply(){load();var c=box();if(!c)return;var its=items(c);var P=Y[pkey()];if(P&&P.order&&P.order.length){var pos={};P.order.forEach(function(k,i){pos[k]=i});var known=its.filter(function(e){return pos[e.getAttribute('data-ly')]!=null}).sort(function(a,b){return pos[a.getAttribute('data-ly')]-pos[b.getAttribute('data-ly')]});var res=[],ki=0;its.forEach(function(e){res.push(pos[e.getAttribute('data-ly')]!=null?known[ki++]:e)});var last=null;res.forEach(function(e){if(last){if(last.nextSibling!==e)c.insertBefore(e,last.nextSibling)}else if(c.firstElementChild!==e&&!(c.firstElementChild&&c.firstElementChild.classList.contains('back')))c.insertBefore(e,c.firstElementChild);last=e})}
  if(!P&&DEF[pkey()]){var D=DEF[pkey()],first=D.order.map(function(k){return its.filter(function(e){return e.getAttribute('data-ly')===k})[0]}).filter(Boolean),rest=its.filter(function(e){return first.indexOf(e)<0}),last2=null;first.concat(rest).forEach(function(e){if(last2){if(last2.nextSibling!==e)c.insertBefore(e,last2.nextSibling)}else{var f0=[].filter.call(c.children,function(x){return !x.classList.contains('back')})[0];if(f0!==e)c.insertBefore(e,f0)}last2=e})}
@@ -7241,6 +7241,446 @@ ACT.dbxown=function(){try{localStorage.setItem(DK,'own')}catch(e){}render();if(A
 ['lyshow','lyhide','lyup','lydn','lyreset'].forEach(function(a){var o=ACT[a];if(o)ACT[a]=function(){var r=o.apply(this,arguments);try{if(cur()&&cur()!=='own')localStorage.setItem(DK,'own')}catch(e){}return r}});
 var oSh=window.sheet;window.sheet=function(){var si=document.getElementById('sheetin');if(si)si.classList.remove('rtis');return oSh.apply(this,arguments)};
 window.V20={R:R,PRE:PRE,per:per};
+})();
+</script>
+<style>
+/* ===== v21 ===== */
+/* étoile du séparateur → petit anneau arc-en-ciel qui tourne */
+#main .dsep span{font-size:0!important;width:18px;height:18px;flex:0 0 18px;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--ol);background:radial-gradient(circle,var(--bg) 0 3px,transparent 3.5px),conic-gradient(#ff4fa0,#ffb100,#ffe14d,#4fd18b,#3aa8ff,#8458e0,#ff4fa0);animation:lgspin 5s linear infinite;color:transparent}
+@media (prefers-reduced-motion:reduce){#main .dsep span{animation:none}}
+/* bulle de Lumi plus jolie */
+#main [data-ly=say].say,#main .view>.say{align-items:center}
+#main .say .bub{position:relative;background:var(--card)!important;border:2.5px solid var(--ol)!important;border-radius:22px!important;box-shadow:0 4px 0 var(--ol)!important;padding:12px 14px!important}
+#main .say .bub::before{content:'';position:absolute;left:-11px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--card);border-left:2.5px solid var(--ol);border-bottom:2.5px solid var(--ol);transform:rotate(45deg);border-radius:0 0 0 5px}
+#main .say .bub::after{display:none!important}
+#main .say .bub p{margin:0;display:flex;flex-direction:column;gap:6px;font:500 15px/1.4 var(--font)}
+#main .say .bub p>b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font:700 18px/1.25 var(--font)}
+#main .say .bub .ph{font:600 14.5px/1.35 var(--font);color:var(--soft,#5b5680)}
+#main .say .wxchip{height:28px;padding:0 10px;border-radius:14px;border:2px solid var(--ol);background:#E3ECFF;font:700 13px var(--font);color:#19163D}
+#main .say .tipbtn{align-self:flex-start;height:34px;padding:0 14px;border-radius:17px;border:2px solid var(--ol);background:#FFDA43;font:700 13.5px var(--font);color:#19163D;box-shadow:0 2px 0 var(--ol)}
+/* anneaux : i et panneau alignés sur la même ligne */
+#main .d2card .dh{padding-right:0!important;display:flex!important;align-items:center;gap:8px}
+#main .d2card .dh>b{flex:1 1 auto;min-width:0}
+#main .d2card .dhr{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+#main .d2card .dhr .d2pan,#main .d2card .dhr .dinf2{position:static!important;width:32px!important;height:32px!important;margin:0!important;top:auto!important;right:auto!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:11px!important;box-shadow:0 2px 0 var(--ol)!important}
+#main .d2card .dhr .dinf2{border-radius:50%!important}
+#main .d2rings li>button:first-child span{font-size:15px!important;line-height:1.2!important}
+/* Modifier mon dashboard */
+#main button[data-a=d4org]{display:flex!important;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 14px!important;border-radius:20px!important;border:2.5px solid var(--ol)!important;background:linear-gradient(100deg,#FFE1EE,#E7DEFF 55%,#DCEBFF)!important;box-shadow:0 4px 0 var(--ol)!important;color:#19163D!important;text-align:left;font-family:var(--font)}
+#main button[data-a=d4org] .mdic{width:40px;height:40px;flex:0 0 auto;border-radius:13px;border:2px solid var(--ol);background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+#main button[data-a=d4org] .mdtx{flex:1;min-width:0;display:flex;flex-direction:column}
+#main button[data-a=d4org] .mdtx b{font:700 16px var(--font)}#main button[data-a=d4org] .mdtx small{font:600 12.5px var(--font);color:#4a4470}
+#main button[data-a=d4org] .mdgo{font:800 22px var(--font);font-style:normal}
+.mdnote{margin:0;font:500 14px/1.4 var(--font);color:var(--soft,#5b5680)}
+.mdh{display:block;margin-top:6px;font:700 15px var(--font)}
+.mdl{display:flex;flex-direction:column;gap:6px}
+.mdi{display:flex;align-items:center;gap:6px;min-height:46px;padding:4px 6px 4px 12px;border-radius:14px;border:2px solid var(--ol);background:var(--card)}
+.mdi .nm{flex:1;min-width:0;font:700 14.5px var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdi button{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:2px solid var(--ol);background:var(--bg);font:700 13px var(--font);color:var(--ink);padding:0}
+.mdi button:disabled{opacity:.3}.mdi button.rm{background:#FFE1E1;color:#c0303f}
+.mda{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border-radius:14px;border:2px dashed var(--ol);background:transparent;font:700 14.5px var(--font);color:var(--ink);text-align:left}
+.mda .nm{flex:1}.mda i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#7EE0A8;border:2px solid var(--ol);display:flex;align-items:center;justify-content:center;color:#19163D}
+.mdp{display:flex;flex-wrap:wrap;gap:6px}
+.mdp button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--ol);background:color-mix(in srgb,var(--dc) 25%,var(--card));font:700 13.5px var(--font);color:var(--ink)}
+.mdp button.on{background:var(--dc);color:#19163D;box-shadow:0 2px 0 var(--ol)}
+/* Lumi te conseille */
+#main .lcx{background:linear-gradient(160deg,#EDE4FF,#F7E9FF 55%,var(--card))!important;border-color:var(--ol)}
+html[data-theme=dark] #main .lcx,html:not([data-theme=light]) #main .lcx{background:linear-gradient(160deg,color-mix(in srgb,#8E7CF0 35%,var(--card)),var(--card))!important}
+.lcx .dh b{color:#5b3fd1}html[data-theme=dark] .lcx .dh b{color:#cbbcff}
+.lcnext{border:0;background:none;padding:0;font:700 14px var(--font);color:#5b3fd1;text-decoration:underline;text-underline-offset:3px}
+.lctip{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--ol)}
+.lce{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:#E7DEFF;border:2px solid var(--ol);display:flex;align-items:center;justify-content:center;font-size:22px}
+.lctx{display:flex;flex-direction:column;gap:6px;font:700 16px/1.35 var(--font);color:var(--ink)}
+.lctag{align-self:flex-start;font-style:normal;font:700 12px var(--font);padding:3px 9px;border-radius:10px;background:var(--tb);color:#19163D;border:1.5px solid var(--tc)}
+.lcq{margin:10px 0 6px;font:600 14px var(--font);color:var(--soft,#5b5680)}
+.lcm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lcm button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border-radius:18px;border:2.5px solid var(--ol);background:#8E7CF0;color:#fff;box-shadow:0 4px 0 var(--ol);font-family:var(--font)}
+.lcm button:nth-child(2){background:#6F5BE0}.lcm button:nth-child(3){background:#5b3fd1}
+.lcm b{font:800 24px/1 var(--font)}.lcm small{font:700 12px var(--font)}
+.lcmins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lcmins button{min-height:42px;border-radius:14px;border:2.5px solid var(--ol);background:#EDE4FF;font:700 15px var(--font);color:#19163D}
+.lcmins button.on{background:#6F5BE0;color:#fff;box-shadow:0 3px 0 var(--ol)}
+.lcdoms{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.lcdoms::-webkit-scrollbar{display:none}
+.lcdoms button{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:18px;border:2px solid var(--ol);background:var(--card);font:700 13px var(--font);color:var(--ink)}
+.lcdoms button.on{background:var(--tc,#19163D);color:#fff}
+.lcch{border:2.5px solid var(--ol);border-radius:20px;padding:14px;background:linear-gradient(170deg,var(--tb),var(--card) 70%);box-shadow:0 4px 0 var(--ol);color:#19163D}
+html[data-theme=dark] .lcch,html:not([data-theme=light]) .lcch{background:var(--card);color:var(--ink)}
+.lch{display:flex;align-items:center;gap:12px}.lch>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.lch b{font:700 18px var(--font)}
+.lce2{width:50px;height:50px;flex:0 0 auto;border-radius:16px;border:2.5px solid var(--ol);background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.lcref{width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:2.5px solid var(--ol);background:var(--tc);font-size:19px;box-shadow:0 3px 0 var(--ol)}
+.lcwhy{margin:10px 0 8px;font:500 14px/1.45 var(--font)}
+.lcch ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lcch li{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.75);font:700 14.5px var(--font)}
+html[data-theme=dark] .lcch li{background:color-mix(in srgb,var(--tc) 15%,var(--card))}
+.lcch li span{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--tc);color:#fff;display:flex;align-items:center;justify-content:center;font:800 13px var(--font)}
+.lcok{min-height:50px;border-radius:16px;border:2.5px solid var(--ol);background:#2FB58C;color:#fff;font:700 16px var(--font);box-shadow:0 4px 0 var(--ol)}
+.lcok.done{background:#d6f5e8;color:#19163D}
+.lctodo{min-height:46px;border-radius:16px;border:2.5px dashed var(--ol);background:transparent;font:700 14.5px var(--font);color:var(--ink)}
+/* Shop : Lumi au-dessus */
+#main .say.shsay{margin-top:4px}
+/* Roue : accueil Lumi */
+.whero{position:relative;display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+.whero .wlm{flex:0 0 auto;width:86px}.whero .wlm .lm,.whero .wlm svg{width:86px;height:auto}
+.wbub{position:relative;flex:1;min-width:0;background:var(--card);border:2.5px solid var(--ol);border-radius:22px;box-shadow:0 4px 0 var(--ol);padding:12px 14px}
+.wbub::before{content:'';position:absolute;left:-11px;top:42%;width:18px;height:18px;background:var(--card);border-left:2.5px solid var(--ol);border-bottom:2.5px solid var(--ol);transform:rotate(45deg);border-radius:0 0 0 5px}
+.wbub .w1{display:block;font:700 25px/1.05 var(--font);background:linear-gradient(90deg,#ff4fa0,#ffb100,#4fd18b,#3aa8ff,#8458e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wbub .w2{display:block;font:700 17px/1.2 var(--font);color:var(--ink);margin-top:2px}
+.wbub p{margin:6px 0 0;font:600 14px/1.38 var(--font);color:var(--soft,#4a4470);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wq{position:absolute;top:-4px;right:-2px;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ol);background:#FFDA43;font:800 15px var(--font);color:#19163D;box-shadow:0 2px 0 var(--ol)}
+.awt2{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.awt2 button{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 14px;border-radius:20px;border:2.5px solid var(--ol);background:linear-gradient(100deg,var(--wb),var(--card) 90%);box-shadow:0 4px 0 var(--ol);text-align:left;font-family:var(--font);color:var(--ink)}
+html[data-theme=dark] .awt2 button,html:not([data-theme=light]) .awt2 button{background:linear-gradient(100deg,color-mix(in srgb,var(--wc) 35%,var(--card)),var(--card) 90%)}
+.awt2 .wi{width:46px;height:46px;flex:0 0 auto;border-radius:14px;border:2.5px solid var(--ol);background:var(--wc);display:flex;align-items:center;justify-content:center}
+.awt2 .wi svg{width:34px;height:34px}
+.awt2 .wt{flex:1;display:flex;flex-direction:column}.awt2 .wt b{font:700 16.5px var(--font)}.awt2 .wt small{font:600 13px var(--font);color:var(--soft,#5b5680)}
+.awt2 i{font:800 22px var(--font);font-style:normal}
+#sheetin.wsheet{background:linear-gradient(var(--wb) 0,var(--wb) 70px,var(--bg) 220px)!important}
+html[data-theme=dark] #sheetin.wsheet,html:not([data-theme=light]) #sheetin.wsheet{background:linear-gradient(color-mix(in srgb,var(--wc) 30%,var(--bg)) 0,var(--bg) 220px)!important}
+.wsay{display:flex;align-items:center;gap:10px}.wsay>.lm,.wsay>svg{flex:0 0 auto;width:78px}.wsay.sm>.lm,.wsay.sm>svg{width:60px}
+.wsay .wbub p{-webkit-line-clamp:4}
+.wst{display:flex;flex-direction:column;gap:8px}
+.wsi{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:16px;border:2px solid var(--ol);background:var(--card)}
+.wsi .n{width:32px;height:32px;flex:0 0 auto;border-radius:50%;background:var(--wc);color:#fff;border:2px solid var(--ol);display:flex;align-items:center;justify-content:center;font:800 15px var(--font)}
+.wsi div{display:flex;flex-direction:column;gap:2px}.wsi b{font:700 15.5px var(--font)}.wsi small{font:500 13.5px/1.4 var(--font);color:var(--soft,#5b5680)}
+.wdoms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wdoms span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid var(--ol);font-size:22px;color:#19163D}
+.wdoms small{font:700 12px var(--font)}
+.wnote{margin:0;font:600 13px/1.4 var(--font);color:var(--soft,#5b5680);text-align:center}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wbtns button{min-height:50px;border-radius:16px;border:2.5px solid var(--ol);font:700 15px var(--font);color:#19163D;box-shadow:0 4px 0 var(--ol)}
+.wbtns .s{background:var(--card);color:var(--ink)}.wbtns .p{background:#FFDA43}
+/* Boîte à outils V2 */
+.tbsay{margin-bottom:6px}
+.tbhero{background:linear-gradient(150deg,#F1E8FF,#FFF6D8)!important;padding:16px!important}
+html[data-theme=dark] .tbhero,html:not([data-theme=light]) .tbhero{background:linear-gradient(150deg,color-mix(in srgb,#8E7CF0 25%,var(--card)),color-mix(in srgb,#FFD84D 15%,var(--card)))!important}
+.tbtop{display:flex;align-items:center;gap:14px}
+.tbr{position:relative;width:104px;height:104px;flex:0 0 auto}.tbr svg{width:104px;height:104px}
+.tbr span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.tbr b{font:800 24px/1 var(--font)}.tbr small{font:700 11.5px var(--font);color:var(--soft,#5b5680)}
+.tbt h2{margin:0;font:800 23px/1.1 var(--font)}.tbt p{margin:6px 0 0;font:600 13.5px/1.35 var(--font);color:var(--soft,#4a4470)}
+.tbst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tbst div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);text-align:center;padding:4px}
+.tbst b{font:800 19px var(--font)}.tbst small{font:700 11.5px/1.2 var(--font);color:var(--soft,#5b5680)}
+.tbq{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:12px;border-radius:20px;border:2.5px solid var(--ol);background:linear-gradient(100deg,#DCEBFF,var(--card));box-shadow:0 4px 0 var(--ol);text-align:left;font-family:var(--font);color:var(--ink)}
+.tqi{width:58px;height:58px;flex:0 0 auto;border-radius:18px;border:2.5px solid var(--ol);background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;transform:rotate(-4deg)}
+.tqt{flex:1;min-width:0;display:flex;flex-direction:column}.tqt small{font:800 11.5px/1.25 var(--font);letter-spacing:.04em;text-transform:uppercase;color:#7a4fe0}.tqt b{font:800 18px var(--font)}.tqt span{font:600 13px var(--font);color:var(--soft,#5b5680)}
+.tbq em{font-style:normal;padding:10px 14px;border-radius:14px;background:#19163D;color:#fff;font:800 14px var(--font)}
+.tbf{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.tbf::-webkit-scrollbar{display:none}
+.tbf button{flex:0 0 auto;min-height:42px;padding:0 14px;border-radius:21px;border:2.5px solid var(--ol);background:var(--card);font:700 14px var(--font);color:var(--ink);box-shadow:0 2px 0 var(--ol)}
+.tbf button.on{background:#F1E8FF;color:#19163D}
+.tbg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;padding-top:10px}
+.tbc{position:relative;border-radius:22px;border:2.5px solid var(--ol);background:linear-gradient(180deg,var(--tc),var(--card) 55%);box-shadow:0 4px 0 var(--ol)}
+.tbc.td{outline:4px solid color-mix(in srgb,#7EE0A8 60%,transparent);outline-offset:2px}
+.tbnew{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);padding:3px 12px;border-radius:10px;border:2px solid var(--ol);background:#FF7FB0;color:#fff;font:800 12px var(--font);text-transform:uppercase;letter-spacing:.04em;z-index:2}
+.tblv{position:absolute;top:10px;left:10px;padding:2px 8px;border-radius:10px;border:2px solid var(--ol);background:#fff;font:700 12px var(--font);color:#19163D;z-index:1}
+.tbi{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ol);background:#fff;font:800 14px Georgia,serif;color:#19163D;z-index:1}
+.tbm{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:44px 10px 12px;border:0;background:none;font-family:var(--font);color:var(--ink)}
+.tbic{width:66px;height:66px;border-radius:50%;border:2.5px solid var(--ol);background:#fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--tc) 70%,transparent);display:flex;align-items:center;justify-content:center;font-size:30px}
+.tbm b{margin-top:6px;font:800 16.5px/1.15 var(--font);text-align:center}
+.tbcat{font:700 12px var(--font);padding:2px 10px;border-radius:12px;border:2px solid var(--ol);background:#fff;color:#19163D}
+.tbs{display:flex;gap:1px;font-size:15px;color:#e0dceb}.tbs i{font-style:normal}.tbs i.on{color:#FFC21A;text-shadow:0 0 1px #b8860b}
+.tbp{width:100%;height:9px;border-radius:5px;border:2px solid var(--ol);background:#fff;overflow:hidden}.tbp u{display:block;height:100%;background:linear-gradient(90deg,#FF7FB0,#FFD84D,#7EE0A8);text-decoration:none}
+.tbm small{font:600 12px/1.25 var(--font);color:var(--soft,#5b5680);text-align:center}
+.tbip{margin:0;font:600 15px/1.45 var(--font)}.tbip.s{font-size:13.5px;color:var(--soft,#5b5680)}
+.tbil{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:16px;border:2px solid var(--ol);background:var(--tc);color:#19163D}.tbil b{font:800 16px var(--font)}.tbil small{font:600 13px var(--font)}
+.wtg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wtg button{height:56px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);font-size:24px;filter:grayscale(1);opacity:.45}
+.wtg button.on{background:#DCEBFF;filter:none;opacity:1}
+.wtc{margin:0;text-align:center;font:600 15px var(--font)}.wtc b{font:800 20px var(--font)}
+.wtgoal{display:flex;align-items:center;justify-content:center;gap:10px;font:700 15px var(--font)}
+.wtgoal button{width:40px;height:40px;border-radius:12px;border:2px solid var(--ol);background:var(--card);font:800 18px var(--font);color:var(--ink)}
+/* mode sombre */
+#main .say .bub p,#main .say .bub p>b{color:var(--ink)!important}
+html[data-theme=dark] #main button[data-a=d4org],html:not([data-theme=light]) #main button[data-a=d4org]{background:linear-gradient(100deg,color-mix(in srgb,#FF7FB0 32%,var(--card)),color-mix(in srgb,#8E7CF0 32%,var(--card)) 60%,color-mix(in srgb,#5AA9FF 25%,var(--card)))!important;color:var(--ink)!important}
+html[data-theme=dark] #main button[data-a=d4org] .mdtx small,html:not([data-theme=light]) #main button[data-a=d4org] .mdtx small{color:var(--soft,#bdb6dd)}
+html[data-theme=dark] #main button[data-a=d4org] .mdic,html:not([data-theme=light]) #main button[data-a=d4org] .mdic{background:var(--card)}
+</style>
+<script>
+(function(){
+/* ===== New Test v21 · A : accueil (Modifier mon dashboard, anneaux alignés, bulle Lumi) ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LK='protocol_layout_v1',DK='protocol_dbx_v1',FIX=['d2top','dsep','say','d2card','@d4org:'];
+var NM={'#d2_state':['🌡️','Mon état du jour','My day check'],'#lcx':['💜','Lumi te conseille','Lumi\'s advice'],'#d2_tl':['🕒','Ma timeline du jour','Today timeline'],'#d2_pri':['🚀','Mes 3 priorités','My 3 priorities'],'#d2_todo':['📝','Ma to-do','My to-do'],'#d2_rt':['🌤️','Ma routine','My routine'],'#dx_card':['🌱','Mes piliers','My pillars'],'#pp_card':['🗺️','Mon parcours','My path'],'@dlink:pomo':['⏱️','Pomodoro','Pomodoro'],'#d2_quests':['⚔️','Quêtes du jour','Daily quests'],'evc':['📈','Mon évolution','My progress'],'#d33_hb':['🌱','Mes mini-habitudes','My mini-habits'],'#d8_gd':['🌳','Le jardin de Lumi','Lumi\'s garden'],'card':['📅','Ma semaine','My week'],'sec':['🔗','Raccourcis','Shortcuts'],'@dlink:wheel':['🎡','Ma roue de la vie','My wheel of life'],'@dlink:uy':['🔓','UNLOCK You','UNLOCK You'],'@drem:':['🔔','Mes rappels','My reminders']};
+var SKIP=['card>dtip:','#dbx'];
+var PRE=[['eq','⚖️','Équilibre','Balance','#FFDA43',['#d2_state','#lcx','#d2_tl','#d2_pri','#d2_todo']],
+ ['pro','🚀','Productivité','Productivity','#5AA9FF',['#d2_pri','#d2_todo','#d2_tl','@dlink:pomo','#d2_quests']],
+ ['rt','🌤️','Routines','Routines','#F2A33A',['#d2_rt','#d2_tl','#d33_hb','#lcx','#d2_pri']],
+ ['sleep','😴','Sommeil','Sleep','#7E6BE8',['#d2_rt','#d2_tl','#d2_state','#lcx','#d8_gd']],
+ ['body','🏃','Forme','Fitness','#2FB58C',['#dx_card','#d2_rt','evc','#d2_quests']],
+ ['mind','🧠','Mental','Mind','#FF7FB0',['#d2_state','#lcx','#d33_hb','@dlink:wheel','#d8_gd']]];
+function getY(){var Y;try{Y=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){Y={}}return Y}
+function domKeys(){return [].map.call(document.querySelectorAll('#main .view [data-ly]'),function(e){return e.getAttribute('data-ly')})}
+function state(){var Y=getY(),P=Y.dashb||{},all=domKeys(),ord=(P.order||[]).slice(),hid=P.hid||{};
+ all.forEach(function(k){if(ord.indexOf(k)<0)ord.push(k)});
+ var mov=ord.filter(function(k){return all.indexOf(k)>=0&&FIX.indexOf(k)<0&&SKIP.indexOf(k)<0});
+ return {on:mov.filter(function(k){return !hid[k]}),off:mov.filter(function(k){return hid[k]})}}
+function write(on){var Y=getY(),all=domKeys(),order=FIX.concat(on),hid={};all.forEach(function(k){if(order.indexOf(k)<0){order.push(k);hid[k]=1}});Y.dashb={order:order,hid:hid};Y._v=Math.max(Y._v||0,21);try{localStorage.setItem(LK,JSON.stringify(Y))}catch(e){}}
+function nm(k){var x=NM[k];if(x)return x[0]+' '+L(x[1],x[2]);var e=document.querySelector('#main [data-ly="'+k.replace(/"/g,'\\"')+'"]'),b=e&&e.querySelector('b,h2,h3,strong');return b?b.textContent.trim().slice(0,30):k}
+function mark(v){try{localStorage.setItem(DK,v)}catch(e){}}
+function cur(){try{return localStorage.getItem(DK)||''}catch(e){return ''}}
+function edSheet(){var st=state(),c=cur();
+ sheet(shx('✏️ '+L('Modifier mon dashboard','Edit my dashboard','Dashboard szerkesztése'))+
+  '<p class="mdnote">'+L('Ajoute, enlève ou déplace tes tuiles. Ton accueil, à ta façon.','Add, remove or move your tiles. Your home, your way.','Add hozzá, vedd ki vagy mozgasd a csempéket.')+'</p>'+
+  '<b class="mdh">'+L('Sur mon accueil','On my home','A főoldalamon')+' · '+st.on.length+'</b><div class="mdl">'+st.on.map(function(k,i){return '<div class="mdi"><span class="nm">'+esc(nm(k))+'</span><button type="button" data-a="mdmv" data-v="'+i+':-1"'+(i===0?' disabled':'')+' aria-label="↑">▲</button><button type="button" data-a="mdmv" data-v="'+i+':1"'+(i===st.on.length-1?' disabled':'')+' aria-label="↓">▼</button><button type="button" class="rm" data-a="mdrm" data-v="'+esc(k)+'" aria-label="'+L('Enlever','Remove','Eltávolít')+'">✕</button></div>'}).join('')+'</div>'+
+  (st.off.length?'<b class="mdh">'+L('À ajouter','To add','Hozzáadható')+'</b><div class="mdl add">'+st.off.map(function(k){return '<button type="button" class="mda" data-a="mdadd" data-v="'+esc(k)+'"><span class="nm">'+esc(nm(k))+'</span><i>＋</i></button>'}).join('')+'</div>':'')+
+  '<b class="mdh">'+L('Idées de styles','Style ideas','Stílusötletek')+'</b><p class="mdnote">'+L('Un point de départ : tu peux tout modifier ensuite.','A starting point: you can change everything after.','Kiindulópont: utána mindent módosíthatsz.')+'</p><div class="mdp">'+PRE.map(function(x){return '<button type="button" class="'+(c===x[0]?'on':'')+'" style="--dc:'+x[4]+'" data-a="mdpre" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+L(x[2],x[3])+'</button>'}).join('')+'</div>');
+ var s=document.getElementById('sheet');if(s)s.classList.add('mid')}
+ACT.d4org=function(){edSheet()};ACT.dbxown=ACT.d4org;
+ACT.mdmv=function(v){var p=v.split(':'),i=+p[0],j=i+(+p[1]),on=state().on;if(j<0||j>=on.length)return;var t=on[i];on[i]=on[j];on[j]=t;write(on);mark('own');render();edSheet()};
+ACT.mdrm=function(k){write(state().on.filter(function(x){return x!==k}));mark('own');render();edSheet()};
+ACT.mdadd=function(k){var on=state().on;if(on.indexOf(k)<0)on.push(k);write(on);mark('own');render();edSheet();toast('＋ '+nm(k))};
+ACT.mdpre=function(k){var x=PRE.filter(function(y){return y[0]===k})[0];if(!x)return;var all=domKeys();write(x[5].filter(function(q){return all.indexOf(q)>=0}));mark(k);render();edSheet();toast(x[1]+' '+L(x[2],x[3]))};
+ACT.dbxset=ACT.mdpre;
+/* rendu de l'accueil */
+var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments);
+ h=h.replace(/<div class="card dbx" id="dbx">[\s\S]*?<\/button><\/div><\/div>/,'');
+ var m=h.match(/<button type="button" class="dinfo dinf2"[^>]*>i<\/button>/);
+ if(m){h=h.replace(m[0],'');h=h.replace(/(<button type="button" class="d2pan"[^>]*>[\s\S]*?<\/svg><\/button>)/,'<span class="dhr">$1'+m[0]+'</span>')}
+ h=h.replace(/(<button[^>]*data-a="d4org"[^>]*>)[\s\S]*?(<\/button>)/,'$1<span class="mdic">✏️</span><span class="mdtx"><b>'+L('Modifier mon dashboard','Edit my dashboard','Dashboard szerkesztése')+'</b><small>'+L('Ajouter, enlever, déplacer tes tuiles','Add, remove, move your tiles','Csempék hozzáadása, mozgatása')+'</small></span><i class="mdgo">›</i>$2');
+ return h};
+window.V21A={state:state,nm:nm,PRE:PRE};
+})();
+</script>
+<script>
+(function(){
+/* ===== New Test v21 · B : Lumi te conseille (60 conseils) + défis 2 / 5 / 10 minutes ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+var DOM={sleep:['😴','Sommeil','Sleep','#7E6BE8','#E7DEFF'],food:['🍎','Nutrition','Nutrition','#2FB58C','#D6F5E8'],move:['🏃','Corps','Body','#F2A33A','#FFF0C9'],mind:['🧠','Mental','Mind','#FF7FB0','#FFE1EE'],rout:['🚀','Routine','Routine','#5AA9FF','#DCEBFF']};
+/* 60 conseils : [domaine, emoji, FR, EN] */
+var TIPS=[
+['food','💧','Un grand verre d\'eau au réveil.','A big glass of water when you wake up.'],
+['food','🥗','Remplis la moitié de ton assiette de légumes.','Fill half your plate with vegetables.'],
+['food','🍳','Mets des protéines au petit-déjeuner : tu tiens plus longtemps.','Add protein at breakfast: you stay full longer.'],
+['food','📵','Mange sans écran : tu sens mieux quand tu as assez mangé.','Eat without screens: you notice when you\'ve had enough.'],
+['food','🐢','Pose ta fourchette entre deux bouchées.','Put your fork down between bites.'],
+['food','🍎','Garde un fruit visible sur la table : tu le prendras plus souvent.','Keep fruit in sight: you\'ll grab it more often.'],
+['food','🥜','Prépare un en-cas simple pour éviter le grignotage au hasard.','Prepare a simple snack to avoid random nibbling.'],
+['food','🧂','Goûte avant de saler.','Taste before you add salt.'],
+['food','🥤','Remplace une boisson sucrée par de l\'eau pétillante.','Swap one sugary drink for sparkling water.'],
+['food','🍽️','Une assiette plus petite aide à manger à sa faim, sans excès.','A smaller plate helps you eat enough, not too much.'],
+['food','🛒','Fais ta liste de courses avant d\'avoir faim.','Write your shopping list before you\'re hungry.'],
+['food','🫖','Une tisane le soir remplace bien un dessert.','An evening herbal tea is a nice dessert swap.'],
+['sleep','🛏️','Couche-toi à la même heure, même le week-end.','Go to bed at the same time, even on weekends.'],
+['sleep','📵','Pas d\'écran 30 min avant de dormir.','No screens 30 min before sleep.'],
+['sleep','☀️','5 minutes de lumière du jour le matin aident à mieux dormir le soir.','5 minutes of morning daylight help you sleep better at night.'],
+['sleep','☕','Dernier café avant 14 h.','Last coffee before 2 pm.'],
+['sleep','🌡️','Une chambre fraîche aide à s\'endormir.','A cool bedroom helps you fall asleep.'],
+['sleep','📖','Lis quelques pages papier avant de dormir.','Read a few paper pages before bed.'],
+['sleep','📝','Note tes pensées avant de dormir pour vider ta tête.','Jot down your thoughts before bed to clear your mind.'],
+['sleep','💡','Baisse les lumières une heure avant le lit.','Dim the lights an hour before bed.'],
+['sleep','😴','Une sieste ? Moins de 20 minutes, avant 15 h.','A nap? Under 20 minutes, before 3 pm.'],
+['sleep','🔕','Laisse ton téléphone hors de la chambre.','Keep your phone out of the bedroom.'],
+['sleep','🛁','Une douche chaude le soir aide le corps à se détendre.','A warm evening shower helps your body relax.'],
+['sleep','⏰','Ne repousse pas le réveil : lève-toi à la première sonnerie.','Don\'t snooze: get up at the first alarm.'],
+['move','🚶','10 minutes de marche après un repas.','A 10-minute walk after a meal.'],
+['move','🪜','Prends les escaliers : ce sont des mini-séances de sport.','Take the stairs: they\'re mini workouts.'],
+['move','🧍','Lève-toi toutes les heures, même 1 minute.','Stand up every hour, even for 1 minute.'],
+['move','🙆','Étire ta nuque et tes épaules entre deux tâches.','Stretch your neck and shoulders between tasks.'],
+['move','🏋️','10 squats pendant que l\'eau chauffe.','10 squats while the kettle boils.'],
+['move','📞','Marche pendant tes appels.','Walk during your phone calls.'],
+['move','🎵','Danse sur une chanson : 3 minutes de cardio joyeux.','Dance to one song: 3 minutes of happy cardio.'],
+['move','🚲','Fais un trajet court à pied ou à vélo.','Make one short trip on foot or by bike.'],
+['move','🧘','Fais 5 respirations profondes en t\'étirant vers le haut.','Take 5 deep breaths while stretching up.'],
+['move','🦵','Monte sur la pointe des pieds 20 fois.','Do 20 calf raises.'],
+['move','🧱','Gainage 30 secondes : petit effort, grand effet.','A 30-second plank: small effort, big effect.'],
+['move','👟','Prépare tes baskets la veille.','Lay out your sneakers the night before.'],
+['mind','🫁','Double inspiration par le nez, longue expiration : ça calme vite.','Double inhale through the nose, long exhale: it calms fast.'],
+['mind','🙏','Écris une chose pour laquelle tu es reconnaissant.','Write one thing you\'re grateful for.'],
+['mind','😮‍💨','Desserre la mâchoire et baisse les épaules.','Unclench your jaw and drop your shoulders.'],
+['mind','💬','Fais un vrai compliment à quelqu\'un aujourd\'hui.','Give someone a genuine compliment today.'],
+['mind','🌳','Passe quelques minutes dehors, sans téléphone.','Spend a few minutes outside, without your phone.'],
+['mind','📓','Écris 2 minutes tout ce qui te passe par la tête.','Write whatever is on your mind for 2 minutes.'],
+['mind','🎧','Écoute une chanson qui te fait du bien, sans rien faire d\'autre.','Listen to a song you love, doing nothing else.'],
+['mind','🤝','Envoie un message à quelqu\'un que tu aimes.','Text someone you love.'],
+['mind','☕','Savoure la première gorgée de ta boisson, lentement.','Savour the first sip of your drink, slowly.'],
+['mind','🧊','Stressé ? Passe tes mains sous l\'eau fraîche.','Stressed? Run cool water over your hands.'],
+['mind','🎯','Pense à une chose qui va bien se passer aujourd\'hui.','Picture one thing that will go well today.'],
+['mind','🔇','Coupe les notifications pendant une heure.','Mute notifications for an hour.'],
+['rout','✅','Commence par la tâche la plus importante.','Start with the most important task.'],
+['rout','⏱️','Une tâche de moins de 2 minutes ? Fais-la tout de suite.','A task under 2 minutes? Do it now.'],
+['rout','🍅','25 minutes de focus, 5 minutes de pause.','25 minutes of focus, 5 minutes of break.'],
+['rout','🛏️','Fais ton lit : première victoire de la journée.','Make your bed: first win of the day.'],
+['rout','📋','Choisis tes 3 priorités avant d\'ouvrir tes messages.','Pick your 3 priorities before opening messages.'],
+['rout','🔗','Accroche une nouvelle habitude à une habitude existante.','Attach a new habit to an existing one.'],
+['rout','🧹','5 minutes de rangement le soir, matin plus léger.','5 minutes of tidying at night, a lighter morning.'],
+['rout','🗓️','Prépare la journée de demain la veille au soir.','Plan tomorrow the evening before.'],
+['rout','📵','Pas de téléphone pendant les 20 premières minutes de la journée.','No phone for the first 20 minutes of the day.'],
+['rout','🎉','Félicite-toi après chaque petite victoire.','Celebrate after every small win.'],
+['rout','📏','Rends l\'habitude ridiculement petite pour ne jamais la sauter.','Make the habit ridiculously small so you never skip it.'],
+['rout','🔁','Rate un jour ? Reprends le lendemain, sans culpabiliser.','Missed a day? Restart the next day, no guilt.']];
+/* défis : [id, minutes, domaine, emoji, titre FR, titre EN, pourquoi FR, pourquoi EN, étapes [[FR,EN],…]] */
+var CH=[
+['b1',2,'mind','🫁','Le soupir qui calme','The calming sigh','Deux inspirations par le nez puis une longue expiration : un des moyens les plus rapides de faire baisser le stress.','Two inhales through the nose then a long exhale: one of the fastest ways to lower stress.',[['Inspire par le nez','Inhale through the nose'],['Inspire encore un peu','Inhale a little more'],['Expire longuement par la bouche','Exhale slowly through the mouth'],['Recommence 5 fois','Repeat 5 times']]],
+['b2',2,'mind','📓','Vider sa tête','Brain dump','Écrire ce qui te tracasse libère de la place dans ta tête.','Writing down what bothers you frees up space in your mind.',[['Prends une feuille','Grab a sheet of paper'],['Écris tout ce qui te passe par la tête','Write whatever crosses your mind'],['Entoure 1 chose à faire','Circle 1 thing to do']]],
+['b3',2,'move','🦵','Mini-séance express','Express mini workout','De courtes pauses actives dans la journée améliorent la forme, même sans salle de sport.','Short active breaks during the day improve fitness, even without a gym.',[['10 squats','10 squats'],['20 montées sur pointes','20 calf raises'],['30 s de gainage','30 s plank']]],
+['b4',2,'food','💧','Pause hydratation','Hydration break','Boire régulièrement aide la concentration et l\'énergie.','Drinking regularly supports focus and energy.',[['Remplis un grand verre d\'eau','Fill a big glass of water'],['Bois-le lentement','Drink it slowly'],['Pose une bouteille sur ton bureau','Put a bottle on your desk']]],
+['b5',2,'rout','✅','La règle des 2 minutes','The 2-minute rule','Ce qui prend moins de 2 minutes, fais-le maintenant : ta liste s\'allège.','If it takes under 2 minutes, do it now: your list gets lighter.',[['Choisis une mini-tâche','Pick a tiny task'],['Fais-la tout de suite','Do it right away'],['Coche-la 🎉','Tick it off 🎉']]],
+['b6',2,'sleep','☀️','Lumière du matin','Morning light','La lumière du jour règle ton horloge interne et prépare un meilleur sommeil.','Daylight sets your body clock and prepares better sleep.',[['Ouvre les rideaux','Open the curtains'],['Regarde dehors 2 minutes','Look outside for 2 minutes'],['Respire calmement','Breathe calmly']]],
+['b7',2,'mind','🙏','Une gratitude','One gratitude','Noter ce qui va bien aide le cerveau à repérer le positif.','Noting what goes well trains your brain to spot the positive.',[['Pense à ta journée','Think about your day'],['Écris 1 chose qui t\'a fait du bien','Write 1 thing that felt good'],['Relis-la en souriant','Read it back with a smile']]],
+['b8',2,'move','🙆','Dénouer le dos','Back release','Bouger les épaules et la nuque soulage les tensions du travail assis.','Moving shoulders and neck eases tension from sitting.',[['5 rotations d\'épaules','5 shoulder rolls'],['Penche la tête à droite puis à gauche','Tilt your head right then left'],['Étire les bras vers le haut','Stretch your arms up']]],
+['c1',5,'move','🪜','Escaliers énergie','Stair energy','Quelques étages montés vite comptent comme une vraie mini-séance pour le cœur.','A few flights climbed briskly count as a real mini workout for your heart.',[['Monte 2 étages d\'un bon pas','Climb 2 floors briskly'],['Redescends tranquillement','Walk back down calmly'],['Recommence 2 fois','Repeat twice']]],
+['c2',5,'mind','🧘','Mini-méditation','Mini meditation','Quelques minutes de pleine conscience par jour suffisent pour réduire le stress.','A few minutes of mindfulness a day are enough to reduce stress.',[['Assieds-toi, ferme les yeux','Sit down, close your eyes'],['Compte 10 respirations','Count 10 breaths'],['Si ton esprit part, reviens au souffle','If your mind wanders, return to the breath'],['Recommence jusqu\'à 5 min','Repeat until 5 min']]],
+['c3',5,'rout','📋','Plan express','Express plan','Savoir quoi faire en premier évite de s\'éparpiller toute la journée.','Knowing what comes first stops you scattering all day.',[['Écris tout ce que tu dois faire','Write everything you need to do'],['Choisis tes 3 priorités','Pick your 3 priorities'],['Bloque un créneau pour la première','Block a slot for the first one']]],
+['c4',5,'food','🍎','Collation maline','Smart snack','Un en-cas prévu évite les envies soudaines de sucre.','A planned snack prevents sudden sugar cravings.',[['Prends un fruit ou une poignée de noix','Grab a fruit or a handful of nuts'],['Mange-le assis, sans écran','Eat it seated, no screen'],['Bois un verre d\'eau','Drink a glass of water']]],
+['c5',5,'sleep','🌙','Préparer la nuit','Prepare the night','Signaler au corps que la journée se termine aide à s\'endormir.','Telling your body the day is ending helps you fall asleep.',[['Baisse les lumières','Dim the lights'],['Mets ton téléphone en charge hors de la chambre','Charge your phone outside the bedroom'],['Note demain : 1 priorité','Note 1 priority for tomorrow']]],
+['c6',5,'mind','🤝','Lien du jour','Today\'s connection','Les relations sont un des piliers du bien-être.','Relationships are one of the pillars of well-being.',[['Pense à quelqu\'un qui compte','Think of someone who matters'],['Envoie-lui un message sincère','Send them a sincere message'],['Ou appelle-le 3 minutes','Or call them for 3 minutes']]],
+['c7',5,'move','🎵','Danse libre','Free dance','Bouger en musique booste l\'humeur et l\'énergie.','Moving to music boosts mood and energy.',[['Mets une chanson que tu aimes','Play a song you love'],['Bouge comme tu veux','Move however you like'],['Termine par 3 grandes respirations','Finish with 3 big breaths']]],
+['c8',5,'rout','🧹','Reset du bureau','Desk reset','Un espace rangé aide l\'esprit à se concentrer.','A tidy space helps your mind focus.',[['Jette ce qui traîne','Throw away the clutter'],['Range 5 objets','Put away 5 things'],['Garde une seule tâche devant toi','Keep only one task in front of you']]],
+['d1',10,'move','🚶','Marche digestive','Digestive walk','Marcher après un repas aide à digérer et évite le coup de barre.','Walking after a meal aids digestion and prevents the slump.',[['Sors marcher 10 minutes','Go for a 10-minute walk'],['Garde un bon rythme','Keep a good pace'],['Regarde autour de toi, pas ton écran','Look around, not at your screen']]],
+['d2',10,'rout','🍅','Un Pomodoro court','A short Pomodoro','Un temps court de concentration totale fait avancer plus qu\'une heure dispersée.','A short burst of full focus does more than an hour of scattered work.',[['Choisis UNE tâche','Pick ONE task'],['Coupe les notifications','Mute notifications'],['Travaille 10 minutes sans t\'arrêter','Work 10 minutes without stopping'],['Note où tu en es','Note where you stopped']]],
+['d3',10,'food','🥗','Repas conscient','Mindful meal','Manger lentement aide à sentir la satiété.','Eating slowly helps you feel full.',[['Assieds-toi sans écran','Sit down without screens'],['Pose ta fourchette entre les bouchées','Put your fork down between bites'],['Arrête-toi quand tu n\'as plus faim','Stop when you\'re no longer hungry']]],
+['d4',10,'sleep','📖','Rituel du soir','Evening ritual','Un rituel calme et régulier prépare un sommeil plus profond.','A calm, regular ritual prepares deeper sleep.',[['Douche chaude ou étirements doux','Warm shower or gentle stretching'],['Lis quelques pages papier','Read a few paper pages'],['Au lit à ton heure habituelle','In bed at your usual time']]],
+['d5',10,'move','🤸','Circuit maison','Home circuit','Une séance courte et intense améliore le cardio en peu de temps.','A short intense session improves fitness in little time.',[['1 min de sautillements','1 min of jumping jacks'],['1 min de squats','1 min of squats'],['1 min de pompes (genoux ok)','1 min of push-ups (knees ok)'],['1 min de repos · recommence 2 fois','1 min rest · repeat twice']]],
+['d6',10,'mind','🌳','Pause nature','Nature break','Quelques minutes dans la nature font baisser le stress.','A few minutes in nature lower stress.',[['Sors dehors, sans téléphone','Go outside, no phone'],['Observe 5 choses autour de toi','Notice 5 things around you'],['Respire lentement','Breathe slowly']]],
+['d7',10,'rout','🗓️','Préparer demain','Plan tomorrow','Préparer la veille, c\'est un matin sans stress.','Preparing the night before means a stress-free morning.',[['Regarde ton agenda de demain','Check tomorrow\'s calendar'],['Choisis la priorité n°1','Pick priority #1'],['Prépare tes affaires','Get your things ready']]],
+['d8',10,'mind','📓','Journal du soir','Evening journal','Revoir sa journée transforme l\'expérience en progrès.','Reviewing your day turns experience into progress.',[['Écris 3 victoires du jour','Write 3 wins of the day'],['1 chose à améliorer','1 thing to improve'],['1 intention pour demain','1 intention for tomorrow']]]];
+var DKEY='protocol_lcx_v1',V;
+function load(){try{V=JSON.parse(localStorage.getItem(DKEY)||'null')}catch(e){V=null}if(!V||typeof V!=='object')V={};V.k=V.k|0;V.done=V.done||{}}
+function sv(){try{localStorage.setItem(DKEY,JSON.stringify(V))}catch(e){}}
+function dayIdx(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
+function tip(){load();return TIPS[(dayIdx()+V.k)%TIPS.length]}
+function tag(d){var x=DOM[d];return '<i class="lctag" style="--tc:'+x[3]+';--tb:'+x[4]+'">'+x[0]+' '+L(x[1],x[2])+'</i>'}
+function card(){var t=tip();return '<div class="card lcx" id="lcx"><div class="dh"><b>💜 '+L('Lumi te conseille','Lumi\'s advice','Lumi tanácsa')+'</b><button type="button" class="lcnext" data-a="lcnext">'+L('Autre conseil','Another tip','Másik tanács')+' ›</button></div>'+
+ '<div class="lctip"><span class="lce">'+t[1]+'</span><span class="lctx">'+esc(L(t[2],t[3]))+tag(t[0])+'</span></div>'+
+ '<p class="lcq">'+L('Tu as un peu de temps ? Lumi te propose un défi :','Got a moment? Lumi has a challenge for you:','Van egy kis időd? Lumi kihívást ad:')+'</p><div class="lcm">'+[2,5,10].map(function(m){return '<button type="button" data-a="lcgo" data-v="'+m+'"><b>'+m+'</b><small>min</small></button>'}).join('')+'</div></div>'}
+var oD=PAGES.dashb;PAGES.dashb=function(){return oD.apply(this,arguments)+card()};
+ACT.lcnext=function(){load();V.k++;sv();render()};
+var C=null;
+function list(){return CH.filter(function(c){return c[1]===C.m&&(C.d==='all'||c[2]===C.d)})}
+function chSheet(){var Ls=list();if(!Ls.length){C.d='all';Ls=list()}var c=Ls[C.k%Ls.length],x=DOM[c[2]],done=V.done[td()+':'+c[0]];
+ sheet(shx('⏱️ '+L('Défi de '+C.m+' minutes',C.m+'-minute challenge',C.m+' perces kihívás'))+
+  '<div class="lcmins">'+[2,5,10].map(function(m){return '<button type="button" class="'+(m===C.m?'on':'')+'" data-a="lcmin" data-v="'+m+'">'+m+' min</button>'}).join('')+'</div>'+
+  '<div class="lcdoms"><button type="button" class="'+(C.d==='all'?'on':'')+'" data-a="lcdom" data-v="all">✨ '+L('Tout','All','Mind')+'</button>'+Object.keys(DOM).map(function(k){var y=DOM[k];return '<button type="button" class="'+(C.d===k?'on':'')+'" style="--tc:'+y[3]+'" data-a="lcdom" data-v="'+k+'">'+y[0]+' '+L(y[1],y[2])+'</button>'}).join('')+'</div>'+
+  '<div class="lcch" style="--tc:'+x[3]+';--tb:'+x[4]+'"><div class="lch"><span class="lce2">'+c[3]+'</span><div><b>'+esc(L(c[4],c[5]))+'</b>'+tag(c[2])+'</div><button type="button" class="lcref" data-a="lcref" aria-label="'+L('Un autre','Another','Másik')+'">🔄</button></div>'+
+  '<p class="lcwhy"><b>'+L('Pourquoi ? ','Why? ','Miért? ')+'</b>'+esc(L(c[6],c[7]))+'</p><ol>'+c[8].map(function(s,i){return '<li><span>'+(i+1)+'</span>'+esc(L(s[0],s[1]))+'</li>'}).join('')+'</ol></div>'+
+  '<button type="button" class="lcok'+(done?' done':'')+'" data-a="lcdone"'+(done?' disabled':'')+'>'+(done?'✓ '+L('Fait aujourd\'hui','Done today','Ma kész'):'✅ '+L('C\'est fait !','Done!','Kész!'))+'</button>'+
+  '<button type="button" class="lctodo" data-a="lctodo">📝 '+L('Ajouter à ma to-do','Add to my to-do','Teendőkhöz')+'</button>');
+ var s=document.getElementById('sheet');if(s)s.classList.add('mid')}
+ACT.lcgo=function(m){load();C={m:+m||2,d:'all',k:Math.floor(Math.random()*20)};chSheet()};
+ACT.lcmin=function(m){C.m=+m;C.k=0;chSheet()};
+ACT.lcdom=function(d){C.d=d;C.k=0;chSheet()};
+ACT.lcref=function(){C.k++;chSheet()};
+function curC(){var Ls=list();return Ls[C.k%Ls.length]}
+ACT.lcdone=function(){if(!C)return;var c=curC(),k=td()+':'+c[0];load();if(V.done[k])return;V.done[k]=1;var keys=Object.keys(V.done);if(keys.length>200)keys.slice(0,keys.length-200).forEach(function(z){delete V.done[z]});sv();
+ var gx=0;try{var g=(window.UNI||PROTO.UNI).grant('revision','lc:'+k,'life');gx=g&&!g.dup?(g.xp||0):0}catch(e){}
+ chSheet();toast('🎉 '+L('Bravo !','Nice!','Szép!')+(gx?' +'+gx+' XP':''))};
+ACT.lctodo=function(){if(!C)return;var c=curC(),x=DOM[c[2]],D2=PROTO.DASH2;if(!D2)return;D2.todo=D2.todo||[];var t=L(c[4],c[5])+' ('+C.m+' min)';if(D2.todo.some(function(y){return y.t===t&&!y.done})){toast(L('Déjà dans ta to-do','Already in your to-do','Már a listán'));return}
+ D2.todo.unshift({id:'t'+Date.now().toString(36),t:t.slice(0,80),done:false,d:c[2],e:c[3],c:x[3],bg:x[4]});try{localStorage.setItem('protocol_dash2_v1',JSON.stringify(D2))}catch(e){}shClose();C=null;render();toast('📝 '+L('Ajouté à ma to-do','Added to my to-do','Hozzáadva'))};
+window.V21B={TIPS:TIPS,CH:CH};
+})();
+</script>
+<script>
+(function(){
+/* ===== New Test v21 · C : Shop (Lumi en haut), Roue (accueil Lumi + règles colorées), Ma boîte à outils V2 ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function lm(m){try{return lumi(m||'happy')}catch(e){return ''}}
+/* ---------- Shop : Lumi au-dessus, plus de titre « Shop » ---------- */
+var oS=PAGES.shop;if(oS)PAGES.shop=function(){var h=oS.apply(this,arguments);
+ h=h.replace(/<h1 class="sh1"[^>]*>[\s\S]*?<\/h1>/,'');
+ var m=h.match(/<div class="say"[^>]*>[\s\S]*?<\/div><\/div>/),i=h.indexOf('<div class="shtabs"');
+ if(m&&i>=0&&h.indexOf(m[0])>i){h=h.replace(m[0],'');i=h.indexOf('<div class="shtabs"');h=h.slice(0,i)+m[0].replace('class="say"','class="say shsay"')+h.slice(i)}
+ return h};
+/* ---------- Roue de la vie ---------- */
+var IC={rules:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="6" fill="#fff" stroke="#19163D" stroke-width="3"/><path d="M16 17h16M16 25h16M16 33h10" stroke="#F2A33A" stroke-width="3.4" stroke-linecap="round"/></svg>',
+ how:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="#fff" stroke="#19163D" stroke-width="3"/><path d="M24 14v10l7 5" stroke="#5AA9FF" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="24" cy="24" r="3" fill="#19163D"/></svg>',
+ up:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22" stroke="#19163D" stroke-width="3.4" stroke-linecap="round"/><path d="M24 26c-9 0-13-6-13-13 8 0 13 4 13 13z" fill="#7EE0A8" stroke="#19163D" stroke-width="3" stroke-linejoin="round"/><path d="M24 22c0-8 5-13 14-13 0 8-5 13-14 13z" fill="#2FB58C" stroke="#19163D" stroke-width="3" stroke-linejoin="round"/></svg>'};
+var CARDS=[['rules','#FFE9A8','#F2A33A',['Les règles','The rules','A szabályok'],['Simples et bienveillantes','Simple and kind','Egyszerű és kedves']],
+ ['how','#D7E8FF','#5AA9FF',['Comment ça marche','How it works','Hogyan működik'],['Ta roue en 4 étapes','Your wheel in 4 steps','4 lépésben']],
+ ['up','#D6F5E8','#2FB58C',['Faire grandir ta roue','Grow your wheel','Növeld a kereked'],['Points, niveaux, profil','Points, levels, profile','Pontok, szintek, profil']]];
+var oW=PAGES.wheel;if(oW)PAGES.wheel=function(){var h=oW.apply(this,arguments);
+ var hero='<div class="whero"><div class="wlm">'+lm('happy')+'</div><div class="wbub"><b class="w1">'+L('Bienvenue','Welcome','Üdv')+'</b><b class="w2">'+L('dans ta roue de la vie','to your wheel of life','az életkerekedben')+'</b><p>'+L('6 domaines de ta vie, notés de 0 à 10. Pas de bonne ou de mauvaise note : c\'est ton point de départ.','6 areas of your life, rated 0 to 10. No good or bad score: it\'s your starting point.','Életed 6 területe 0-tól 10-ig. Nincs jó vagy rossz pont: ez a kiindulópontod.')+'</p></div><button type="button" class="wq" data-a="awr" data-v="welcome" aria-label="?">?</button></div>';
+ if(/<div class="r3h">[\s\S]*?<\/button><\/div>/.test(h))h=h.replace(/<div class="r3h">[\s\S]*?<\/button><\/div>/,hero);else h=hero+h;
+ var cards='<div class="awt2">'+CARDS.map(function(c){return '<button type="button" data-a="awr" data-v="'+c[0]+'" style="--wb:'+c[1]+';--wc:'+c[2]+'"><span class="wi">'+IC[c[0]]+'</span><span class="wt"><b>'+L(c[3][0],c[3][1],c[3][2])+'</b><small>'+L(c[4][0],c[4][1],c[4][2])+'</small></span><i>›</i></button>'}).join('')+'</div>';
+ h=h.replace(/<div class="awt">[\s\S]*?<\/button><\/div>/,cards);
+ return h};
+function steps(color,arr){return '<div class="wst">'+arr.map(function(s,i){return '<div class="wsi" style="--wc:'+color+'"><span class="n">'+(i+1)+'</span><div><b>'+s[0]+'</b>'+(s[1]?'<small>'+s[1]+'</small>':'')+'</div></div>'}).join('')+'</div>'}
+function wsh(kind){var c=CARDS.filter(function(x){return x[0]===kind})[0],h='';
+ if(kind==='welcome'){h='<div class="wsay">'+lm('happy')+'<div class="wbub"><b class="w1">'+L('Bienvenue','Welcome','Üdv')+'</b><b class="w2">'+L('dans ta roue de la vie','to your wheel of life','az életkerekedben')+'</b><p>'+L('Ta roue montre 6 domaines de ta vie. Tu te notes de 0 à 10, sans jugement.','Your wheel shows 6 areas of your life. Rate yourself 0 to 10, no judgement.','A kereked 6 életterületet mutat. 0-tól 10-ig értékeled magad.')+'</p></div></div>'+
+  '<div class="wdoms">'+[['🌙','#E7DEFF'],['⚡','#FFF0C9'],['🧠','#FFE1EE'],['🏃','#FFE5D0'],['🍎','#D6F5E8'],['🗓️','#DCEBFF']].map(function(d,i){return '<span style="background:'+d[1]+'">'+d[0]+'<small>'+L(['Sommeil','Énergie','Mental','Mouvement','Nutrition','Routines'][i],['Sleep','Energy','Mind','Movement','Nutrition','Routines'][i])+'</small></span>'}).join('')+'</div>'+
+  '<p class="wnote">'+L('Un jeu et un repère personnel, rien de médical.','A game and a personal guide, nothing medical.','Játék és iránytű, semmi orvosi.')+'</p>'+
+  '<div class="wbtns"><button type="button" class="s" data-a="awr" data-v="rules">'+L('Les règles','The rules','Szabályok')+'</button><button type="button" class="p" data-a="awok">'+L('C\'est parti','Let\'s go','Indulás')+' 🚀</button></div>';
+  sheet(shx('🌈 '+L('Ta roue de la vie','Your wheel of life','Életkereked'))+h)}
+ else{
+  var T={rules:[[L('Note chaque domaine honnêtement','Rate each area honestly','Értékelj őszintén'),L('De 0 à 10, selon ton ressenti du moment.','0 to 10, based on how you feel now.','0-tól 10-ig, ahogy most érzed.')],[L('Pas de bonne ou de mauvaise note','No good or bad score','Nincs jó vagy rossz pont'),L('C\'est ton point de départ, pas un jugement.','It\'s your starting point, not a judgement.','Ez a kiindulópontod, nem ítélet.')],[L('Refais ta roue quand tu veux','Redo your wheel anytime','Bármikor újrakezdheted'),L('Elle évolue avec toi.','It changes with you.','Veled együtt változik.')],[L('Un domaine à la fois','One area at a time','Egyszerre egy terület'),L('Les petites actions font les grands changements.','Small actions make big changes.','Kis lépések, nagy változások.')]],
+   how:[[L('Découverte rapide','Quick discovery','Gyors felfedezés'),L('1 question par domaine, environ 2 minutes.','1 question per area, about 2 minutes.','Területenként 1 kérdés, kb. 2 perc.')],[L('Ta roue se dessine','Your wheel takes shape','Kirajzolódik a kereked'),L('Chaque réponse colore un domaine.','Each answer colours an area.','Minden válasz kiszínez egy területet.')],[L('Approfondis','Go deeper','Mélyülj el'),L('4 questions par domaine pour plus de précision.','4 questions per area for more precision.','Területenként 4 kérdés.')],[L('Lumi te guide','Lumi guides you','Lumi vezet'),L('Une action simple, adaptée à chaque domaine.','One simple action for each area.','Egy egyszerű lépés minden területre.')]],
+   up:[[L('Gagne des points de roue','Earn wheel points','Gyűjts kerékpontot'),L('Chaque réponse et chaque action compte.','Every answer and action counts.','Minden válasz és lépés számít.')],[L('Monte de niveau','Level up','Lépj szintet'),L('100 points = 1 niveau : Graine, Pousse, Élan, Équilibre, Harmonie, Maîtrise.','100 points = 1 level: Seed, Sprout, Momentum, Balance, Harmony, Mastery.','100 pont = 1 szint.')],[L('Complète ton profil','Complete your profile','Töltsd ki a profilod'),L('Âge, taille, sommeil… chaque info te donne des points.','Age, height, sleep… each detail gives you points.','Minden adat pontot ad.')],[L('Utilise les outils','Use the tools','Használd az eszközöket'),L('Sommeil, stress, métabolisme… et vois ta roue grandir.','Sleep, stress, metabolism… and watch your wheel grow.','És nézd, ahogy nő a kereked.')]]}[kind];
+  if(!T){return}
+  h='<div class="wsay sm">'+lm(kind==='up'?'celebrating':'happy')+'<div class="wbub"><p>'+{rules:L('Pas de pression : ici, tout est bienveillant.','No pressure: everything here is kind.','Semmi nyomás.'),how:L('Voici comment ta roue prend vie.','Here\'s how your wheel comes to life.','Így kel életre a kereked.'),up:L('Ta roue grandit avec toi et avec ton profil.','Your wheel grows with you and your profile.','A kereked veled és a profiloddal nő.')}[kind]+'</p></div></div>'+steps(c[2],T);
+  if(kind==='rules')h+='<p class="wnote">'+L('Rien de médical : en cas de souci de santé, parle à un professionnel.','Nothing medical: for health concerns, talk to a professional.','Semmi orvosi: fordulj szakemberhez.')+'</p>';
+  if(kind==='up')h+='<div class="wbtns"><button type="button" class="s" data-a="wprof">👤 '+L('Mon profil','My profile','Profilom')+'</button><button type="button" class="p" data-a="wevo">📈 '+L('Mon évolution','My progress','Fejlődésem')+'</button></div>';
+  sheet(shx(L(c[3][0],c[3][1],c[3][2])));var si=document.getElementById('sheetin');if(si){si.insertAdjacentHTML('beforeend',h);si.classList.add('wsheet');si.style.setProperty('--wb',c[1]);si.style.setProperty('--wc',c[2])}}
+ var s=document.getElementById('sheet');if(s)s.classList.add('mid')}
+ACT.awr=function(v){wsh(v)};
+ACT.wprof=function(){shClose();S.sub=null;ACT.tab('prof')};
+ACT.wevo=function(){shClose();if(ACT.pwheel)ACT.pwheel();};
+var oSh=window.sheet;window.sheet=function(h){var si=document.getElementById('sheetin');if(si){si.classList.remove('wsheet');si.style.removeProperty('--wb');si.style.removeProperty('--wc')}
+ if(typeof h==='string'&&h.indexOf('data-a="awok"')>=0&&h.indexOf('wsay')<0){var r=oSh.apply(this,arguments);wsh('welcome');return r}
+ return oSh.apply(this,arguments)};
+/* ---------- Ma boîte à outils V2 ---------- */
+var CAT={move:['💪','Corps','Body','#FFE5D0'],food:['🥗','Nutrition','Nutrition','#D6F5E8'],sleep:['🌙','Sommeil','Sleep','#E7DEFF'],mind:['🧠','Mental','Mind','#FFE1EE'],rout:['🚀','Routine','Routine','#DCEBFF']};
+var TL=[['water','💧','food',['Hydratation','Hydration'],['Ta cible, tes verres, ton suivi.','Your target, your glasses, your tracking.']],
+ ['imc','📏','move',['IMC','BMI'],['Un repère simple de corpulence.','A simple body-size guide.']],
+ ['metab','🔥','food',['Métabolisme','Metabolism'],['Ton énergie au repos et par jour.','Your energy at rest and per day.']],
+ ['goal','🎯','food',['Calories & objectif','Calories & goal'],['Perdre, maintenir ou prendre.','Lose, maintain or gain.']],
+ ['bed','🌙','sleep',['Heure de coucher','Bedtime'],['Selon ton heure de réveil.','Based on your wake-up time.']],
+ ['chrono','⏰','sleep',['Chronotype','Chronotype'],['Plutôt matin ou plutôt soir ?','Morning or evening person?']],
+ ['stress','🧠','mind',['Test de stress','Stress test'],['4 questions, 1 minute.','4 questions, 1 minute.']],
+ ['ci','⚡','mind',['Check-in 30 s','30-second check-in'],['Humeur, énergie, sommeil.','Mood, energy, sleep.']],
+ ['player','🎮','rout',['Profil de joueur','Player profile'],['Comment tu avances le mieux.','How you progress best.']],
+ ['pomo','⏱️','rout',['Pomodoro','Pomodoro'],['Focus, pauses et rappels.','Focus, breaks and reminders.']],
+ ['fast','⏳','food',['Fasting','Fasting'],['Apprendre, suivre, ajuster.','Learn, track, adjust.']],
+ ['evo','📈','move',['Évolution','Progress'],['Poids, mesures, photos.','Weight, measures, photos.']]];
+var LV=[1,3,7,14,30],TK='protocol_tbx_v1',TB;
+function tload(){try{TB=JSON.parse(localStorage.getItem(TK)||'null')}catch(e){TB=null}if(!TB||typeof TB!=='object')TB={};TB.u=TB.u||{};TB.f=TB.f||'all'}
+function tsv(){try{localStorage.setItem(TK,JSON.stringify(TB))}catch(e){}}
+function use(k){tload();var a=TB.u[k]||(TB.u[k]=[]),t=td();if(a.indexOf(t)<0){a.push(t);if(a.length>60)a.splice(0,a.length-60);tsv();return true}return false}
+function days(k){tload();return (TB.u[k]||[]).length}
+function lvl(k){var n=days(k),l=0;LV.forEach(function(x){if(n>=x)l++});return l}
+function today(k){tload();return (TB.u[k]||[]).indexOf(td())>=0}
+var MAP={pcalc:{sleep:'bed',chrono:'chrono',stress:'stress',player:'player'},mstart:{imc:'imc',metab:'metab',goal:'goal','':'metab'},sub:{pomo:'pomo',fasting:'fast',evo:'evo'}};
+['pcalc','mstart','sub'].forEach(function(a){var o=ACT[a];if(!o)return;ACT[a]=function(v){var k=MAP[a][v==null?'':v];if(k)use(k);return o.apply(this,arguments)}});
+var oCi=ACT.dci;if(oCi)ACT.dci=function(){use('ci');return oCi.apply(this,arguments)};
+var OPEN={water:function(){wtSheet()},imc:function(){ACT.mstart('imc')},metab:function(){ACT.mstart('metab')},goal:function(){ACT.mstart('goal')},bed:function(){ACT.pcalc('sleep')},chrono:function(){ACT.pcalc('chrono')},stress:function(){ACT.pcalc('stress')},ci:function(){ACT.dci('')},player:function(){ACT.pcalc('player')},pomo:function(){ACT.sub('pomo')},fast:function(){ACT.sub('fasting')},evo:function(){ACT.sub('evo')}};
+function T(k){return TL.filter(function(x){return x[0]===k})[0]}
+function stars(l){var s='';for(var i=0;i<5;i++)s+='<i class="'+(i<l?'on':'')+'">★</i>';return s}
+function ring(p){var r=40,c=2*Math.PI*r;return '<svg viewBox="0 0 100 100" class="tbring" aria-hidden="true"><defs><linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7FB0"/><stop offset=".5" stop-color="#FFD84D"/><stop offset="1" stop-color="#7EE0A8"/></linearGradient></defs><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="#e6e1ee" stroke-width="11"/>'+(p>0?'<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="url(#tbg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(c*p).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)"/>':'')+'</svg>'}
+PAGES.tbx2=function(){tload();var f=TB.f,list=TL.filter(function(t){return f==='all'||t[2]===f}),disc=TL.filter(function(t){return days(t[0])>0}).length,st=TL.reduce(function(a,t){return a+lvl(t[0])},0),tot=TL.length*5,used=TL.filter(function(t){return today(t[0])}).length,pc=st/tot;
+ var q=TL.filter(function(t){return !days(t[0])})[0],qn=!!q;if(!q)q=TL.slice().sort(function(a,b){return lvl(a[0])-lvl(b[0])})[0];
+ var h='<button type="button" class="pill back" data-a="back">‹ '+L('Outils','Tools','Eszközök')+'</button><div class="say tbsay">'+lm('happy')+'<div class="bub"><p style="min-height:0">'+L('Chaque jour où tu utilises un outil, il monte de niveau. Commence par la quête du jour 👇','Each day you use a tool, it levels up. Start with today\'s quest 👇','Minden nap, amikor használsz egy eszközt, szintet lép. Kezdd a napi küldetéssel 👇')+'</p></div></div>';
+ h+='<div class="card tbhero"><div class="tbtop"><div class="tbr">'+ring(pc)+'<span><b>'+Math.round(pc*100)+'%</b><small>'+L('maîtrise','mastery','mesterség')+'</small></span></div><div class="tbt"><h2>'+L('Ma boîte à outils','My toolbox','Eszköztáram')+'</h2><p>'+L('Chaque jour d\'utilisation fait monter tes outils de niveau.','Each day of use levels up your tools.','Minden használati nap szintet léptet.')+'</p></div></div>'+
+  '<div class="tbst"><div><b>'+disc+'/'+TL.length+'</b><small>'+L('découverts','discovered','felfedezve')+'</small></div><div><b>⭐ '+st+'</b><small>'+L('sur','of','/')+' '+tot+'</small></div><div><b>'+used+'</b><small>'+L('utilisés aujourd\'hui','used today','ma használt')+'</small></div></div></div>';
+ h+='<button type="button" class="tbq" data-a="tbopen" data-v="'+q[0]+'"><span class="tqi">'+q[1]+'</span><span class="tqt"><small>'+(qn?L('Quête d\'outil · Nouvel outil à découvrir','Tool quest · New tool to discover','Eszközküldetés · Új eszköz'):L('Quête d\'outil · Monte de niveau','Tool quest · Level up','Eszközküldetés · Szintlépés'))+'</small><b>'+esc(L(q[3][0],q[3][1]))+'</b><span>'+esc(L(q[4][0],q[4][1]))+'</span></span><em>Go ›</em></button>';
+ h+='<div class="tbf"><button type="button" class="'+(f==='all'?'on':'')+'" data-a="tbf" data-v="all">✨ '+L('Tous','All','Mind')+'</button>'+Object.keys(CAT).map(function(k){var c=CAT[k];return '<button type="button" class="'+(f===k?'on':'')+'" data-a="tbf" data-v="'+k+'">'+c[0]+' '+L(c[1],c[2])+'</button>'}).join('')+'</div>';
+ h+='<div class="tbg">'+list.map(function(t){var l=lvl(t[0]),n=days(t[0]),c=CAT[t[2]],nx=LV[l],pr=l>=5?1:(n-(l?LV[l-1]:0))/(nx-(l?LV[l-1]:0));
+  return '<div class="tbc'+(n?'':' new')+(today(t[0])?' td':'')+'" style="--tc:'+c[3]+'">'+(n?'':'<span class="tbnew">'+L('Nouveau','New','Új')+'</span>')+'<span class="tblv">'+L('Niv.','Lv.','Szint')+' '+l+'</span><button type="button" class="tbi" data-a="tbinfo" data-v="'+t[0]+'" aria-label="i">i</button>'+
+   '<button type="button" class="tbm" data-a="tbopen" data-v="'+t[0]+'"><span class="tbic">'+t[1]+'</span><b>'+esc(L(t[3][0],t[3][1]))+'</b><span class="tbcat">'+c[0]+' '+L(c[1],c[2])+'</span><span class="tbs">'+stars(l)+'</span><span class="tbp"><u style="width:'+Math.round(Math.max(0,Math.min(1,pr))*100)+'%"></u></span><small>'+(n?(l>=5?L('Niveau max ✨','Max level ✨','Max szint ✨'):L('Encore '+(nx-n)+' jour'+(nx-n>1?'s':'')+' → Niv. '+(l+1),(nx-n)+' more day'+(nx-n>1?'s':'')+' → Lv. '+(l+1))):L('Touche pour découvrir','Tap to discover','Koppints'))+'</small></button></div>'}).join('')+'</div>';
+ return h};
+ACT.tbf=function(v){tload();TB.f=v;tsv();render()};
+ACT.tbopen=function(k){var f=OPEN[k];if(!f)return;var first=use(k);if(first&&days(k)===1)toast('🧰 '+L('Nouvel outil découvert !','New tool discovered!','Új eszköz!'));f()};
+ACT.tbinfo=function(k){var t=T(k);if(!t)return;var l=lvl(k),n=days(k),c=CAT[t[2]];
+ sheet(shx(t[1]+' '+L(t[3][0],t[3][1]))+'<p class="tbip">'+esc(L(t[4][0],t[4][1]))+'</p><div class="tbil" style="--tc:'+c[3]+'"><b>'+L('Niveau','Level','Szint')+' '+l+' / 5</b><span class="tbs">'+stars(l)+'</span><small>'+n+' '+L('jour(s) d\'utilisation','day(s) of use','használati nap')+'</small></div><p class="tbip s">'+L('Les niveaux montent à 1, 3, 7, 14 et 30 jours d\'utilisation. Utilise l\'outil au moins une fois par jour pour avancer.','Levels go up at 1, 3, 7, 14 and 30 days of use. Use the tool at least once a day to progress.','Szintek: 1, 3, 7, 14 és 30 nap használat után.')+'</p><button type="button" class="wbtn" data-a="tbopen" data-v="'+k+'">'+L('Ouvrir l\'outil','Open the tool','Megnyitás')+' ›</button>');
+ var s=document.getElementById('sheet');if(s)s.classList.add('mid')};
+/* hydratation */
+function W(){var D2=PROTO.DASH2||{};D2.water=D2.water||{};return D2}
+function wsave(){try{localStorage.setItem('protocol_dash2_v1',JSON.stringify(PROTO.DASH2))}catch(e){}}
+function wtSheet(){var D2=W(),n=D2.water[td()]||0,g=D2.wgoal||8;
+ sheet(shx('💧 '+L('Hydratation','Hydration','Hidratálás'))+'<p class="tbip">'+L('Un verre ≈ 250 ml. Bois un peu tout au long de la journée.','One glass ≈ 250 ml. Drink a little throughout the day.','Egy pohár ≈ 250 ml.')+'</p>'+
+  '<div class="wtg">'+Array.apply(null,{length:g}).map(function(_,i){return '<button type="button" class="'+(i<n?'on':'')+'" data-a="tbw" data-v="'+(i+1)+'" aria-label="'+(i+1)+'">💧</button>'}).join('')+'</div>'+
+  '<p class="wtc"><b>'+n+' / '+g+'</b> '+L('verres','glasses','pohár')+' · '+(n*0.25).toFixed(2).replace('.',S.lang==='fr'?',':'.')+' L</p>'+
+  '<div class="wtgoal"><span>'+L('Ma cible','My target','Célom')+'</span><button type="button" data-a="tbwg" data-v="-1" aria-label="-">−</button><b>'+g+'</b><button type="button" data-a="tbwg" data-v="1" aria-label="+">+</button></div>');
+ var s=document.getElementById('sheet');if(s)s.classList.add('mid')}
+ACT.tbw=function(v){var D2=W(),n=+v;if(n===(D2.water[td()]||0))n--;D2.water[td()]=Math.max(0,n);var hit=n>=(D2.wgoal||8);D2.txp=D2.txp||{};var x=hit&&!D2.txp['w'+td()];if(x)D2.txp['w'+td()]=1;wsave();wtSheet();if(x){try{PROTO.addXP(10)}catch(e){}toast('💧 '+L('Objectif atteint !','Goal reached!','Cél elérve!'))}};
+ACT.tbwg=function(v){var D2=W();D2.wgoal=Math.max(4,Math.min(16,(D2.wgoal||8)+(+v)));wsave();wtSheet()};
+/* tuile dans Outils */
+var oT=PAGES.tools;if(oT)PAGES.tools=function(){var h=oT.apply(this,arguments),tile='<button type="button" class="tile tbtile" style="--c1:#FFF0C9;--c2:#FFB547" data-a="sub" data-v="tbx2"><span class="ti">🧰</span><span class="tx"><b>'+L('Ma boîte à outils V2','My toolbox V2','Eszköztáram V2')+'</b><small>'+L('Niveaux, étoiles et quêtes d\'outils','Levels, stars and tool quests','Szintek, csillagok, küldetések')+'</small></span><em>'+L('Ouvrir','Open','Megnyitás')+' ›</em></button>',i=h.indexOf('<button type="button" class="tile"');return i>=0?h.slice(0,i)+tile+h.slice(i):tile+h};
+window.V21C={TL:TL,lvl:lvl,days:days,use:use};
 })();
 </script>
 </body></html>

@@ -1660,7 +1660,7 @@ document.getElementById('sheet').addEventListener('click',function(e){if(e.targe
 
 PROTO.DASH=D;PROTO.DASHX={D:function(){return D},d:d,ci:ci,pris:pris,MOODE:MOODE,SLE:SLE,tipPool:tipPool,lumiSt:lumiSt,dk:dk,save:saveD,tileD:tileD,discovered:discovered,esc:esc};
 render();
-if(!D.wel)setTimeout(function(){if(!D.wel)welSheet()},400);
+if(!D.wel)setTimeout(welSheet,400);
 })();
 </script>
 
@@ -3796,38 +3796,17 @@ var V={mode:'list',i:0,taps:0,br:null,hold:null};
 var SL=[['celebrating','#ffd3e4'],['happy','#e7deff'],['thinking','#d9ecff'],['encouraging','#fff0b8'],['focused','#c9f2df'],['celebrating','#ffe1d3'],['calm','#ffd3e4'],['celebrating','#FFDA43']];
 var IT={
  fr:{tab:'Intro',skip:'Passer',back:'‹ Retour',next:'Suivant ›',go:'C\'est parti ! 🚀',
-  s:[['Coucou, moi c\'est Lumi ! 👋','Je suis ta compagne de jeu. Je vais t\'aider à devenir la meilleure version de toi, un petit pas à la fois.',['👑 Ta guide','💖 Toujours positive','🌱 Je grandis avec toi']],
-   ['THE Protocol, c\'est un jeu 🎮','Ta vraie vie devient une aventure. Chaque bonne habitude te fait gagner des points et monter de niveau.',['🎯 Des missions','⭐ Des points','🏆 Des niveaux']],
-   ['Ta Roue de la vie 🌈','Elle montre ton équilibre en 6 domaines. Tu découvres où tu en es, sans jugement.',['🌙 Sommeil','⚡ Énergie','🧠 Mental','🏃 Mouvement','🍎 Nutrition','🗓️ Routines']],
-   ['Chaque jour, 3 minutes ⚡','Dans le Dashboard : ton check-in de 30 s, tes 3 priorités, ta routine et 3 quêtes du jour.',['😊 Check-in','🚀 3 priorités','☀️ Routine','⚔️ Quêtes']],
-   ['Apprends en jouant 📚','Dans Outils, chaque outil t\'explique le « pourquoi ». Tu collectionnes des cartes de savoir.',['⏳ Fasting','⏱️ Pomodoro','🔥 Métabolisme','🌙 Sommeil']],
-   ['Évolue avec moi ⭐','Tes XP te font monter de niveau. Tu gagnes des badges, une série 🔥 et des récompenses. Et moi, je grandis : pousse, écharpe, cape, aura.',['🌱 Naissance','🧭 Explorateur','🦸 Aventurier','👑 Légende']],
-   ['La règle d\'or 💛','Les points récompensent tes actions, jamais tes résultats. Pas de jugement, pas d\'avis médical : juste du progrès.',['✅ Agir = gagner','🤝 Zéro jugement','🌿 À ton rythme']],
-   ['À toi de jouer ! 🚀','Crée ton héros, puis découvre ta roue en 2 minutes. Je suis là à chaque étape.',[]]],
+  s:[["Ta vie a besoin d'un coup de pouce ? 💥", "Tu sais ce qui te ferait du bien : mieux dormir, plus d'énergie, moins de stress… Mais le quotidien reprend toujours le dessus.", ["😴 Fatigue", "📱 Distractions", "🔁 « Demain »"]], ["Et si tout commençait petit ? 🌱", "Pas besoin de tout changer d'un coup. Un petit pas aujourd'hui, un autre demain. « Le succès est la somme de petits efforts, répétés jour après jour. » — Robert Collier", ["👣 Un pas", "📈 Qui s'additionne"]], ["Salut, moi c'est Lumi ✨", "Le personnage à découvrir, c'est toi ! Je transforme tes bonnes intentions en actions, et tes actions en victoires.", ["🤝 Ta coéquipière", "🎯 Ton coach de poche"]], ["Ta vie devient un jeu 🎮", "Chaque action réelle te rapporte de l'XP, des LumiCoins et des niveaux. Ici, avancer, c'est jouer.", ["⚡ XP", "🪙 LumiCoins", "⭐ Niveaux"]], ["5 mondes à débloquer 🔓", "Performance, Sommeil, Nutrition, Mental, Routine. Tu commences par un, et tu ouvres les autres en progressant.", ["💪 Performance", "😴 Sommeil", "🥗 Nutrition", "🧠 Mental", "🗓️ Routine"]], ["Des pouvoirs qui évoluent ⚡", "Plus tu joues, plus Lumi évolue : nouvelles formes, nouveaux pouvoirs, une maison à décorer.", ["🌱 Pousse", "🎓 Master", "🌌 Galaxie"]], ["Quelques minutes par jour ⏱️", "Une question, une action, un pas en avant. Pas de pression, pas de jugement : tu avances à ton rythme.", ["🧠 1 question", "🎯 1 quête", "🔥 1 série"]], ["Ton aventure commence maintenant 🚀", "Life is a game. You just need better rules. On y va ?", []]],
   hero:'🦸 Créer mon héros',wheel:'🌈 Découvrir ma roue',home:'🏠 Aller à l\'accueil',
   listT:'Intro',listSay:'Tu veux revoir comment marche l\'app ? Choisis un chapitre ✨',replay:'▶️ Revoir toute l\'intro',chap:'Les chapitres',
   board:'📊 Mon tableau',boardS:'Ta progression en un coup d\'œil',xp:'Intro terminée ! +20 XP 🎉'},
  en:{tab:'Intro',skip:'Skip',back:'‹ Back',next:'Next ›',go:'Let\'s go! 🚀',
-  s:[['Hi, I\'m Lumi! 👋','I\'m your game buddy. I\'ll help you become the best version of yourself, one small step at a time.',['👑 Your guide','💖 Always positive','🌱 I grow with you']],
-   ['THE Protocol is a game 🎮','Your real life becomes an adventure. Every good habit earns you points and levels you up.',['🎯 Missions','⭐ Points','🏆 Levels']],
-   ['Your Wheel of life 🌈','It shows your balance across 6 areas. You see where you stand, with no judgment.',['🌙 Sleep','⚡ Energy','🧠 Mind','🏃 Movement','🍎 Nutrition','🗓️ Routines']],
-   ['3 minutes a day ⚡','In the Dashboard: your 30-second check-in, your 3 priorities, your routine and 3 daily quests.',['😊 Check-in','🚀 3 priorities','☀️ Routine','⚔️ Quests']],
-   ['Learn while playing 📚','In Tools, every tool explains the “why”. You collect knowledge cards.',['⏳ Fasting','⏱️ Pomodoro','🔥 Metabolism','🌙 Sleep']],
-   ['Grow with me ⭐','XP levels you up. You earn badges, a 🔥 streak and rewards. And I grow too: sprout, scarf, cape, aura.',['🌱 Birth','🧭 Explorer','🦸 Adventurer','👑 Legend']],
-   ['The golden rule 💛','Points reward your actions, never your results. No judgment, no medical advice: just progress.',['✅ Act = win','🤝 Zero judgment','🌿 Your pace']],
-   ['Your turn! 🚀','Create your hero, then discover your wheel in 2 minutes. I\'m here at every step.',[]]],
+  s:[["Does your life need a little boost? 💥", "You know what would do you good: better sleep, more energy, less stress… But everyday life always takes over.", ["😴 Tiredness", "📱 Distractions", "🔁 \"Tomorrow\""]], ["What if it all started small? 🌱", "No need to change everything at once. One small step today, another tomorrow. \"Success is the sum of small efforts, repeated day in and day out.\" — Robert Collier", ["👣 One step", "📈 That adds up"]], ["Hi, I'm Lumi ✨", "The character to discover is you! I turn your good intentions into actions, and your actions into wins.", ["🤝 Your teammate", "🎯 Your pocket coach"]], ["Your life becomes a game 🎮", "Every real action earns you XP, LumiCoins and levels. Here, moving forward is playing.", ["⚡ XP", "🪙 LumiCoins", "⭐ Levels"]], ["5 worlds to unlock 🔓", "Performance, Sleep, Nutrition, Mind, Routine. You start with one and open the others as you progress.", ["💪 Performance", "😴 Sleep", "🥗 Nutrition", "🧠 Mind", "🗓️ Routine"]], ["Powers that evolve ⚡", "The more you play, the more Lumi evolves: new forms, new powers, a home to decorate.", ["🌱 Sprout", "🎓 Master", "🌌 Galaxy"]], ["A few minutes a day ⏱️", "One question, one action, one step forward. No pressure, no judgment: you go at your own pace.", ["🧠 1 question", "🎯 1 quest", "🔥 1 streak"]], ["Your adventure starts now 🚀", "Life is a game. You just need better rules. Shall we?", []]],
   hero:'🦸 Create my hero',wheel:'🌈 Discover my wheel',home:'🏠 Go to home',
   listT:'Intro',listSay:'Want to see how the app works again? Pick a chapter ✨',replay:'▶️ Replay the whole intro',chap:'Chapters',
   board:'📊 My board',boardS:'Your progress at a glance',xp:'Intro done! +20 XP 🎉'},
  hu:{tab:'Intro',skip:'Kihagyás',back:'‹ Vissza',next:'Tovább ›',go:'Kezdjük! 🚀',
-  s:[['Szia, Lumi vagyok! 👋','A játékostársad vagyok. Segítek, hogy a legjobb önmagad legyél, lépésről lépésre.',['👑 A vezetőd','💖 Mindig pozitív','🌱 Veled nővök']],
-   ['A THE Protocol egy játék 🎮','Az igazi életed kalanddá válik. Minden jó szokás pontot ér és szintet léptet.',['🎯 Küldetések','⭐ Pontok','🏆 Szintek']],
-   ['Az életkereked 🌈','6 területen mutatja az egyensúlyodat. Megtudod, hol tartasz, ítélkezés nélkül.',['🌙 Alvás','⚡ Energia','🧠 Mentál','🏃 Mozgás','🍎 Táplálkozás','🗓️ Rutinok']],
-   ['Napi 3 perc ⚡','A Dashboardon: 30 mp-es bejelentkezés, 3 prioritás, rutin és 3 napi küldetés.',['😊 Bejelentkezés','🚀 3 prioritás','☀️ Rutin','⚔️ Küldetések']],
-   ['Tanulj játszva 📚','Az Eszközökben minden eszköz elmagyarázza a „miért”-et. Tudáskártyákat gyűjtesz.',['⏳ Böjt','⏱️ Pomodoro','🔥 Anyagcsere','🌙 Alvás']],
-   ['Fejlődj velem ⭐','Az XP szintet léptet. Jelvényeket, 🔥 sorozatot és jutalmakat kapsz. És én is nővök: hajtás, sál, köpeny, aura.',['🌱 Születés','🧭 Felfedező','🦸 Kalandor','👑 Legenda']],
-   ['Az aranyszabály 💛','A pontok a tetteidet jutalmazzák, sosem az eredményt. Nincs ítélkezés, nincs orvosi tanács: csak fejlődés.',['✅ Tenni = nyerni','🤝 Nulla ítélet','🌿 A saját tempód']],
-   ['Te jössz! 🚀','Hozd létre a hősödet, aztán fedezd fel a kereked 2 perc alatt. Minden lépésnél itt vagyok.',[]]],
+  s:[["Kell egy kis lendület az életednek? 💥", "Tudod, mi tenne jót: jobb alvás, több energia, kevesebb stressz… De a hétköznapok mindig átveszik az irányítást.", ["😴 Fáradtság", "📱 Figyelemelterelés", "🔁 „Majd holnap”"]], ["Mi lenne, ha kicsiben kezdődne? 🌱", "Nem kell mindent egyszerre megváltoztatni. Ma egy kis lépés, holnap még egy. „A siker kis erőfeszítések összege, nap mint nap megismételve.” — Robert Collier", ["👣 Egy lépés", "📈 Ami összeadódik"]], ["Szia, Lumi vagyok ✨", "A felfedezendő szereplő te vagy! A jó szándékaidat tettekké, a tetteidet győzelmekké alakítom.", ["🤝 A csapattársad", "🎯 Zseb-edződ"]], ["Az életed játékká válik 🎮", "Minden valódi tett XP-t, LumiCoint és szinteket hoz. Itt a haladás maga a játék.", ["⚡ XP", "🪙 LumiCoin", "⭐ Szintek"]], ["5 feloldható világ 🔓", "Teljesítmény, Alvás, Táplálkozás, Mentál, Rutin. Eggyel kezdesz, a többit fejlődve nyitod meg.", ["💪 Teljesítmény", "😴 Alvás", "🥗 Táplálkozás", "🧠 Mentál", "🗓️ Rutin"]], ["Fejlődő képességek ⚡", "Minél többet játszol, Lumi annál inkább fejlődik: új formák, új képességek, egy berendezhető otthon.", ["🌱 Hajtás", "🎓 Mester", "🌌 Galaxis"]], ["Napi néhány perc ⏱️", "Egy kérdés, egy tett, egy lépés előre. Nincs nyomás, nincs ítélkezés: a saját tempódban haladsz.", ["🧠 1 kérdés", "🎯 1 küldetés", "🔥 1 sorozat"]], ["A kalandod most kezdődik 🚀", "Life is a game. You just need better rules. Indulunk?", []]],
   hero:'🦸 Hősöm létrehozása',wheel:'🌈 A kerekem felfedezése',home:'🏠 Kezdőlap',
   listT:'Intro',listSay:'Újra megnéznéd, hogyan működik az app? Válassz egy fejezetet ✨',replay:'▶️ Az egész intro újra',chap:'Fejezetek',
   board:'📊 Táblám',boardS:'A fejlődésed egy pillantásra',xp:'Intro kész! +20 XP 🎉'}
@@ -3912,7 +3891,7 @@ function story(){var i=V.i,s=x('s')[i],N=SL.length,last=i===N-1,h='';
  h+='<div class="itr" id="itr"><div class="itop"><span class="dots" aria-label="'+(i+1)+'/'+N+'">'+SL.map(function(_,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join('')+'</span>'+(last?'<span></span>':'<button type="button" class="iskip" data-a="iend">'+x('skip')+'</button>')+'</div>';
  h+='<div class="ibody">'+lm(SL[i][0],SL[i][1])+'<h2>'+s[0]+'</h2><p>'+s[1]+'</p>';
  if(s[2].length)h+='<div class="ichips">'+s[2].map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>';
- if(last)h+='<div class="iend" style="margin-top:8px"><button type="button" class="pbtn" data-a="iend" data-v="hero">'+x('hero')+'</button><button type="button" class="sbtn" data-a="iend" data-v="wheel">'+x('wheel')+'</button><button type="button" class="sbtn" data-a="iend" data-v="home">'+x('home')+'</button></div>';
+ if(last)h+='<div class="iend" style="margin-top:8px"><button type="button" class="pbtn ibig" data-a="iend" data-v="start">'+(S.lang==='en'?'✨ Start the adventure':S.lang==='hu'?'✨ Kezdődjön a kaland':'✨ Commencer l\'aventure')+'</button></div>';
  h+='</div>';
  if(!last)h+='<div class="inav'+(i===0?' one':'')+'">'+(i>0?'<button type="button" class="sbtn" data-a="iprev">'+x('back')+'</button>':'')+'<button type="button" class="pbtn" data-a="inext">'+(i===0?x('go'):x('next'))+'</button></div>';
  else h+='<div class="inav one"><button type="button" class="sbtn" data-a="iprev">'+x('back')+'</button></div>';
@@ -6621,10 +6600,11 @@ ACT.hmtab=function(v){TAB=v;show()};
 ACT.hmtheme=function(v){load();if(!themeOk(v)){toast(L('Débloque ce pilier pour ouvrir cette pièce 🔒','Unlock this pillar to open this room 🔒','Oldd fel ezt a pillért a szobához 🔒'));return}H.theme=v;store();show()};
 ACT.hmeq=function(id){load();var x=ITEM[id];if(!x||!owns(id))return;if(x.slot==='deco'){var d=H.eq.deco||[],i=d.indexOf(id);if(i>=0)d.splice(i,1);else{d.push(id);if(d.length>3)d.shift()}H.eq.deco=d}else H.eq[x.slot]=H.eq[x.slot]===id?null:id;store();show()};
 ACT.hmbuy=function(id){load();var x=ITEM[id];if(!x||owns(id))return;var c=COL.filter(function(c){return c.id===x.col})[0];if(!colOpen(c))return;var r=UNI.spend('home:'+id,x.p,'buy');
- if(r&&r.ok){H.own[id]=today();if(x.slot==='deco'){H.eq.deco=(H.eq.deco||[]).concat([id]).slice(-3)}else H.eq[x.slot]=id;store();try{if(navigator.vibrate)navigator.vibrate([20,40,20])}catch(e){}toast(x.em+' '+L('Lumi adore ! +5 ✨','Lumi loves it! +5 ✨','Lumi imádja! +5 ✨'));TAB='room';show();try{render()}catch(e){}}
+ if(r&&r.ok){H.own[id]=today();if(x.slot==='deco'){H.eq.deco=(H.eq.deco||[]).concat([id]).slice(-3)}else H.eq[x.slot]=id;store();try{if(navigator.vibrate)navigator.vibrate([20,40,20])}catch(e){}toast(x.em+' '+L('Lumi adore ! +5 ✨','Lumi loves it! +5 ✨','Lumi imádja! +5 ✨'));if(document.getElementById('sheet').classList.contains('on')){TAB='room';show()}try{render()}catch(e){}}
  else toast(r&&r.err==='funds'?L('Il te manque ','You need ','Hiányzik még ')+r.miss+' LC 🪙':L('Déjà à toi','Already yours','Már a tiéd'))};
 var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD();var i=h.indexOf('<div class="dxrs">');if(i<0)return h;load();var n=newCount();var b='<button type="button" class="hchip" data-a="home">🏡 '+L('Maison de Lumi','Lumi\'s home','Lumi otthona')+(n?' <b class="hnew">🆕 '+n+'</b>':'')+'</button>';return h.slice(0,i)+b+h.slice(i)};
-window.HOMEAPI={state:function(){load();return H},month:month,ITEM:ITEM,COL:COL,colOpen:function(id){return colOpen(COL.filter(function(c){return c.id===id})[0])},owns:function(id){load();return owns(id)},newCount:newCount};
+function shopHTML(){load();var bal=UNI.bal();return COL.filter(colOpen).map(function(c){var got=c.it.filter(function(x){return owns(x.id)}).length;return '<div class="hcol"><div class="hch"><b>'+c.em+' '+A(c.n)+'</b><small>'+got+'/'+c.it.length+'</small></div><div class="hits">'+c.it.map(function(x){var o=owns(x.id),can=bal>=x.p;return '<div class="hit'+(o?' own':'')+'"><span>'+x.em+'</span><small>'+esc(A(x.n))+'</small>'+(o?'<em>✓</em>':'<button type="button" class="'+(can?'':'no')+'" data-a="hmbuy" data-v="'+x.id+'">🪙 '+x.p+'</button>')+'</div>'}).join('')+'</div></div>'}).join('')}
+window.HOMEAPI={shopHTML:shopHTML,state:function(){load();return H},month:month,ITEM:ITEM,COL:COL,colOpen:function(id){return colOpen(COL.filter(function(c){return c.id===id})[0])},owns:function(id){load();return owns(id)},newCount:newCount};
 })();
 </script>
 <style>
@@ -6657,6 +6637,170 @@ ACT.tripopen=function(){var p=pending();if(!p)return;if(!p.ready){ACT.dxgo();ret
 ACT.album=function(){load();var got={};T.album.forEach(function(i){got[i]=1});sheet(shx('📮 '+L('Album de voyage','Travel album','Úti album'))+'<p class="unnote" style="margin:0">'+L('Quand tu fais une pause de 3 jours ou plus, Lumi part en voyage et te rapporte une carte à ton retour.','When you take a break of 3 days or more, Lumi goes travelling and brings you a postcard when you return.','Ha 3 napnál hosszabb szünetet tartasz, Lumi utazni megy, és képeslapot hoz, amikor visszatérsz.')+'</p><div class="talb">'+PC.map(function(P,i){return '<div class="'+(got[i]?'on':'')+'"><span>'+(got[i]?P[0]:'❔')+'</span><small>'+(got[i]?A(P[1]):'')+'</small></div>'}).join('')+'</div>');document.getElementById('sheet').classList.add('mid')};
 var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD();var p=null;try{p=pending()}catch(e){}if(!p)return h;var i=h.indexOf('<div class="dxrs">');if(i<0)return h;var b='<button type="button" class="ttrip'+(p.ready?' rdy':'')+'" data-a="tripopen">'+(p.ready?'🎁 '+L('Ouvre le souvenir de voyage de Lumi !','Open Lumi\'s travel souvenir!','Nyisd ki Lumi úti emlékét!'):'🌍 '+L('Lumi revient de voyage ! Fais ta question du jour pour ouvrir son souvenir','Lumi is back from a trip! Do your daily question to open her souvenir','Lumi visszatért! Válaszolj a napi kérdésre, és kinyithatod az emléket')+' ›')+'</button>';return h.slice(0,i)+b+h.slice(i)};
 window.TRIPAPI={pending:pending,state:function(){load();return T},N:PC.length};
+})();
+</script>
+<style>
+#lyfab{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);background:#fff;font-size:18px;opacity:.85}
+#lyfab:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol)}
+html.lyon .lyi{position:relative;outline:2.5px dashed #7C59D1;outline-offset:2px;border-radius:14px}
+html.lyon .lyi{pointer-events:none}html.lyon .lyi .lytb{pointer-events:auto}
+.lyhid{display:none!important}html.lyon .lyhid{display:block!important;opacity:.35}
+.lytb{position:absolute;top:4px;right:4px;z-index:5;display:flex;gap:4px}
+.lytb button{width:34px;height:34px;border-radius:10px;border:2px solid var(--ol);box-shadow:0 2px 0 var(--ol);background:#FFDA43;font:700 16px var(--font);color:#19163D;padding:0}
+.lytb button:disabled{opacity:.35}
+#lybar{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:70;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:16px;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);background:#efe6ff;color:#19163D;font-family:var(--font)}
+#lybar b{flex:1;font-size:14px}#lybar button{padding:6px 10px;border-radius:12px;border:2px solid var(--ol);background:#fff;font:700 13px var(--font);color:#19163D}#lybar button.ok{background:#2ECC8A;color:#fff}
+.lynv{position:absolute;left:0;right:0;top:-14px;display:flex;justify-content:space-between;pointer-events:auto}
+#bnav button{position:relative}
+.lynv i{font-style:normal;width:20px;height:20px;line-height:17px;border-radius:50%;border:2px solid var(--ol);background:#FFDA43;color:#19163D;font-weight:800;font-size:14px;text-align:center}
+</style>
+<script>(function(){
+/* ===== New Test : Agencer mes pages (réordonner / masquer les tuiles de chaque page, et le menu du bas) ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+var KEY='protocol_layout_v1',Y,ON=false;
+function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
+function pkey(){return (S.tab||'')+(S.sub?'/'+S.sub:'')}
+function box(){var v=document.querySelector('#main .view');if(!v)return null;var c=v;for(var i=0;i<4;i++){var k=[].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')});if(k.length===1&&k[0].children.length>1)c=k[0];else break}return c}
+function txt(e){var h=e.querySelector('h1,h2,h3,b,strong,.t,.tt')||e;return (h.textContent||'').replace(/[^A-Za-zÀ-ÿ]+/g,'').slice(0,18)}
+var GEN={card:1,tile:1,sec:1,ivar:1,ich:1,unq:1,opt:1,link:1,pill:1,'':1};
+function ikey(e,i,seen){var cls=(e.className||'').toString().split(/\s+/).filter(function(c){return c&&c!=='lyi'&&c!=='lyhid'}),dist=cls.filter(function(c){return !GEN[c]})[0],k;
+ if(e.id)k='#'+e.id;else if(e.getAttribute('data-a'))k='@'+e.getAttribute('data-a')+':'+(e.getAttribute('data-v')||'');else if(dist)k=dist;else{var d=e.querySelector('[data-a]');k=(cls[0]||e.tagName.toLowerCase())+(d?'>'+d.getAttribute('data-a')+':'+(d.getAttribute('data-v')||''):'')}
+ var n=k,j=2;while(seen[n])n=k+'~'+(j++);seen[n]=1;return n}
+function name(e){var h=e.querySelector('h1,h2,h3,b,strong')||e;return (h.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||'…'}
+var DEF={dashb:{order:['d2top','dsep','say','d2card'],hid:{'card>dtip:':1}}};
+function items(c){var seen={};return [].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'}).map(function(e,i){var k=ikey(e,i,seen);e.setAttribute('data-ly',k);return e})}
+function apply(){load();var c=box();if(!c)return;var its=items(c);var P=Y[pkey()];if(P&&P.order&&P.order.length){var pos={};P.order.forEach(function(k,i){pos[k]=i});var known=its.filter(function(e){return pos[e.getAttribute('data-ly')]!=null}).sort(function(a,b){return pos[a.getAttribute('data-ly')]-pos[b.getAttribute('data-ly')]});var res=[],ki=0;its.forEach(function(e){res.push(pos[e.getAttribute('data-ly')]!=null?known[ki++]:e)});var last=null;res.forEach(function(e){if(last){if(last.nextSibling!==e)c.insertBefore(e,last.nextSibling)}else if(c.firstElementChild!==e&&!(c.firstElementChild&&c.firstElementChild.classList.contains('back')))c.insertBefore(e,c.firstElementChild);last=e})}
+ if(!P&&DEF[pkey()]){var D=DEF[pkey()],first=D.order.map(function(k){return its.filter(function(e){return e.getAttribute('data-ly')===k})[0]}).filter(Boolean),rest=its.filter(function(e){return first.indexOf(e)<0}),last2=null;first.concat(rest).forEach(function(e){if(last2){if(last2.nextSibling!==e)c.insertBefore(e,last2.nextSibling)}else{var f0=[].filter.call(c.children,function(x){return !x.classList.contains('back')})[0];if(f0!==e)c.insertBefore(e,f0)}last2=e})}
+ var hid=(P&&P.hid)||(!P&&DEF[pkey()]&&DEF[pkey()].hid)||{};items(c).forEach(function(e){e.classList.toggle('lyhid',!!hid[e.getAttribute('data-ly')])});
+ navApply();if(ON)decorate(c)}
+function cur(){var c=box();return c?items(c).map(function(e){return e.getAttribute('data-ly')}):[]}
+function decorate(c){document.documentElement.classList.add('lyon');var its=items(c),n=its.length;its.forEach(function(e,i){e.classList.add('lyi');var old=e.querySelector(':scope > .lytb');if(old)old.remove();var t=document.createElement('div');t.className='lytb';var k=e.getAttribute('data-ly'),h=e.classList.contains('lyhid');t.innerHTML='<button type="button" data-a="lyup" data-v="'+i+'" aria-label="'+L('Monter','Move up','Fel')+'"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-a="lydn" data-v="'+i+'" aria-label="'+L('Descendre','Move down','Le')+'"'+(i===n-1?' disabled':'')+'>↓</button><button type="button" data-a="lyhide" data-v="'+i+'" aria-label="'+(h?L('Afficher','Show','Mutat'):L('Masquer','Hide','Elrejt'))+'">'+(h?'🙈':'👁')+'</button>';e.appendChild(t)});
+ var bar=document.getElementById('lybar');if(!bar){bar=document.createElement('div');bar.id='lybar';document.body.appendChild(bar)}bar.innerHTML='<b>✏️ '+L('Agencer cette page','Arrange this page','Oldal rendezése')+'</b><button type="button" data-a="lyadd">＋ '+L('Ajouter','Add','Hozzáad')+'</button><button type="button" data-a="lyreset">↺ '+L('Réinitialiser','Reset','Visszaállít')+'</button><button type="button" class="ok" data-a="lyoff">✓ '+L('Terminé','Done','Kész')+'</button>';
+ navDecorate()}
+function undecorate(){document.documentElement.classList.remove('lyon');[].forEach.call(document.querySelectorAll('.lytb'),function(t){t.remove()});[].forEach.call(document.querySelectorAll('.lyi'),function(e){e.classList.remove('lyi')});var b=document.getElementById('lybar');if(b)b.remove();[].forEach.call(document.querySelectorAll('.lynv'),function(t){t.remove()})}
+function save(order,hid){load();var k=pkey();if(!Y[k]&&DEF[k])Y[k]={hid:JSON.parse(JSON.stringify(DEF[k].hid||{}))};Y[k]=Y[k]||{};Y[k].order=order;if(hid)Y[k].hid=hid;store()}
+function move(i,d){var o=cur(),j=i+d;if(j<0||j>=o.length)return;var t=o[i];o[i]=o[j];o[j]=t;save(o);render();try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}
+ACT.lyup=function(v){move(+v,-1)};ACT.lydn=function(v){move(+v,1)};
+ACT.lyhide=function(v){var o=cur(),k=o[+v];load();var P=Y[pkey()]||(DEF[pkey()]?{hid:JSON.parse(JSON.stringify(DEF[pkey()].hid||{}))}:{});var h=P.hid||{};if(h[k])delete h[k];else h[k]=1;save(o,h);render()};
+ACT.lyadd=function(){var c=box();if(!c)return;load();var P=Y[pkey()]||(DEF[pkey()]?{hid:DEF[pkey()].hid}:{}),hid=P.hid||{};var its=items(c).filter(function(e){return hid[e.getAttribute('data-ly')]});
+ sheet(shx('＋ '+L('Ajouter une tuile','Add a tile','Csempe hozzáadása'))+(its.length?'<div class="lyadd">'+its.map(function(e){return '<button type="button" data-a="lyshow" data-v="'+e.getAttribute('data-ly').replace(/"/g,'&quot;')+'"><span>'+name(e).replace(/</g,'&lt;')+'</span><b>＋</b></button>'}).join('')+'</div>':'<p class="unnote" style="margin:0">'+L('Toutes les tuiles de cette page sont déjà affichées. Masque-en une avec 👁 pour la retrouver ici.','All tiles on this page are already shown. Hide one with 👁 to find it here.','Az oldal összes csempéje látható. Rejts el egyet a 👁-vel, és itt megtalálod.')+'</p>'));document.getElementById('sheet').classList.add('mid')};
+ACT.lyshow=function(k){var o=cur();load();var P=Y[pkey()]||(DEF[pkey()]?{hid:JSON.parse(JSON.stringify(DEF[pkey()].hid||{}))}:{}),h=P.hid||{};delete h[k];save(o,h);shClose();render();toast('＋ '+L('Tuile ajoutée','Tile added','Csempe hozzáadva'))};
+ACT.lyreset=function(){load();delete Y[pkey()];store();render();toast('↺ '+L('Page remise par défaut','Page reset to default','Oldal visszaállítva'))};
+ACT.lyon=function(){ON=true;try{shClose()}catch(e){}render();toast('✏️ '+L('Utilise ↑ ↓ pour déplacer, 👁 pour masquer','Use ↑ ↓ to move, 👁 to hide','↑ ↓ mozgatás, 👁 elrejtés'))};
+ACT.lyoff=function(){ON=false;undecorate();render()};
+/* menu du bas */
+function navApply(){load();var nav=document.getElementById('bnav');if(!nav||!Y._nav)return;var o=Y._nav;[].slice.call(nav.children).sort(function(a,b){return o.indexOf(a.getAttribute('data-tab'))-o.indexOf(b.getAttribute('data-tab'))}).forEach(function(b){nav.appendChild(b)})}
+function navOrder(){var nav=document.getElementById('bnav');return nav?[].map.call(nav.children,function(b){return b.getAttribute('data-tab')}).filter(Boolean):[]}
+function navDecorate(){var nav=document.getElementById('bnav');if(!nav)return;[].forEach.call(nav.children,function(b,i){if(b.querySelector('.lynv'))return;var s=document.createElement('span');s.className='lynv';s.innerHTML='<i data-a="lynl" data-v="'+i+'">‹</i><i data-a="lynr" data-v="'+i+'">›</i>';b.appendChild(s)})}
+function nmove(i,d){var o=navOrder(),j=i+d;if(j<0||j>=o.length)return;var t=o[i];o[i]=o[j];o[j]=t;load();Y._nav=o;store();[].forEach.call(document.querySelectorAll('.lynv'),function(t){t.remove()});render()}
+ACT.lynl=function(v){nmove(+v,-1)};ACT.lynr=function(v){nmove(+v,1)};
+/* bouton flottant */
+function fab(){var f=document.getElementById('lyfab');if(!f){f=document.createElement('button');f.id='lyfab';f.type='button';f.setAttribute('data-a','lyon');f.setAttribute('aria-label',L('Agencer cette page','Arrange this page','Oldal rendezése'));f.textContent='✏️';document.body.appendChild(f)}f.style.display=ON?'none':''}
+var oR=window.render;window.render=function(){var r=oR.apply(this,arguments);try{apply();fab()}catch(e){}return r};
+document.addEventListener('click',function(ev){if(!ON)return;var t=ev.target.closest&&ev.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');if(/^ly/.test(a))return;if(t.closest('#bnav')&&a==='tab')return;if(t.closest('.lyi')){ev.stopPropagation();ev.preventDefault()}},true);
+try{apply();fab()}catch(e){}
+window.LAYOUTAPI={state:function(){load();return Y},key:pkey,order:cur,on:function(){return ON}};
+})();
+</script>
+<style>
+/* Logo en haut à gauche : anneau arc-en-ciel THE Protocol (à la place de la roue), qui tourne */
+.logo .awheel{display:none!important}
+header.top .logo i,header.top.hasb .logo i{display:flex!important}
+.logo i{width:32px!important;height:32px!important;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff4fa0,#ffb100,#ffe14d,#4fd18b,#3aa8ff,#8458e0,#ff4fa0)!important;border:2.5px solid var(--ol)!important;align-items:center;justify-content:center;animation:lgspin 6s linear infinite!important;box-sizing:border-box}
+.logo i::after{content:'';width:13px;height:13px;border-radius:50%;background:#fff;border:2.5px solid var(--ol);box-sizing:border-box}
+.logo:hover i,.logo:focus-visible i{animation-duration:1.2s!important}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none!important}}
+</style>
+<style>
+#iwarp{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg,#F7F2E8);opacity:0;transition:opacity .25s;font-family:var(--font)}
+#iwarp.go{opacity:1}#iwarp.out{opacity:0;transition:opacity .5s}
+#iwarp b{font-size:24px;letter-spacing:.5px;color:var(--ink)}#iwarp small{font:700 15px var(--font);color:#ff8cc6}
+.iwr i{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:conic-gradient(#ff4fa0,#ffb100,#ffe14d,#4fd18b,#3aa8ff,#8458e0,#ff4fa0);border:4px solid var(--ol);box-sizing:border-box}
+.iwr i::after{content:'';width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid var(--ol);box-sizing:border-box}
+#iwarp.go .iwr i{animation:iwspin 1.1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes iwspin{0%{transform:scale(.4) rotate(0)}60%{transform:scale(1.15) rotate(540deg)}100%{transform:scale(9) rotate(720deg);opacity:0}}
+.pbtn.ibig{font-size:18px;min-height:56px;width:100%}
+#tour{position:fixed;inset:0;z-index:150}
+.thole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(25,22,61,.62);outline:3px solid #FFDA43;transition:all .3s;pointer-events:none}
+.tbub{position:fixed;left:12px;right:12px;padding:12px 14px;border-radius:18px;border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);background:#fff;color:#19163D;font-family:var(--font);transition:top .3s;max-width:460px;margin:0 auto}
+.tbh{display:flex;justify-content:space-between;font:700 13px var(--font);color:#f2569f}.tbh small{color:#7a7a90}
+.tbub b{display:block;font-size:17px;margin:2px 0}.tbub p{margin:0 0 8px;font-size:14.5px;line-height:1.4;font-weight:600}
+.tbb{display:flex;gap:6px;justify-content:flex-end}.tbb button{padding:7px 12px;border-radius:12px;border:2px solid var(--ol);background:#fff;font:700 14px var(--font);color:#19163D}.tbb button.ok{background:#FFDA43;box-shadow:0 2px 0 var(--ol)}.tbb button:first-child{margin-right:auto;border-color:transparent;color:#7a7a90}
+.tipbtn{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:12px;border:2px solid var(--ol);background:#FFDA43;font:700 13px var(--font);color:#19163D;box-shadow:0 2px 0 var(--ol)}
+.tptip{display:flex;gap:10px;align-items:center;padding:14px;border-radius:18px;border:2.5px solid var(--ol);background:#fff3c4;color:#19163D}.tptip span{font-size:34px}.tptip p{margin:0;font:700 16px/1.4 var(--font)}
+.d2card .dinfo{background:#FFDA43!important;color:#19163D!important;border:2px solid var(--ol)!important;font-weight:800!important;font-style:normal}
+.shtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}.shtabs button{min-height:46px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);font:700 15px var(--font);color:var(--ink)}.shtabs button.on{background:#FFDA43;color:#19163D;box-shadow:0 3px 0 var(--ol)}
+.shlock{opacity:.85}.lyadd{display:flex;flex-direction:column;gap:6px}.lyadd button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:8px 12px;border-radius:14px;border:2px solid var(--ol);background:var(--card);font:600 14px var(--font);color:var(--ink);text-align:left}.lyadd b{font-size:20px}
+@media (prefers-reduced-motion:reduce){#iwarp.go .iwr i{animation:none}.thole{transition:none}}
+</style>
+<script>(function(){
+/* ===== New Test : transition d'intro, guide de l'app (manuel), tip du moment, Shop à onglets ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function A(a){return L(a[0],a[1],a[2])}
+var TK='protocol_tour_v1';
+function tseen(){try{return localStorage.getItem(TK)==='1'}catch(e){return false}}
+function tset(){try{localStorage.setItem(TK,'1')}catch(e){}}
+/* ---- transition : l'anneau tourne, grossit et ouvre l'accueil ---- */
+function warp(cb){var w=document.createElement('div');w.id='iwarp';w.innerHTML='<div class="iwr"><i></i></div><b>THE PROTOCOL</b><small>Unlock You</small>';document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('go')});setTimeout(function(){try{cb&&cb()}catch(e){}},650);setTimeout(function(){w.classList.add('out')},1150);setTimeout(function(){w.remove()},1700)}
+var oEnd=ACT.iend;ACT.iend=function(v){if(v==='start'){warp(function(){oEnd('dashb')});setTimeout(function(){if(!tseen())ACT.tour()},1800);return}return oEnd.apply(this,arguments)};
+/* ---- guide de l'app : Lumi présente chaque touche ---- */
+var STEPS=[
+ ['.top .logo',['🏠 Ton logo','🏠 Your logo','🏠 A logód'],['Touche-le pour revenir à l\'Accueil, d\'où que tu sois.','Tap it to come back Home from anywhere.','Koppints rá, és bárhonnan visszajutsz a Kezdőlapra.']],
+ ['#lvlbtn',['⭐ Ton niveau','⭐ Your level','⭐ A szinted'],['Tes actions te font monter. Touche pour voir ta progression et ce que tu débloques.','Your actions level you up. Tap to see your progress and what you unlock.','A tetteid szintet léptetnek. Koppints a haladásodért és a feloldásokért.']],
+ ['#setbtn',['⚙️ Réglages','⚙️ Settings','⚙️ Beállítások'],['Langue, thème, sons, rappels : tout se règle ici.','Language, theme, sounds, reminders: it\'s all here.','Nyelv, téma, hangok, emlékeztetők: minden itt van.']],
+ ['#main .say',['💬 Mon mot du jour','💬 My word of the day','💬 A nap üzenete'],['Chaque jour, je te dis un mot. Touche 💡 quand tu veux un tip du moment.','Every day I share a few words. Tap 💡 for a tip of the moment.','Minden nap mondok valamit. Koppints a 💡-ra egy pillanatnyi tippért.']],
+ ['#main .d2card',['⭕ Tes 3 anneaux','⭕ Your 3 rings','⭕ A 3 gyűrűd'],['Trois petites actions par jour. Le i jaune t\'explique tout et te laisse les changer.','Three small actions a day. The yellow i explains them and lets you change them.','Napi három kis lépés. A sárga i mindent elmagyaráz, és lecserélheted őket.']],
+ ['#dx_card',['🌱 Tes piliers','🌱 Your pillars','🌱 A pilléreid'],['Une question par jour pour apprendre. Chaque bonne réponse fait évoluer Lumi.','One question a day to learn. Every right answer helps Lumi evolve.','Napi egy kérdés a tanuláshoz. Minden jó válasz fejleszti Lumit.']],
+ ['#lyfab',['✏️ Le crayon','✏️ The pencil','✏️ A ceruza'],['Déplace, masque ou ajoute des tuiles sur chaque page. Ton app, à ta façon.','Move, hide or add tiles on every page. Your app, your way.','Mozgasd, rejtsd el vagy add hozzá a csempéket. A te appod, a te módodon.']],
+ ['#bnav [data-tab="tools"]',['🧰 Outils','🧰 Tools','🧰 Eszközök'],['Tous tes outils : Univers, Pomodoro, Learning Lab, Évolution…','All your tools: Universe, Pomodoro, Learning Lab, Evolution…','Minden eszközöd: Univerzum, Pomodoro, Learning Lab, Fejlődés…']],
+ ['#bnav [data-tab="shop"]',['🎁 Shop','🎁 Shop','🎁 Bolt'],['Tes récompenses et la boutique, sur une seule page.','Your rewards and the store, on one page.','A jutalmaid és a bolt egy oldalon.']],
+ ['#bnav [data-tab="wheel"]',['🌈 Ta roue','🌈 Your wheel','🌈 A kereked'],['Ta roue de la vie : vois ton équilibre et refais-la chaque mois.','Your wheel of life: see your balance and redo it monthly.','Az életkereked: lásd az egyensúlyod, és havonta töltsd ki újra.']],
+ ['#bnav [data-tab="prof"]',['👤 Ton profil','👤 Your profile','👤 A profilod'],['Ton personnage, ton évolution et tes réglages.','Your character, your progress and your settings.','A karaktered, a fejlődésed és a beállításaid.']]];
+var TI=0,TL=[];
+function tclose(){var o=document.getElementById('tour');if(o)o.remove();window.removeEventListener('resize',place)}
+function place(){var o=document.getElementById('tour');if(!o)return;var st=TL[TI],el=document.querySelector(st[0]);var hole=o.querySelector('.thole'),bub=o.querySelector('.tbub');if(!el){hole.style.display='none';bub.style.top='40%';return}var r=el.getBoundingClientRect(),p=6;hole.style.display='';hole.style.left=(r.left-p)+'px';hole.style.top=(r.top-p)+'px';hole.style.width=(r.width+2*p)+'px';hole.style.height=(r.height+2*p)+'px';var bh=bub.offsetHeight||150,below=r.bottom+p+12,vh=window.innerHeight;bub.style.top=(below+bh<vh-8?below:Math.max(8,r.top-p-12-bh))+'px'}
+function tshow(){var o=document.getElementById('tour');if(!o){o=document.createElement('div');o.id='tour';o.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"></div>';document.body.appendChild(o);window.addEventListener('resize',place)}
+ var st=TL[TI],el=document.querySelector(st[0]);if(el&&el.scrollIntoView){var r=el.getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-90)el.scrollIntoView({block:'center'})}
+ var last=TI===TL.length-1;o.querySelector('.tbub').innerHTML='<div class="tbh"><span>💗 Lumi</span><small>'+(TI+1)+'/'+TL.length+'</small></div><b>'+A(st[1])+'</b><p>'+A(st[2])+'</p><div class="tbb"><button type="button" data-a="tourskip">'+L('Passer','Skip','Kihagyás')+'</button>'+(TI>0?'<button type="button" data-a="tourprev">‹</button>':'')+'<button type="button" class="ok" data-a="'+(last?'tourend':'tournext')+'">'+(last?L('À moi de jouer ! 🚀','My turn! 🚀','Én jövök! 🚀'):L('Suivant ›','Next ›','Tovább ›'))+'</button></div>';
+ setTimeout(place,60)}
+ACT.tour=function(){try{shClose()}catch(e){}S.sub=null;if(S.tab!=='dashb')ACT.tab('dashb');TL=STEPS.filter(function(s){return document.querySelector(s[0])});TI=0;if(!TL.length)return;window.scrollTo(0,0);tshow()};
+ACT.tournext=function(){if(TI<TL.length-1){TI++;tshow()}};ACT.tourprev=function(){if(TI>0){TI--;tshow()}};
+ACT.tourskip=function(){tset();tclose()};ACT.tourend=function(){tset();tclose();toast('🚀 '+L('À toi de jouer !','Your turn!','Rajtad a sor!'));try{if(window.confetti)window.confetti()}catch(e){}};
+/* ---- tip du moment (bulle de Lumi) ---- */
+var TIPS=[['Un grand verre d\'eau au réveil, avant le café.','A big glass of water when you wake up, before coffee.','Egy nagy pohár víz ébredéskor, a kávé előtt.'],['10 minutes de marche après un repas, ça compte.','A 10-minute walk after a meal counts.','10 perc séta étkezés után is számít.'],['Choisis UNE priorité pour aujourd\'hui. Juste une.','Pick ONE priority for today. Just one.','Válassz ma EGY prioritást. Csak egyet.'],['Couche-toi 15 minutes plus tôt ce soir.','Go to bed 15 minutes earlier tonight.','Feküdj le ma 15 perccel korábban.'],['2 minutes de respiration lente pour faire une vraie pause.','2 minutes of slow breathing for a real break.','2 perc lassú légzés egy igazi szünetért.'],['Prends la lumière du jour ce matin, même 5 minutes.','Get some daylight this morning, even 5 minutes.','Menj ki ma reggel a napfényre, akár 5 percre.'],['Ajoute un légume à ton prochain repas.','Add a vegetable to your next meal.','Tegyél egy zöldséget a következő étkezésedhez.'],['Range ton téléphone 30 minutes avant de dormir.','Put your phone away 30 minutes before sleep.','Tedd el a telefont 30 perccel lefekvés előtt.'],['Lève-toi et étire-toi 1 minute toutes les heures.','Stand up and stretch for 1 minute every hour.','Óránként állj fel és nyújtózz 1 percet.'],['Note une chose dont tu es fier aujourd\'hui.','Write down one thing you\'re proud of today.','Írj le egy dolgot, amire ma büszke vagy.'],['Fais ta question du jour : 1 minute pour apprendre.','Do your daily question: 1 minute to learn.','Válaszolj a napi kérdésre: 1 perc tanulás.'],['Un petit pas aujourd\'hui vaut mieux qu\'un grand demain.','A small step today beats a big one tomorrow.','Egy kis lépés ma többet ér egy nagynál holnap.']];
+var DAY=[['Dimanche, on recharge les batteries 🔋','Sunday: time to recharge 🔋','Vasárnap: töltődés 🔋'],['Lundi, on lance la semaine en douceur 🚀','Monday: a gentle start to the week 🚀','Hétfő: lendületes, de nyugodt hétkezdés 🚀'],['Mardi, on garde le rythme 🎵','Tuesday: keep the rhythm 🎵','Kedd: tartsd a ritmust 🎵'],['Mercredi, mi-chemin : tu tiens le cap ⛵','Wednesday, halfway: stay the course ⛵','Szerda, félúton: tartsd az irányt ⛵'],['Jeudi, encore un petit effort 💪','Thursday: one more small push 💪','Csütörtök: még egy kis erőfeszítés 💪'],['Vendredi, on finit en beauté ✨','Friday: finish strong ✨','Péntek: zárd szépen a hetet ✨'],['Samedi, du temps pour toi 🌿','Saturday: time for you 🌿','Szombat: idő magadra 🌿']];
+var TIX=null;function tipNow(){var d=new Date();return (TIX!=null?TIX:(d.getDate()*3+d.getHours()))%TIPS.length}
+ACT.tipnow=function(){var i=tipNow();sheet(shx('💡 '+L('Tip du moment','Tip of the moment','A pillanat tippje'))+'<div class="tptip"><span>💡</span><p>'+A(TIPS[i])+'</p></div><button type="button" class="unbtn s" style="width:100%" data-a="tipmore">🔄 '+L('Un autre tip','Another tip','Másik tipp')+'</button>');document.getElementById('sheet').classList.add('mid')};
+ACT.tipmore=function(){TIX=(tipNow()+1)%TIPS.length;ACT.tipnow()};
+/* ---- Shop : onglets Récompenses / Shop ---- */
+var STAB='rew';ACT.shtab=function(v){STAB=v;render();window.scrollTo(0,0)};
+function age(){try{return window.AGEAPI?AGEAPI.get():''}catch(e){return ''}}
+var oShop=PAGES.shop;PAGES.shop=function(){var h=oShop();var t=document.createElement('div');t.innerHTML=h;var kids=[].slice.call(t.children);
+ var head=kids.filter(function(e){return e.classList.contains('sh1')});
+ var rew=[],shop=[];kids.forEach(function(e){if(e.classList.contains('sh1'))return;var a=e.getAttribute('data-a')||'';if(a==='ssoon'||(e.classList.contains('sec')))shop.push(e);else rew.push(e)});
+ var tabs='<div class="shtabs"><button type="button" class="'+(STAB==='rew'?'on':'')+'" data-a="shtab" data-v="rew">🎁 '+L('Récompenses','Rewards','Jutalmak')+'</button><button type="button" class="'+(STAB==='shop'?'on':'')+'" data-a="shtab" data-v="shop">🛍️ Shop</button></div>';
+ var out=head.map(function(e){return e.outerHTML}).join('')+tabs;
+ if(STAB==='rew'){var bal=0;try{bal=UNI.bal()}catch(e){}
+  out+=rew.map(function(e){return e.outerHTML}).join('');
+  out+='<div class="card shlc"><div class="dh"><b>🪙 '+L('Mes LumiCoins','My LumiCoins','LumiCoinjaim')+'</b><b>'+bal+' LC</b></div><p class="pnote" style="text-align:left;margin:4px 0 0">'+L('Gagne des LumiCoins en jouant, dépense-les pour Lumi et sa maison. Jamais d\'argent réel.','Earn LumiCoins by playing, spend them on Lumi and her home. Never real money.','LumiCoint játékkal szerzel, Lumira és az otthonára költöd. Soha nem valódi pénz.')+'</p></div>';
+  try{if(window.HOMEAPI&&HOMEAPI.shopHTML)out+='<div class="sec">🏡 '+L('Maison de Lumi · collections','Lumi\'s home · collections','Lumi otthona · kollekciók')+'</div>'+HOMEAPI.shopHTML()+'<button type="button" class="hchip" data-a="home">🏡 '+L('Ouvrir la maison de Lumi','Open Lumi\'s home','Lumi otthonának megnyitása')+'</button>'}catch(e){}
+ } else {
+  var ad=age()==='adult';
+  out+='<div class="say"><span class="lm" aria-hidden="true">'+(typeof lumiSVG==='function'?lumiSVG('happy','lmshop'):'')+'</span><div class="bub"><p style="min-height:0">'+L('Ces produits sont une option, pas une condition pour progresser.','These products are an option, not a condition to progress.','Ezek a termékek lehetőségek, nem feltételei a fejlődésnek.')+'</p></div></div>';
+  var G=[['LEARN','📚',['Apprendre','Learn','Tanulás'],['cards']],['EQUIP','🧰',['S\'équiper','Equip','Felszerelés'],['box']],['BOOST','💊',['Booster','Boost','Boost'],['pillz']]];
+  var by={};shop.forEach(function(e){by[e.getAttribute('data-v')]=e});
+  G.forEach(function(g){var its=g[3].map(function(v){return by[v]}).filter(Boolean);if(!its.length)return;out+='<div class="sec">'+g[1]+' '+g[0]+' · '+A(g[2])+'</div>';
+   if(g[0]==='BOOST'&&!ad)out+='<div class="card shlock"><b>🔒 '+L('Réservé aux adultes','Adults only','Csak felnőtteknek')+'</b><p class="pnote" style="text-align:left;margin:4px 0 0">'+L('Les compléments ne sont proposés qu\'aux adultes.','Supplements are only offered to adults.','Étrend-kiegészítőket csak felnőtteknek kínálunk.')+' <a href="#" data-a="agask">🛡️ '+L('Tranche d\'âge','Age range','Korcsoport')+'</a></p></div>';
+   else out+=its.map(function(e){return e.outerHTML}).join('')});
+ }
+ return out};
+/* ---- Intro : bouton guide ---- */
+var oIntro=PAGES.intro;if(oIntro)PAGES.intro=function(){var h=oIntro();var b='<button type="button" class="tile" data-a="tour" style="--c1:var(--sun);--c2:#ffd45e"><span class="ti">📖</span><span class="tx"><b>'+L('Guide de l\'app','App guide','App útmutató')+'</b><small>'+L('Lumi te montre chaque touche en 1 minute.','Lumi shows you every button in 1 minute.','Lumi 1 perc alatt megmutat minden gombot.')+'</small></span><em>'+L('Lancer ›','Start ›','Indítás ›')+'</em></button>';var i=h.indexOf('<div class="ivar');return i>0?h.slice(0,i)+b+h.slice(i):h+b};
+/* ---- accueil : mot du jour + bouton tip ---- */
+var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD();var a='<span class="ph" id="aph">';var i=h.indexOf(a);if(i<0)return h;var j=h.indexOf('</span>',i);var day=A(DAY[new Date().getDay()]);return h.slice(0,i)+'<span class="ph" id="aph">'+day+'</span><button type="button" class="tipbtn" data-a="tipnow">💡 '+L('Tip du moment','Tip of the moment','A pillanat tippje')+'</button>'+h.slice(j+7)};
+window.TOURAPI={seen:tseen,steps:function(){return TL.length},i:function(){return TI}};
 })();
 </script>
 </body></html>

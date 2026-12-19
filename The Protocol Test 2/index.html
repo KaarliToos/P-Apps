@@ -2795,19 +2795,19 @@ var PF=null;
 function priSheet(){if(PF.s==='dom'){sheet(shx('🚀 '+q('pickDom'))+'<div class="d2doms">'+DOMS.map(function(x){return '<button type="button" style="--pc:'+x[3]+';--pt:'+x[2]+'" data-a="d2pdom" data-v="'+x[0]+'"><span class="e">'+x[1]+'</span>'+q('dom')[x[0]]+'</button>'}).join('')+'</div>');return}
  var dm=DOMS.filter(function(x){return x[0]===PF.d})[0];
  sheet(shx(dm[1]+' '+q('dom')[PF.d])+'<button type="button" class="link" data-a="d2pback" style="align-self:flex-start;padding:0">'+q('changeDom')+'</button>'+
-  '<p class="plumi">💬 '+(S.lang==='en'?'Lumi: write what you want to add, or tap an example.':S.lang==='hu'?'Lumi: írd be, mit szeretnél, vagy koppints egy példára.':'Lumi : écris ce que tu veux ajouter, ou touche un exemple.')+'</p>'+'<label class="wfl">'+q('myPri')+'<input id="d2pin" class="wfld" maxlength="60" autocomplete="off" placeholder="'+esc(q('ph'))+'" value="'+esc(PF.t)+'"></label>'+
+  '<p class="plumi">💬 '+(S.lang==='en'?'Lumi: write what you want to add, or tap an example.':S.lang==='hu'?'Lumi: írd be, mit szeretnél, vagy koppints egy példára.':'Lumi : écris ce que tu veux ajouter, ou touche un exemple.')+'</p>'+'<label class="wfl">'+(PF.todo?(S.lang==='en'?'My task':S.lang==='hu'?'Feladatom':'Ma tâche'):q('myPri'))+'<input id="d2pin" class="wfld" maxlength="60" autocomplete="off" placeholder="'+esc(q('ph'))+'" value="'+esc(PF.t)+'"></label>'+
   '<div class="exh">'+q('examples')+'<button type="button" data-a="d2pexr" aria-label="↻">🔄</button></div><div class="d2ex ex3">'+(function(){var P2=pool(),o=PF.o||0;return [0,1,2].map(function(k){var j=(o+k)%P2.length;return '<button type="button" class="'+(PF.t===P2[j][1]?'on':'')+'" data-a="d2pexs" data-v="'+j+'">'+P2[j][0]+' '+P2[j][1]+'</button>'}).join('')})()+'</div>'+
   '<div class="d2row"><span style="flex:1">'+q('remind')+'</span><button type="button" class="d2sw'+(PF.rem?' on':'')+'" data-a="d2prem" role="switch" aria-checked="'+PF.rem+'" aria-label="'+q('remind')+'"></button></div>'+
   (PF.rem?'<div class="d2ex">'+quickTimes().map(function(x){return '<button type="button" class="'+(PF.time===x?'on':'')+'" data-a="d2ptq" data-v="'+x+'">🕐 '+x+'</button>'}).join('')+'</div><div class="d2row"><input id="d2ptime" type="time" class="wfld" value="'+esc(PF.time)+'" aria-label="⏰"></div><div class="d2ex">'+q('modes').map(function(m){return '<button type="button" class="'+(PF.mode===m[0]?'on':'')+'" data-a="d2pmode" data-v="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div><p class="d2note" style="margin:0">'+q('remNote')+'</p>':'')+
   '<button type="button" class="wbtn d2save" data-a="d2pok">'+q('save')+'</button>');
- var si=document.getElementById('sheetin');si.style.setProperty('--pt',dm[2]);si.style.setProperty('--pc',dm[3]);si.classList.add('d2dom');
+ var si=document.getElementById('sheetin');si.style.setProperty('--pt',dm[2]);si.style.setProperty('--pc',dm[3]);si.classList.add('d2dom');si.classList.toggle('tdflow',!!PF.todo);
  var e=document.getElementById('d2pin');if(e)e.addEventListener('input',function(){PF.t=e.value});
  var tm=document.getElementById('d2ptime');if(tm)tm.addEventListener('change',function(){PF.time=tm.value})}
 function quickTimes(){var n=new Date(),h=(n.getHours()+1)%24,L=[('0'+h).slice(-2)+':00','12:00','18:00','21:00'];return L.filter(function(x,i){return L.indexOf(x)===i})}
 ACT.d2ptq=function(v){grab();PF.time=v;priSheet()};
 function grab(){var e=document.getElementById('d2pin');if(e)PF.t=e.value;var tm=document.getElementById('d2ptime');if(tm&&tm.value)PF.time=tm.value}
 ACT.d2padd=function(i){var h=new Date();h.setHours(h.getHours()+1);PF={i:+i,s:'dom',d:'',t:'',rem:false,time:('0'+h.getHours()).slice(-2)+':00',mode:'notif'};priSheet()};
-ACT.d2pdom=function(v){PF.d=v;PF.s='txt';priSheet()};
+ACT.d2tadd=function(t){var h=new Date();h.setHours(h.getHours()+1);PF={i:-1,todo:1,s:'dom',d:'',t:(t||'').slice(0,60),rem:false,time:('0'+h.getHours()).slice(-2)+':00',mode:'notif'};priSheet()}; ACT.d2pdom=function(v){PF.d=v;PF.s='txt';priSheet()};
 ACT.d2pback=function(){grab();PF.s='dom';priSheet()};
 var EXMORE={"fr": {"sleep": [["☀️", "Lumière du jour au réveil"], ["☕", "Pas de café après 14 h"], ["📖", "Lire 10 min avant de dormir"], ["⏰", "Me lever à heure fixe"], ["🌬️", "Respirer lentement au lit"]], "food": [["🥗", "Une assiette avec des légumes"], ["🍽️", "Manger sans écran"], ["🥜", "Une collation simple"], ["🐟", "Une source de protéines à midi"], ["🥤", "Pas de soda aujourd'hui"]], "move": [["🚶", "Marcher après le repas"], ["🧘", "5 min de mobilité"], ["🏃", "Courir 20 min"], ["💪", "3 séries de pompes"], ["🚲", "Y aller à vélo"]], "mind": [["🌳", "10 min dehors sans téléphone"], ["🎵", "Écouter un morceau en entier"], ["😌", "Une pause de 5 min"], ["🙏", "Dire merci à quelqu'un"], ["🧩", "Apprendre une chose nouvelle"]], "rout": [["📥", "Vider ma boîte mail"], ["🧹", "Ranger mon bureau"], ["📞", "Passer l'appel que je repousse"], ["💸", "Faire mon budget"], ["🎯", "Choisir ma tâche n°1 de demain"]]}, "en": {"sleep": [["☀️", "Daylight when I wake up"], ["☕", "No coffee after 2 pm"], ["📖", "Read 10 min before bed"], ["⏰", "Get up at a fixed time"], ["🌬️", "Slow breathing in bed"]], "food": [["🥗", "A plate with vegetables"], ["🍽️", "Eat without screens"], ["🥜", "A simple snack"], ["🐟", "Protein at lunch"], ["🥤", "No soda today"]], "move": [["🚶", "Walk after a meal"], ["🧘", "5 min of mobility"], ["🏃", "Run 20 min"], ["💪", "3 sets of push-ups"], ["🚲", "Go by bike"]], "mind": [["🌳", "10 min outside, no phone"], ["🎵", "Listen to a whole song"], ["😌", "A 5-min break"], ["🙏", "Thank someone"], ["🧩", "Learn something new"]], "rout": [["📥", "Clear my inbox"], ["🧹", "Tidy my desk"], ["📞", "Make the call I keep delaying"], ["💸", "Do my budget"], ["🎯", "Pick tomorrow's task #1"]]}, "hu": {"sleep": [["☀️", "Napfény ébredéskor"], ["☕", "Nincs kávé 14 óra után"], ["📖", "10 perc olvasás lefekvés előtt"], ["⏰", "Fix időben kelni"], ["🌬️", "Lassú légzés az ágyban"]], "food": [["🥗", "Egy tányér zöldséggel"], ["🍽️", "Evés képernyő nélkül"], ["🥜", "Egy egyszerű nasi"], ["🐟", "Fehérje ebédre"], ["🥤", "Ma nincs üdítő"]], "move": [["🚶", "Séta étkezés után"], ["🧘", "5 perc mobilitás"], ["🏃", "20 perc futás"], ["💪", "3 sorozat fekvőtámasz"], ["🚲", "Biciklivel menni"]], "mind": [["🌳", "10 perc kint, telefon nélkül"], ["🎵", "Egy dal végighallgatása"], ["😌", "5 perc szünet"], ["🙏", "Köszönetet mondani valakinek"], ["🧩", "Valami újat tanulni"]], "rout": [["📥", "Postafiók kiürítése"], ["🧹", "Íróasztal rendrakása"], ["📞", "A halogatott hívás"], ["💸", "Költségvetés"], ["🎯", "A holnapi első feladat kiválasztása"]]}};
 function pool(){var b=q('ex')[PF.d].map(function(e,i){return [EXE[PF.d][i],e]});return b.concat(((EXMORE[S.lang]||EXMORE.fr)[PF.d])||[])}
@@ -2820,7 +2820,7 @@ function P(){return PROTO.POMO}
 function saveP(){var p=P();if(!p)return;try{localStorage.setItem('protocol_pomo_v1',JSON.stringify({view:p.view,pil:p.pil,cfg:p.cfg,run:p.run,inP:p.inP,cus:p.cus,set:p.set,rem:p.rem,stats:p.stats}))}catch(e){}}
 function remId(i){return 'pr_'+today()+'_'+i}
 function dropRem(i){var p=P();if(!p||!p.rem)return;p.rem=p.rem.filter(function(r){return r.id!==remId(i)});saveP()}
-ACT.d2pok=function(){grab();var v=(PF.t||'').trim().slice(0,60);if(!v){shClose();PF=null;return}
+ACT.d2pok=function(){grab();var v=(PF.t||'').trim().slice(0,60);if(!v){shClose();PF=null;return} if(PF.todo){var dmt=DOMS.filter(function(x){return x[0]===PF.d})[0]||['','🎯','#fff0b8','#f0a23a'];D2.todo=D2.todo||[];D2.todo.unshift({id:'t'+Date.now().toString(36),t:v.slice(0,80),done:false,d:PF.d,e:(PF.e&&pool().some(function(x){return x[1]===v}))?PF.e:dmt[1],c:dmt[3],bg:dmt[2]});save2();PF=null;shClose();render();toast('📝 '+(S.lang==='en'?'Added to my to-do':S.lang==='hu'?'Hozzáadva':'Ajouté à ma to-do'));return}
  var a=X.pris().slice(),i=PF.i,dm=DOMS.filter(function(x){return x[0]===PF.d})[0];
  a[i]={t:v,done:false,d:PF.d,e:(PF.e&&pool().some(function(x){return x[1]===v}))?PF.e:'',rem:PF.rem?{time:PF.time,mode:PF.mode}:null};D().pri[today()]=a;X.save();dropRem(i);
  var p=P();if(PF.rem&&p&&p.rem&&PF.time){p.rem.push({id:remId(i),k:'prio',ic:dm?dm[1]:'🎯',label:v,time:PF.time,days:[new Date().getDay()],on:true,pil:'',prio:today(),mode:PF.mode});
@@ -3132,10 +3132,10 @@ function todos(){var t=td();return D2.todo.filter(function(x){return !x.date||x.
 SEC.todo=function(){var L=todos(),open=L.filter(function(x){return !x.done}),done=L.filter(function(x){return x.done}),h='<div class="card" id="d2_todo"><div class="dh"><b>'+q('todo')+'</b><small>'+q('left').replace('{n}',open.length)+'</small></div>';
  h+='<form class="tdin" data-f="todo"><input id="tdin" class="wfld" maxlength="80" autocomplete="off" placeholder="'+esc(q('ph'))+'" aria-label="'+esc(q('ph'))+'"><button type="submit" aria-label="+">＋</button></form>';
  if(!L.length)h+='<p class="tdempty">'+q('empty')+'</p>';
- h+=open.concat(done).map(function(x){return '<div class="tdi'+(x.done?' ok':'')+'"><button type="button" class="ck" data-a="tdck" data-v="'+x.id+'" aria-pressed="'+!!x.done+'" aria-label="'+esc(x.t)+'">'+(x.done?'✓':'')+'</button><b>'+esc(x.t)+'</b>'+(x.done?'':'<button type="button" class="mv" data-a="tdlater" data-v="'+x.id+'" aria-label="'+q('later')+'" title="'+q('later')+'">↻</button>')+'<button type="button" class="rm" data-a="tdrm" data-v="'+x.id+'" aria-label="✕">✕</button></div>'}).join('');
+ h+=open.concat(done).map(function(x){return '<div class="tdi'+(x.done?' ok':'')+(x.c?' tdc':'')+'"'+(x.c?' style="--tc:'+esc(x.c)+';--tb:'+esc(x.bg||'#fff')+'"':'')+'><button type="button" class="ck" data-a="tdck" data-v="'+x.id+'" aria-pressed="'+!!x.done+'" aria-label="'+esc(x.t)+'">'+(x.done?'✓':'')+'</button>'+(x.e?'<span class="tde">'+esc(x.e)+'</span>':'')+'<b>'+esc(x.t)+'</b>'+(x.done?'':'<button type="button" class="mv" data-a="tdlater" data-v="'+x.id+'" aria-label="'+q('later')+'" title="'+q('later')+'">↻</button>')+'<button type="button" class="rm" data-a="tdrm" data-v="'+x.id+'" aria-label="✕">✕</button></div>'}).join('');
  if(done.length)h+='<div class="tdfoot"><span></span><button type="button" class="link" data-a="tdclear" style="padding:0">'+q('clear')+'</button></div>';
  return h+'</div>'};
-document.addEventListener('submit',function(e){if(e.target.dataset&&e.target.dataset.f==='todo'){e.preventDefault();var i=document.getElementById('tdin'),v=i?i.value.trim():'';if(!v)return;D2.todo.unshift({id:'t'+Date.now().toString(36),t:v.slice(0,80),done:false});save2();render();var n=document.getElementById('tdin');if(n)n.focus()}});
+document.addEventListener('submit',function(e){if(e.target.dataset&&e.target.dataset.f==='todo'){e.preventDefault();var i=document.getElementById('tdin'),v=i?i.value.trim():'';if(ACT.d2tadd){if(i)i.value='';ACT.d2tadd(v);return}if(!v)return;D2.todo.unshift({id:'t'+Date.now().toString(36),t:v.slice(0,80),done:false});save2();render();var n=document.getElementById('tdin');if(n)n.focus()}});
 ACT.tdck=function(id){var x=D2.todo.filter(function(y){return y.id===id})[0];if(!x)return;x.done=!x.done;if(x.done)x.doneOn=td();var xp=x.done&&!D2.txp[id];if(xp)D2.txp[id]=1;save2();render();if(xp)PROTO.addXP(2)};
 ACT.tdrm=function(id){D2.todo=D2.todo.filter(function(y){return y.id!==id});save2();render()};
 ACT.tdlater=function(id){var x=D2.todo.filter(function(y){return y.id===id})[0];if(!x)return;x.date=tom();save2();render();toast(q('moved'))};
@@ -6658,7 +6658,7 @@ html.lyon .lyi{pointer-events:none}html.lyon .lyi .lytb{pointer-events:auto}
 /* ===== New Test : Agencer mes pages (réordonner / masquer les tuiles de chaque page, et le menu du bas) ===== */
 function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
 var KEY='protocol_layout_v1',Y,ON=false;
-function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(Y._v!==18){delete Y.dashb;Y._v=18;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
+function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
 function pkey(){return (S.tab||'')+(S.sub?'/'+S.sub:'')}
 function box(){var v=document.querySelector('#main .view');if(!v)return null;var c=v;for(var i=0;i<4;i++){var k=[].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')});if(k.length===1&&k[0].children.length>1)c=k[0];else break}return c}
@@ -6940,4 +6940,175 @@ ACT.tlcal=function(){sheet(shx('📅 '+L('Connecter mon agenda','Connect my cale
 window.TLAPI={items:items,load:function(){load();return V}};
 })();
 </script>
+<style>
+
+/* ===== v33 : mini-habitudes (ancre + action minuscule + célébration) ===== */
+.hb33{display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,#e2f7ea,#fff6d6)!important;color:#19163D}
+.hb33 .hd{display:flex;align-items:center;gap:8px}.hb33 .hd b{flex:1;font:700 18px var(--font)}
+.hb33 .hd button{min-height:34px;padding:0 12px;border-radius:17px;border:2px solid var(--ol);background:#fff;font:700 13px var(--font);color:#19163D}
+.hb33 .it{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;border:2.5px solid var(--ol);background:#fff}
+.hb33 .it .rc{font:700 16px var(--font);line-height:1.3}.hb33 .it .rc small{display:block;font:600 13px var(--font);color:#4a4470}
+.hb33 .it .why{font:600 12.5px var(--font);color:#7C59D1}
+.hb33 .it .row{display:flex;align-items:center;gap:8px}
+.hb33 .str{flex:1;height:12px;border-radius:8px;border:2px solid var(--ol);background:#f1f1f6;overflow:hidden}.hb33 .str i{display:block;height:100%;background:linear-gradient(90deg,#8FE0A8,#2ECC8A)}
+.hb33 .it .pct{font:700 13px var(--font);white-space:nowrap}
+.hb33 .do{min-height:50px;border-radius:25px;border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);background:#2ECC8A;font:700 16px var(--font);color:#19163D}
+.hb33 .do.ok{background:#fff;box-shadow:none;opacity:.8}
+.hb33 .wk{display:flex;gap:4px}.hb33 .wk i{flex:1;height:22px;border-radius:7px;border:2px solid var(--ol);background:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
+.hb33 .wk i.on{background:#2ECC8A}.hb33 .wk i.t{box-shadow:0 0 0 2px #FFDA43}
+.hb33 .new{min-height:50px;border-radius:25px;border:2.5px dashed var(--ol);background:#fff;font:700 15px var(--font);color:#19163D}
+.wz33{display:flex;flex-direction:column;gap:10px}
+.wz33 h3{margin:0;font:700 17px var(--font)}.wz33 .st{font:700 12px var(--font);color:var(--soft);letter-spacing:.5px}
+.wz33 .ch{display:flex;flex-direction:column;gap:6px}
+.wz33 .ch button{min-height:48px;padding:8px 14px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);font:600 15px var(--font);color:var(--ink);text-align:left}
+.wz33 .ch button.on{background:#FFDA43;color:#19163D}
+.wz33 input{height:48px;border-radius:14px;border:2.5px solid var(--ol);padding:0 12px;font:600 15px var(--font);background:var(--card);color:var(--ink)}
+.cel33{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.cel33 .big{font:700 34px var(--font);line-height:1.15}.cel33 p{margin:0;font:600 15px var(--font);color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.cel33 .big{animation:pop33 .5s ease-out}}
+@keyframes pop33{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+
+/* ===== v28 : Jardin de Lumi, chemin des niveaux, collection, bilan de la semaine ===== */
+.gd28{display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#e3f6ff 0%,#f1fbe9 62%,#d7f0c7 100%)!important;color:#19163D}
+.gd28 .hd{display:flex;align-items:center;gap:8px}.gd28 .hd b{flex:1;font:700 18px var(--font)}
+.gd28 .pill{padding:5px 10px;border-radius:14px;border:2px solid var(--ol);background:#fff;font:700 13px var(--font)}
+.gd28 .sc{display:flex;align-items:flex-end;gap:12px}
+.gd28 svg.tree{width:132px;height:132px;flex:0 0 auto}
+.gd28 .inf{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.gd28 .inf b{font:700 17px var(--font)}.gd28 .inf small{font:600 13px var(--font);color:#4a4470;line-height:1.35}
+.gd28 .gb{height:12px;border-radius:8px;border:2px solid var(--ol);background:#fff;overflow:hidden}.gd28 .gb i{display:block;height:100%;background:linear-gradient(90deg,#7EDC9B,#2ECC8A)}
+.gd28 .harv{min-height:50px;border-radius:25px;border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);background:#7EDC9B;font:700 16px var(--font);color:#19163D}
+.gd28 .harv:disabled{background:#fff;opacity:.7;box-shadow:none}
+.gd28 .drops{font-size:20px;letter-spacing:2px}
+.av28{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.av28 button{min-height:44px;border-radius:16px;border:2px solid var(--ol);background:#fff;font:700 13px var(--font);color:#19163D;padding:4px}
+.av28 button.hot{background:#FFDA43;box-shadow:0 3px 0 var(--ol)}
+.pth{display:flex;flex-direction:column;gap:8px}
+.pth .lv{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card)}
+.pth .lv .n{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ol);display:flex;align-items:center;justify-content:center;font:700 16px var(--font);flex:0 0 auto;background:var(--trk);color:#19163D}
+.pth .lv.done .n{background:#2ECC8A}.pth .lv.cur{box-shadow:0 0 0 3px var(--gold)}.pth .lv.cur .n{background:#FFDA43}.pth .lv.lock{opacity:.6}
+.pth .lv .t{flex:1;min-width:0}.pth .lv b{display:block;font:700 15px var(--font)}.pth .lv small{font:600 12.5px var(--font);color:var(--soft)}
+.mini28{display:flex;gap:6px}.mini28 button{flex:1;min-height:40px;border-radius:14px;border:2px solid var(--ol);background:var(--card);font:700 13px var(--font);color:var(--ink)}
+.mini28 button.ok{background:#FFDA43}.mini28 button.got{opacity:.5}
+.col28{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col28 button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:16px;border:2px solid var(--ol);background:var(--card);font:600 11.5px var(--font);color:var(--ink);line-height:1.2;min-height:92px}
+.col28 button span{font-size:26px}.col28 button.lock{opacity:.35;filter:grayscale(1)}.col28 button.tr{background:#c9f2df}
+.wk28 .ch{display:flex;flex-wrap:wrap;gap:6px}.wk28 .ch button{min-height:44px;padding:0 12px;border-radius:22px;border:2px solid var(--ol);background:var(--card);font:700 14px var(--font);color:var(--ink)}
+.wk28 .ch button.on{background:#FFDA43;color:#19163D}
+.wk28 h3{margin:6px 0;font:700 16px var(--font)}
+.wk28 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wk28 .st div{padding:8px;border-radius:14px;border:2px solid var(--ol);text-align:center;font:600 12px var(--font)}.wk28 .st b{display:block;font:700 20px var(--font)}
+@media (prefers-reduced-motion:no-preference){.gd28 svg.tree .sway{transform-origin:66px 110px;animation:sw28 5s ease-in-out infinite}}
+@keyframes sw28{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.qz27 .rw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.qz27 .rw span{padding:6px 12px;border-radius:14px;border:2px solid var(--ol);background:#FFDA43;font:700 14px var(--font);color:#19163D}
+.gd28 .harv:disabled{font-size:14px;padding:0 14px}
+</style>
+<script>(function(){
+/* ===== v33 : jouer pour soi · mini-habitudes Tiny Habits (ancre → action minuscule → célébration) · force d'habitude sur ~66 jours ===== */
+var X=PROTO.DASHX;if(!X)return;var SEC={};
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function T2(a){return S.lang==='fr'?a[0]:a[1]}
+function $$(i){return document.getElementById(i)}
+function mid(){var s=$$('sheet');if(s)s.classList.add('mid')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var K='protocol_habit_v1',V;try{V=JSON.parse(localStorage.getItem(K))||{}}catch(e){V={}}
+V.h=V.h||[];
+function sv(){try{localStorage.setItem(K,JSON.stringify(V))}catch(e){}}
+function day(){return X.dk()}
+function pad(n){return(n<10?'0':'')+n}
+function dk(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+var ANC=[['Après mon café du matin','After my morning coffee'],['Après m\'être brossé les dents','After brushing my teeth'],['En posant mes clés en rentrant','When I put my keys down at home'],['Après le déjeuner','After lunch'],['En m\'asseyant à mon bureau','When I sit at my desk'],['En me mettant au lit','When I get into bed']];
+var ACTS={body:[['je fais 2 squats','I do 2 squats'],['je m\'étire 30 secondes','I stretch for 30 seconds'],['je monte un étage à pied','I take one flight of stairs']],food:[['je bois un verre d\'eau','I drink a glass of water'],['j\'ajoute un légume à mon assiette','I add one vegetable to my plate'],['je mange une bouchée en pleine attention','I eat one bite mindfully']],sleep:[['je mets mon téléphone hors de la chambre','I put my phone outside the bedroom'],['je baisse les lumières','I dim the lights'],['je lis une page de livre','I read one page of a book']],mind:[['je prends 3 respirations lentes','I take 3 slow breaths'],['je pense à 1 chose qui va bien','I think of 1 thing going well'],['je souris à moi-même dans le miroir','I smile at myself in the mirror']],focus:[['j\'écris ma 1re tâche du jour','I write my first task of the day'],['je range un seul objet','I put away one item'],['je lance un minuteur de 5 minutes','I start a 5-minute timer']]};
+var CEL=[['Yes ! ✊','Yes! ✊'],['Je suis fier·e de moi 💛','I\'m proud of me 💛'],['Petite danse ! 💃','Little dance! 💃'],['Bien joué, moi ! ⭐','Well done, me! ⭐']];
+var UE={body:'💪',food:'🥗',sleep:'🌙',mind:'🧘',focus:'🎯'};
+/* force d'habitude : courbe de Lally (montée rapide au début, plateau vers 66 répétitions) */
+function strength(n){return Math.round((1-Math.exp(-n/22))*100)}
+function doneToday(h){return h.d&&h.d.indexOf(day())>=0}
+SEC.habit=function(){var h='<div class="card hb33" id="d33_hb"><div class="hd"><span style="font-size:22px">🌱</span><b>'+L('Mes mini-habitudes','My tiny habits','Mini-szokásaim')+'</b>'+(V.h.length&&V.h.length<3?'<button type="button" data-a="h33new">＋</button>':'')+'</div>';
+ if(!V.h.length)return h+'<p style="margin:0;font:600 14px var(--font);color:#4a4470">'+L('Une action si petite qu\'elle prend 30 secondes, accrochée à un moment que tu fais déjà. C\'est comme ça que les habitudes durent.','An action so small it takes 30 seconds, hooked to a moment you already do. That\'s how habits last.','Egy 30 másodperces mini-lépés, egy már meglévő pillanathoz kötve. Így maradnak meg a szokások.')+'</p><button type="button" class="new" data-a="h33new">🌱 '+L('Créer ma première mini-habitude','Create my first tiny habit','Első mini-szokásom')+'</button></div>';
+ V.h.forEach(function(x,i){var n=(x.d||[]).length,s=strength(n),dn=doneToday(x),wk='';for(var j=6;j>=0;j--){var d=new Date();d.setDate(d.getDate()-j);var k=dk(d);wk+='<i class="'+((x.d||[]).indexOf(k)>=0?'on':'')+(j===0?' t':'')+'">'+(j===0?L('auj.','today','ma'):'')+'</i>'}
+  h+='<div class="it"><div class="rc">'+UE[x.u]+' '+esc(x.a)+',<small>'+esc(x.t)+'</small></div>'+(x.w?'<div class="why">💜 '+esc(x.w)+'</div>':'')+'<div class="wk">'+wk+'</div><div class="row"><span class="str"><i style="width:'+s+'%"></i></span><span class="pct">'+L('Force ','Strength ','Erő ')+s+'%</span></div>'+
+  (s>=80?'<p style="margin:0;font:700 13px var(--font);color:#1e6b44">🏆 '+L('Habitude presque automatique ! Tu peux la faire grandir.','Almost automatic! You can grow it.','Majdnem automatikus! Növelheted.')+'</p>':'')+
+  '<button type="button" class="do'+(dn?' ok':'')+'" data-a="h33do" data-v="'+i+'"'+(dn?' disabled':'')+'>'+(dn?'✓ '+L('Fait aujourd\'hui','Done today','Ma kész'):'✅ '+L('C\'est fait !','Done!','Kész!'))+'</button></div>'});
+ return h+'</div>'};
+
+/* ---------- assistant en 4 étapes : quand ? quoi ? comment je me félicite ? pourquoi ? ---------- */
+var W=null;
+function wz(){var st=W.s,h='<div class="wz33"><span class="st">'+L('ÉTAPE ','STEP ','LÉPÉS ')+(st+1)+'/4</span>';
+ if(st===0)h+='<h3>'+L('À quel moment, que tu fais déjà chaque jour ?','At what moment you already do every day?','Melyik pillanatban, amit már minden nap csinálsz?')+'</h3><div class="ch">'+ANC.map(function(a,i){return '<button type="button" class="'+(W.a===T2(a)?'on':'')+'" data-a="h33a" data-v="'+i+'">'+T2(a)+'</button>'}).join('')+'</div><input id="h33ai" maxlength="60" placeholder="'+L('Ou écris le tien…','Or write your own…','Vagy írd a sajátod…')+'"><button type="button" class="wbtn" data-a="h33next">'+L('Suivant','Next','Tovább')+' ›</button>';
+ else if(st===1){h+='<h3>'+L('Quelle action minuscule ?','Which tiny action?','Melyik apró lépés?')+'</h3><div class="ch">';Object.keys(ACTS).forEach(function(u){ACTS[u].forEach(function(a,i){h+='<button type="button" class="'+(W.t===T2(a)?'on':'')+'" data-a="h33t" data-v="'+u+':'+i+'">'+UE[u]+' '+T2(a)+'</button>'})});h+='</div><button type="button" class="wbtn" data-a="h33next">'+L('Suivant','Next','Tovább')+' ›</button>'}
+ else if(st===2)h+='<h3>'+L('Comment tu te félicites juste après ?','How do you celebrate right after?','Hogyan ünnepled meg utána?')+'</h3><p class="d2note" style="margin:0">'+L('La célébration crée l\'émotion positive qui ancre l\'habitude.','Celebrating creates the positive feeling that anchors the habit.','Az ünneplés pozitív érzést kelt, ez rögzíti a szokást.')+'</p><div class="ch">'+CEL.map(function(c,i){return '<button type="button" class="'+(W.c===T2(c)?'on':'')+'" data-a="h33c" data-v="'+i+'">'+T2(c)+'</button>'}).join('')+'</div><button type="button" class="wbtn" data-a="h33next">'+L('Suivant','Next','Tovább')+' ›</button>';
+ else h+='<h3>'+L('Pourquoi c\'est important pour toi ? (facultatif)','Why does it matter to you? (optional)','Miért fontos neked? (nem kötelező)')+'</h3><input id="h33wi" maxlength="80" placeholder="'+L('Ex. : avoir plus d\'énergie pour mes enfants','E.g. more energy for my kids','Pl. több energia a gyerekeimnek')+'"><div class="it" style="border:2.5px solid var(--ol);border-radius:18px;padding:12px"><b>'+esc(W.a)+', '+esc(W.t)+'</b><br><small>'+L('Puis : ','Then: ','Utána: ')+esc(W.c)+'</small></div><button type="button" class="wbtn" data-a="h33save">🌱 '+L('Planter cette habitude','Plant this habit','Szokás elültetése')+'</button>';
+ sheet(shx('🌱 '+L('Nouvelle mini-habitude','New tiny habit','Új mini-szokás'))+h+'</div>');mid()}
+ACT.h33new=function(){if(V.h.length>=3){toast(L('3 mini-habitudes maximum : une à la fois, c\'est mieux','3 tiny habits max: one at a time works best','Legfeljebb 3 mini-szokás'));return}W={s:0,a:'',t:'',u:'',c:T2(CEL[0])};wz()};
+ACT.h33a=function(i){if(!W)return;W.a=T2(ANC[+i]);wz()};
+ACT.h33t=function(v){if(!W)return;var p=v.split(':');W.u=p[0];W.t=T2(ACTS[p[0]][+p[1]]);wz()};
+ACT.h33c=function(i){if(!W)return;W.c=T2(CEL[+i]);wz()};
+ACT.h33next=function(){if(!W)return;if(W.s===0){var c=$$('h33ai');if(c&&c.value.trim())W.a=c.value.trim().slice(0,60);if(!W.a){toast(L('Choisis un moment','Pick a moment','Válassz egy pillanatot'));return}}if(W.s===1&&!W.t){toast(L('Choisis une action','Pick an action','Válassz egy lépést'));return}W.s++;wz()};
+ACT.h33save=function(){if(!W||!W.a||!W.t)return;var w=$$('h33wi');V.h.push({id:Date.now().toString(36),a:W.a,t:W.t,u:W.u||'focus',c:W.c,w:w?w.value.trim().slice(0,80):'',d:[],at:day()});W=null;sv();shClose();render();toast('🌱 '+L('Habitude plantée. À demain !','Habit planted. See you tomorrow!','Szokás elültetve. Holnap!'))};
+
+/* ---------- « C'est fait ! » : célébration choisie, +5 XP, roue de l'univers, une fois par jour ---------- */
+ACT.h33do=function(i){var x=V.h[+i];if(!x||doneToday(x))return;x.d=x.d||[];x.d.push(day());while(x.d.length>400)x.d.shift();sv();
+ var before=strength(x.d.length-1),now=strength(x.d.length);var gx=0;try{var gr=(window.UNI||PROTO.UNI).grant('revision','hab:'+x.id+':'+day(),'life');gx=gr&&!gr.dup?(gr.xp||0):0}catch(e){}var g=0;try{g=(PROTO.WX&&PROTO.WX.gain)?PROTO.WX.gain(x.u==='focus'?'focus':x.u,'mission'):0}catch(e){}
+ render();sheet(shx('🌱 '+L('Bravo !','Nice!','Szép!'))+'<div class="cel33"><div class="big">'+esc(x.c||'Yes ! ✊')+'</div><p>'+L('Dis-le pour de vrai, avec le sourire.','Say it for real, with a smile.','Mondd ki hangosan, mosolyogva.')+'</p><div class="qz27"><div class="rw">'+(gx?'<span>+'+gx+' XP</span>':'')+(g?'<span>🌈 +'+g+'</span>':'')+'<span>💪 '+L('Force ','Strength ','Erő ')+before+' → '+now+'%</span></div></div>'+(x.d.length===1?'<p>'+L('Premier jour ! Les premières répétitions sont celles qui comptent le plus.','Day one! The first repetitions count the most.','Első nap! Az első ismétlések számítanak a legjobban.')+'</p>':'')+'<button type="button" class="wbtn" data-a="close">'+L('Je continue demain','See you tomorrow','Holnap folytatom')+'</button></div>');mid();
+ if(window.confetti)try{window.confetti()}catch(e){}};
+PROTO.HAB={pending:function(){for(var i=0;i<V.h.length;i++)if(!doneToday(V.h[i]))return [i,V.h[i]];return null}};
+
+/* ---------- New Test : tuile à ajouter depuis « Organiser mon accueil » ---------- */
+var oD=PAGES.dashb;PAGES.dashb=function(){return oD.apply(this,arguments)+SEC.habit()};
+PROTO.HAB.state=function(){return V};
+})();</script>
+<script>(function(){
+/* ===== v28 : rituel du matin (récolte), arbre qui grandit, chemin des niveaux, collection, bilan hebdo ===== */
+var X=PROTO.DASHX;if(!X)return;var SEC={};
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function T2(a){return S.lang==='fr'?a[0]:a[1]}
+function $$(i){return document.getElementById(i)}
+function mid(){var s=$$('sheet');if(s)s.classList.add('mid')}
+var K='protocol_garden_v1',V;try{V=JSON.parse(localStorage.getItem(K))||{}}catch(e){V={}}
+V.g=V.g||{d:0,trees:0,last:''};V.mp=V.mp||{};V.tr=V.tr||{};V.wk=V.wk||{};
+function sv(){try{localStorage.setItem(K,JSON.stringify(V))}catch(e){}}
+function pad(n){return(n<10?'0':'')+n}
+function dk(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function day(){return X.dk()}
+function yday(){var d=new Date();d.setDate(d.getDate()-1);return dk(d)}
+function wkey(){var d=new Date(),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dk(d)}
+function habOn(k){try{var H=PROTO.HAB&&PROTO.HAB.state?PROTO.HAB.state().h:[];return H.filter(function(x){return (x.d||[]).indexOf(k)>=0}).length}catch(e){return 0}}
+var U5=[{k:'body',e:'💪',c:'#FF9A9A',n:['Corps','Body']},{k:'food',e:'🥗',c:'#8FE0A8',n:['Nutrition','Nutrition']},{k:'sleep',e:'🌙',c:'#9CC2FF',n:['Sommeil','Sleep']},{k:'mind',e:'🧘',c:'#C2AEFF',n:['Mental','Mind']},{k:'focus',e:'🎯',c:'#FFDF6E',n:['Focus','Focus']}];
+function U(k){return U5.filter(function(u){return u.k===k})[0]||U5[0]}
+
+/* ---------- Jardin : les actions d'hier deviennent des gouttes à récolter ce matin ---------- */
+var STG=[[0,['Graine','Seed']],[10,['Pousse','Sprout']],[30,['Arbuste','Shrub']],[60,['Jeune arbre','Young tree']],[100,['Arbre','Tree']],[160,['Arbre en fleurs','Blossoming tree']],[250,['Arbre de lumière','Tree of light']]],FULL=360;
+function stage(d){var s=0;STG.forEach(function(x,i){if(d>=x[0])s=i});return s}
+function xpOn(k){try{var t=0;((window.UNI||PROTO.UNI).state().led||[]).forEach(function(e){if(e.day===k)t+=(e.xp||0)+(e.xe||0)});return t}catch(e){return 0}}
+function avail(){if(V.g.last===day())return 0;var n=0;for(var i=1;i<=3;i++){var d=new Date();d.setDate(d.getDate()-i);var k=dk(d);if(V.g.last&&k<V.g.last)break;n+=Math.min(6,Math.floor(xpOn(k)/10))+habOn(k)}return Math.min(14,n)}
+function tree(d){var s=stage(d),k=Math.min(1,d/FULL),h=12+s*12,top=110-h,fol=s>=1?Math.min(6,s+0):0,cx=66;
+ var g='<svg class="tree" viewBox="0 0 132 132" aria-hidden="true"><ellipse cx="66" cy="118" rx="44" ry="9" fill="#9bd47a" stroke="var(--ol)" stroke-width="2.5"/>';
+ if(s===0)return g+'<ellipse cx="66" cy="110" rx="9" ry="7" fill="#c98b4a" stroke="var(--ol)" stroke-width="2.5"/><path d="M66 103 q4 -8 10 -8" stroke="#2ECC8A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+ g+='<g class="sway"><path d="M66 112 L66 '+top+'" stroke="#8a5a2b" stroke-width="'+(4+s)+'" stroke-linecap="round"/>';
+ var R=[[0,0,14+s*3],[-14-s*2,8,10+s*2],[14+s*2,8,10+s*2],[-8,-12,9+s*2],[9,-12,9+s*2],[0,-20,8+s*2]];
+ for(var i=0;i<fol;i++){var r=R[i];g+='<circle cx="'+(cx+r[0])+'" cy="'+(top+r[1])+'" r="'+r[2]+'" fill="'+(s>=6?'#9be8b8':'#6fcf8f')+'" stroke="var(--ol)" stroke-width="2.5"/>'}
+ if(s>=5)[[-12,-2],[10,-6],[2,-16],[-4,8],[16,6]].forEach(function(p){g+='<circle cx="'+(cx+p[0])+'" cy="'+(top+p[1])+'" r="4" fill="#FF80B3" stroke="var(--ol)" stroke-width="1.5"/>'});
+ if(s>=6)g+='<circle cx="'+cx+'" cy="'+(top-2)+'" r="'+(30+s*3)+'" fill="#FFDA43" opacity=".18"/>';
+ return g+'</g></svg>'}
+SEC.garden=function(){var d=V.g.d,s=stage(d),nx=STG[s+1],a=avail(),pct=nx?Math.round((d-STG[s][0])/(nx[0]-STG[s][0])*100):Math.round((d-STG[s][0])/(FULL-STG[s][0])*100);
+ var h='<div class="card gd28" id="d8_gd"><div class="hd"><span style="font-size:22px">🌳</span><b>'+L('Le jardin de Lumi','Lumi\'s garden','Lumi kertje')+'</b>'+(V.g.trees?'<span class="pill">🌳×'+V.g.trees+'</span>':'')+'<span class="pill">💧 '+d+'</span></div>';
+ h+='<div class="sc">'+tree(d)+'<div class="inf"><b>'+T2(STG[s][1])+'</b><small>'+(nx?L('Encore ','','Még ')+(nx[0]-d)+' 💧 '+L('pour devenir','to become','és ez lesz:')+' « '+T2(nx[1])+' »':L('Encore ','','Még ')+(FULL-d)+' 💧 '+L('et ton arbre rejoint ta forêt','and your tree joins your forest','és a fád az erdődbe kerül'))+'</small><div class="gb"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></div></div></div>';
+ h+=a?'<button type="button" class="harv" data-a="g8h">💧 '+L('Récolter ','Collect ','Begyűjtés: ')+a+' '+L('goutte'+(a>1?'s':''),'drop'+(a>1?'s':''),'csepp')+'</button>':'<button type="button" class="harv" disabled>'+(V.g.last===day()?'✓ '+L('Récolté. Tes actions d\'aujourd\'hui = tes gouttes de demain','Collected. Today\'s actions = tomorrow\'s drops','Begyűjtve. A mai lépéseid = a holnapi cseppjeid'):'🌱 '+L('Fais une action aujourd\'hui : demain, elle devient des gouttes','Do one action today: tomorrow it becomes drops','Tegyél meg ma egy lépést: holnap cseppek lesznek belőle'))+'</button>';
+ return h+'</div>'};
+ACT.g8h=function(){var a=avail();if(!a)return;var b=stage(V.g.d);V.g.d+=a;V.g.last=day();var msg='💧 +'+a;
+ if(V.g.d>=FULL){V.g.trees++;V.g.d=0;msg='🌳 '+L('Ton arbre rejoint ta forêt ! Une nouvelle graine est plantée.','Your tree joins your forest! A new seed is planted.','A fád az erdődbe került! Új mag van elültetve.');try{(window.UNI||PROTO.UNI).grant('lesson','tree:'+V.g.trees,'life')}catch(e){}}
+ else if(stage(V.g.d)>b)msg='🌱 '+L('Ton arbre grandit : ','Your tree grows: ','A fád nő: ')+T2(STG[stage(V.g.d)][1])+' !';
+ sv();render();toast(msg)};
+
+PROTO.GARDEN={avail:function(){return avail()},add:function(n){V.g.d=(V.g.d||0)+(n|0);sv()}};
+var oD=PAGES.dashb;PAGES.dashb=function(){return oD.apply(this,arguments)+SEC.garden()};
+PROTO.GARDEN.state=function(){return V};
+})();</script>
+<style>
+#sheetin.tdflow .d2row,#sheetin.tdflow .d2note{display:none!important}
+.tdi.tdc{border-left:7px solid var(--tc)!important;background:linear-gradient(90deg,var(--tb),var(--card) 70%)!important}
+.tdi .tde{font-size:18px;flex:0 0 auto}
+#sheetin.d2dom{background:var(--pt)!important}
+html[data-theme=dark] .tdi.tdc{background:var(--card)!important}
+</style>
 </body></html>

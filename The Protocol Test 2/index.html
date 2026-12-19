@@ -2750,7 +2750,7 @@ function secRings(){var rs=D2.rings,vals=rs.map(ringVal),done=vals.filter(functi
  [40,30,20].forEach(function(rr,i){var C=2*Math.PI*rr,v=vals[i],f=v[1]?Math.min(1,v[0]/v[1]):0;
   h+='<circle cx="48" cy="48" r="'+rr+'" fill="none" stroke="'+RCOL[i]+'" stroke-opacity=".2" stroke-width="8"/>'+(f>0?'<circle cx="48" cy="48" r="'+rr+'" fill="none" stroke="'+RCOL[i]+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 48 48)"/>':'')});
  h+='<text x="48" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Fredoka,sans-serif">'+done+'/3</text></svg>';
- return '<div class="card d2card"><div class="dh" style="padding-right:40px"><b>⭕ '+q('rings')+'</b></div><button type="button" class="d2edit" data-a="d2rings" aria-label="'+q('ringsEdit')+'">✏️</button><div class="d2rings">'+h+'<ul>'+rs.map(function(k,i){var v=vals[i],ok=v[1]&&v[0]>=v[1],a=ringAct(k);return '<li class="'+(ok?'ok':'')+'"><button type="button" data-a="'+a[0]+'" data-v="'+a[1]+'"><i style="background:'+RCOL[i]+'">'+(ok?'✓':'')+'</i><span>'+(q('ro')[k]||(window.ringExt&&window.ringExt[k]?window.ringExt[k].l():k))+'</span><small>'+(v[1]>1?v[0]+'/'+v[1]:'')+'</small></button></li>'}).join('')+'</ul></div></div>'}
+ return '<div class="card d2card"><div class="dh" style="padding-right:40px"><b>⭕ '+q('rings')+'</b></div><button type="button" class="d2edit" data-a="d2rings" aria-label="'+q('ringsEdit')+'">✏️</button><div class="d2rings">'+h+'<ul>'+rs.map(function(k,i){var v=vals[i],ok=v[1]&&v[0]>=v[1],a=ringAct(k)||['tab','dashb'];return '<li class="'+(ok?'ok':'')+'"><button type="button" data-a="'+a[0]+'" data-v="'+a[1]+'"><i style="background:'+RCOL[i]+'">'+(ok?'✓':'')+'</i><span>'+(q('ro')[k]||(window.ringExt&&window.ringExt[k]?window.ringExt[k].l():k))+'</span><small>'+(v[1]>1?v[0]+'/'+v[1]:'')+'</small></button><button type="button" class="rref" data-a="d2rref" data-v="'+i+'" aria-label="↻">↻</button></li>'}).join('')+'</ul></div></div>'}
 function secState(){var d=X.d,c=X.ci(),h='<div class="card"><div class="dh"><b>'+d('state')+'</b>'+(c?'<button type="button" class="link" data-a="dci" style="padding:0">'+d('redo')+'</button>':'')+'</div>';
  if(!c)h+='<button type="button" class="dgo" data-a="dci">'+d('go')+'</button>';
  else h+='<div class="dmood"><div style="background:var(--pink)"><small>'+d('mood')+'</small><span class="e">'+(c.mood===null?'—':X.MOODE[c.mood])+'</span><b>'+(c.mood===null?'':d('moodL')[c.mood])+'</b></div>'+
@@ -2761,7 +2761,7 @@ function secPri(){var a=X.pris(),nd=a.filter(function(p){return p&&p.done}).leng
  return '<div class="card" id="d2_pri"><div class="dh"><b>🚀 '+q('pri')+'</b><small>'+nd+'/3</small></div>'+a.map(function(p,i){
   if(!p)return '<div class="d2pri empty"><span class="num">'+(i+1)+'</span><button type="button" class="add" data-a="d2padd" data-v="'+i+'">'+q('add')+'</button></div>';
   var dm=DOMS.filter(function(x){return x[0]===p.d})[0]||['','🎯','var(--sun)','#f0a23a'];
-  return '<div class="d2pri'+(p.done?' done':'')+'" style="--pc:'+dm[3]+';--pt:'+dm[2]+'"><span class="pic">'+(p.e||dm[1])+'</span><span class="tx"><b>'+esc(p.t)+'</b><span class="tags">'+(dm[0]?'<i class="dtag">'+q('dom')[dm[0]]+'</i>':'')+(p.rem?'<i class="rtag">⏰ '+esc(p.rem.time)+' '+({notif:'🔔',vib:'📳',alarm:'⏰'}[p.rem.mode]||'')+'</i>':'')+'</span></span><button type="button" class="ck" data-a="dpck" data-v="'+i+'" aria-pressed="'+!!p.done+'" aria-label="'+esc(p.t)+'">'+(p.done?'✓':'')+'</button><button type="button" class="rm" data-a="d2prm" data-v="'+i+'" aria-label="✕">✕</button></div>'}).join('')+'</div>'}
+  return '<div class="d2pri'+(p.done?' done':'')+'" style="--pc:'+dm[3]+';--pt:'+dm[2]+'"><span class="pic">'+(p.e||dm[1])+'</span><span class="tx"><b>'+esc(p.t)+'</b><span class="tags">'+(dm[0]?'<i class="dtag">'+q('dom')[dm[0]]+'</i>':'')+(p.rem?'<i class="rtag">⏰ '+esc(p.rem.time)+' '+({notif:'🔔',vib:'📳',alarm:'⏰'}[p.rem.mode]||'')+'</i>':'')+'</span></span>'+(p.done?'':'<button type="button" class="pref" data-a="d2pref" data-v="'+i+'" aria-label="↻">↻</button>')+'<button type="button" class="ck" data-a="dpck" data-v="'+i+'" aria-pressed="'+!!p.done+'" aria-label="'+esc(p.t)+'">'+(p.done?'✓':'')+'</button><button type="button" class="rm" data-a="d2prm" data-v="'+i+'" aria-label="✕">✕</button></div>'}).join('')+'</div>'}
 function secRoutine(){var p=tab(),L=D2.rt[p]||[],dn=rdone(p),pr=rProg(p),op=D2.open;
  var h='<div class="card d2rt'+(op?' d2open':'')+'" id="d2_rt"><button type="button" class="d2rh" data-a="d2rtopen" aria-expanded="'+op+'"><b>'+q('per')[p].split(' ')[0]+' '+q('rt')+'</b><small>'+q('per')[p].replace(/^\S+\s/,'')+' · '+pr[0]+'/'+pr[1]+'</small><i>⌄</i></button>';
  h+='<div class="d2bar"><div class="bar"><u style="width:'+(pr[1]?pr[0]/pr[1]*100:0)+'%"></u></div></div>';
@@ -2788,7 +2788,7 @@ PAGES.dashb=function(){var c=X.ci(),d=X.d,h='';
 function ringsSheet(){var O=['mood','pri','routine','quests','eve','focus'].concat(Object.keys(window.ringExt||{}));function rl(o){return q('ro')[o]||(window.ringExt&&window.ringExt[o]?window.ringExt[o].l():o)}
  sheet(shx('⭕ '+q('ringsEdit'))+D2.rings.map(function(k,i){return '<div class="d2ring"><b><i style="background:'+RCOL[i]+'"></i>'+q('ringN')[i]+'</b><div class="d2ex">'+O.map(function(o){return '<button type="button" class="'+(o===k?'on':'')+'" data-a="d2ringset" data-v="'+i+':'+o+'">'+rl(o)+'</button>'}).join('')+'</div></div>'}).join(''))}
 ACT.d2rings=ringsSheet;
-ACT.d2ringset=function(v){var p=v.split(':');D2.rings[+p[0]]=p[1];save2();render();ringsSheet()};
+ACT.d2ringset=function(v){var p=v.split(':');D2.rings[+p[0]]=p[1];save2();render();ringsSheet()}; ACT.d2rref=function(v){var i=+v,O=['mood','pri','routine','quests','eve','focus'].concat(Object.keys(window.ringExt||{})),n=O.length,c=O.indexOf(D2.rings[i]);for(var j=1;j<n;j++){var o=O[(c+j+n)%n];if(D2.rings.indexOf(o)<0){D2.rings[i]=o;break}}save2();render();try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}};
 
 /* --- priorités : domaine → texte + exemples → rappel --- */
 var PF=null;
@@ -2826,7 +2826,7 @@ ACT.d2pok=function(){grab();var v=(PF.t||'').trim().slice(0,60);if(!v){shClose()
  var p=P();if(PF.rem&&p&&p.rem&&PF.time){p.rem.push({id:remId(i),k:'prio',ic:dm?dm[1]:'🎯',label:v,time:PF.time,days:[new Date().getDay()],on:true,pil:'',prio:today(),mode:PF.mode});
   if(PF.mode==='notif'&&p.set)p.set.notif=true;if(PF.mode==='vib'&&p.set)p.set.vib=true;saveP()}
  PF=null;shClose();render()};
-ACT.d2prm=function(i){var a=X.pris().slice();a[+i]=null;D().pri[today()]=a;X.save();dropRem(+i);render()};
+ACT.d2pref=function(v){var i=+v,a=X.pris().slice(),p=a[i];if(!p||p.done)return;var E=EXMORE[S.lang]||EXMORE.fr,all=p.d&&E[p.d]?E[p.d]:[].concat.apply([],Object.keys(E).map(function(k){return E[k]}));var used=a.map(function(x){return x&&x.t});all=all.filter(function(x){return used.indexOf(x[1])<0});if(!all.length)return;var k=Math.floor(Math.random()*all.length),nx=all[k];a[i]={t:nx[1],done:false,d:p.d,e:nx[0],rem:p.rem};D().pri[today()]=a;X.save();var pp=P();if(pp&&pp.rem){pp.rem.forEach(function(r){if(r.id===remId(i)){r.label=nx[1];r.ic=nx[0]}});saveP()}render()}; ACT.d2prm=function(i){var a=X.pris().slice();a[+i]=null;D().pri[today()]=a;X.save();dropRem(+i);render()};
 /* ménage : rappels de priorités des jours passés */
 (function(){var p=P();if(p&&p.rem){var n=p.rem.length;p.rem=p.rem.filter(function(r){return !r.prio||r.prio===today()});if(p.rem.length!==n)saveP()}})();
 
@@ -6658,7 +6658,7 @@ html.lyon .lyi{pointer-events:none}html.lyon .lyi .lytb{pointer-events:auto}
 /* ===== New Test : Agencer mes pages (réordonner / masquer les tuiles de chaque page, et le menu du bas) ===== */
 function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
 var KEY='protocol_layout_v1',Y,ON=false;
-function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={}}
+function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(Y._v!==18){delete Y.dashb;Y._v=18;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
 function pkey(){return (S.tab||'')+(S.sub?'/'+S.sub:'')}
 function box(){var v=document.querySelector('#main .view');if(!v)return null;var c=v;for(var i=0;i<4;i++){var k=[].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')});if(k.length===1&&k[0].children.length>1)c=k[0];else break}return c}
@@ -6668,11 +6668,11 @@ function ikey(e,i,seen){var cls=(e.className||'').toString().split(/\s+/).filter
  if(e.id)k='#'+e.id;else if(e.getAttribute('data-a'))k='@'+e.getAttribute('data-a')+':'+(e.getAttribute('data-v')||'');else if(dist)k=dist;else{var d=e.querySelector('[data-a]');k=(cls[0]||e.tagName.toLowerCase())+(d?'>'+d.getAttribute('data-a')+':'+(d.getAttribute('data-v')||''):'')}
  var n=k,j=2;while(seen[n])n=k+'~'+(j++);seen[n]=1;return n}
 function name(e){var h=e.querySelector('h1,h2,h3,b,strong')||e;return (h.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||'…'}
-var DEF={dashb:{order:['d2top','dsep','say','d2card'],hid:{'card>dtip:':1}}};
+var DEF={dashb:{order:['d2top','dsep','say','d2card','#d2_state','#d2_tl','#d2_pri','#d2_todo','@d4org:'],rest:'hide',hid:{}}};
 function items(c){var seen={};return [].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'}).map(function(e,i){var k=ikey(e,i,seen);e.setAttribute('data-ly',k);return e})}
 function apply(){load();var c=box();if(!c)return;var its=items(c);var P=Y[pkey()];if(P&&P.order&&P.order.length){var pos={};P.order.forEach(function(k,i){pos[k]=i});var known=its.filter(function(e){return pos[e.getAttribute('data-ly')]!=null}).sort(function(a,b){return pos[a.getAttribute('data-ly')]-pos[b.getAttribute('data-ly')]});var res=[],ki=0;its.forEach(function(e){res.push(pos[e.getAttribute('data-ly')]!=null?known[ki++]:e)});var last=null;res.forEach(function(e){if(last){if(last.nextSibling!==e)c.insertBefore(e,last.nextSibling)}else if(c.firstElementChild!==e&&!(c.firstElementChild&&c.firstElementChild.classList.contains('back')))c.insertBefore(e,c.firstElementChild);last=e})}
  if(!P&&DEF[pkey()]){var D=DEF[pkey()],first=D.order.map(function(k){return its.filter(function(e){return e.getAttribute('data-ly')===k})[0]}).filter(Boolean),rest=its.filter(function(e){return first.indexOf(e)<0}),last2=null;first.concat(rest).forEach(function(e){if(last2){if(last2.nextSibling!==e)c.insertBefore(e,last2.nextSibling)}else{var f0=[].filter.call(c.children,function(x){return !x.classList.contains('back')})[0];if(f0!==e)c.insertBefore(e,f0)}last2=e})}
- var hid=(P&&P.hid)||(!P&&DEF[pkey()]&&DEF[pkey()].hid)||{};items(c).forEach(function(e){e.classList.toggle('lyhid',!!hid[e.getAttribute('data-ly')])});
+ if(!P&&DEF[pkey()]&&DEF[pkey()].rest==='hide'){var D3=DEF[pkey()],h3={};items(c).forEach(function(e){var k=e.getAttribute('data-ly');if(D3.order.indexOf(k)<0)h3[k]=1});if(document.readyState==='complete'){Y[pkey()]={order:cur(),hid:h3};store();P=Y[pkey()]}else P={order:cur(),hid:h3}} var hid=(P&&P.hid)||(!P&&DEF[pkey()]&&DEF[pkey()].hid)||{};items(c).forEach(function(e){e.classList.toggle('lyhid',!!hid[e.getAttribute('data-ly')])});
  navApply();if(ON)decorate(c)}
 function cur(){var c=box();return c?items(c).map(function(e){return e.getAttribute('data-ly')}):[]}
 function decorate(c){document.documentElement.classList.add('lyon');var its=items(c),n=its.length;its.forEach(function(e,i){e.classList.add('lyi');var old=e.querySelector(':scope > .lytb');if(old)old.remove();var t=document.createElement('div');t.className='lytb';var k=e.getAttribute('data-ly'),h=e.classList.contains('lyhid');t.innerHTML='<button type="button" data-a="lyup" data-v="'+i+'" aria-label="'+L('Monter','Move up','Fel')+'"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-a="lydn" data-v="'+i+'" aria-label="'+L('Descendre','Move down','Le')+'"'+(i===n-1?' disabled':'')+'>↓</button><button type="button" data-a="lyhide" data-v="'+i+'" aria-label="'+(h?L('Afficher','Show','Mutat'):L('Masquer','Hide','Elrejt'))+'">'+(h?'🙈':'👁')+'</button>';e.appendChild(t)});
@@ -6751,7 +6751,7 @@ var STEPS=[
  ['#lvlbtn',['⭐ Ton niveau','⭐ Your level','⭐ A szinted'],['Tes actions te font monter. Touche pour voir ta progression et ce que tu débloques.','Your actions level you up. Tap to see your progress and what you unlock.','A tetteid szintet léptetnek. Koppints a haladásodért és a feloldásokért.']],
  ['#setbtn',['⚙️ Réglages','⚙️ Settings','⚙️ Beállítások'],['Langue, thème, sons, rappels : tout se règle ici.','Language, theme, sounds, reminders: it\'s all here.','Nyelv, téma, hangok, emlékeztetők: minden itt van.']],
  ['#main .say',['💬 Mon mot du jour','💬 My word of the day','💬 A nap üzenete'],['Chaque jour, je te dis un mot. Touche 💡 quand tu veux un tip du moment.','Every day I share a few words. Tap 💡 for a tip of the moment.','Minden nap mondok valamit. Koppints a 💡-ra egy pillanatnyi tippért.']],
- ['#main .d2card',['⭕ Tes 3 anneaux','⭕ Your 3 rings','⭕ A 3 gyűrűd'],['Trois petites actions par jour. Le i jaune t\'explique tout et te laisse les changer.','Three small actions a day. The yellow i explains them and lets you change them.','Napi három kis lépés. A sárga i mindent elmagyaráz, és lecserélheted őket.']],
+ ['#main .d2card',['⭕ Tes 3 anneaux','⭕ Your 3 rings','⭕ A 3 gyűrűd'],['Trois petites actions par jour. Le i jaune explique, ↻ change un anneau, le panneau les modifie.','Three small actions a day. The yellow i explains, ↻ swaps a ring, the panel edits them.','Napi három kis lépés. A sárga i elmagyarázza, a ↻ cserél, a panel szerkeszt.']],
  ['#dx_card',['🌱 Tes piliers','🌱 Your pillars','🌱 A pilléreid'],['Une question par jour pour apprendre. Chaque bonne réponse fait évoluer Lumi.','One question a day to learn. Every right answer helps Lumi evolve.','Napi egy kérdés a tanuláshoz. Minden jó válasz fejleszti Lumit.']],
  ['#lyfab',['✏️ Le crayon','✏️ The pencil','✏️ A ceruza'],['Déplace, masque ou ajoute des tuiles sur chaque page. Ton app, à ta façon.','Move, hide or add tiles on every page. Your app, your way.','Mozgasd, rejtsd el vagy add hozzá a csempéket. A te appod, a te módodon.']],
  ['#bnav [data-tab="tools"]',['🧰 Outils','🧰 Tools','🧰 Eszközök'],['Tous tes outils : Univers, Pomodoro, Learning Lab, Évolution…','All your tools: Universe, Pomodoro, Learning Lab, Evolution…','Minden eszközöd: Univerzum, Pomodoro, Learning Lab, Fejlődés…']],
@@ -6765,7 +6765,7 @@ function tshow(){var o=document.getElementById('tour');if(!o){o=document.createE
  var st=TL[TI],el=document.querySelector(st[0]);if(el&&el.scrollIntoView){var r=el.getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-90)el.scrollIntoView({block:'center'})}
  var last=TI===TL.length-1;o.querySelector('.tbub').innerHTML='<div class="tbh"><span>💗 Lumi</span><small>'+(TI+1)+'/'+TL.length+'</small></div><b>'+A(st[1])+'</b><p>'+A(st[2])+'</p><div class="tbb"><button type="button" data-a="tourskip">'+L('Passer','Skip','Kihagyás')+'</button>'+(TI>0?'<button type="button" data-a="tourprev">‹</button>':'')+'<button type="button" class="ok" data-a="'+(last?'tourend':'tournext')+'">'+(last?L('À moi de jouer ! 🚀','My turn! 🚀','Én jövök! 🚀'):L('Suivant ›','Next ›','Tovább ›'))+'</button></div>';
  setTimeout(place,60)}
-ACT.tour=function(){try{shClose()}catch(e){}S.sub=null;if(S.tab!=='dashb')ACT.tab('dashb');TL=STEPS.filter(function(s){return document.querySelector(s[0])});TI=0;if(!TL.length)return;window.scrollTo(0,0);tshow()};
+ACT.tour=function(){try{shClose()}catch(e){}S.sub=null;if(S.tab!=='dashb')ACT.tab('dashb');TL=STEPS.filter(function(s){var e=document.querySelector(s[0]);return e&&!(e.closest&&e.closest('.lyhid'))});TI=0;if(!TL.length)return;window.scrollTo(0,0);tshow()};
 ACT.tournext=function(){if(TI<TL.length-1){TI++;tshow()}};ACT.tourprev=function(){if(TI>0){TI--;tshow()}};
 ACT.tourskip=function(){tset();tclose()};ACT.tourend=function(){tset();tclose();toast('🚀 '+L('À toi de jouer !','Your turn!','Rajtad a sor!'));try{if(window.confetti)window.confetti()}catch(e){}};
 /* ---- tip du moment (bulle de Lumi) ---- */
@@ -6801,6 +6801,143 @@ var oIntro=PAGES.intro;if(oIntro)PAGES.intro=function(){var h=oIntro();var b='<b
 /* ---- accueil : mot du jour + bouton tip ---- */
 var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD();var a='<span class="ph" id="aph">';var i=h.indexOf(a);if(i<0)return h;var j=h.indexOf('</span>',i);var day=A(DAY[new Date().getDay()]);return h.slice(0,i)+'<span class="ph" id="aph">'+day+'</span><button type="button" class="tipbtn" data-a="tipnow">💡 '+L('Tip du moment','Tip of the moment','A pillanat tippje')+'</button>'+h.slice(j+7)};
 window.TOURAPI={seen:tseen,steps:function(){return TL.length},i:function(){return TI}};
+})();
+</script>
+<style>
+/* v18 : niveau avec anneau arc-en-ciel qui tourne */
+#lvlbtn svg.st{display:none!important}
+#lvlbtn{display:inline-flex;align-items:center;gap:6px}
+#lvlbtn::before{content:'';width:24px;height:24px;flex:0 0 auto;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--ol);background:radial-gradient(circle,#fff 0 3.5px,var(--ol) 4px 5.5px,transparent 6px),conic-gradient(#ff4fa0,#ffb100,#ffe14d,#4fd18b,#3aa8ff,#8458e0,#ff4fa0);animation:lgspin 5s linear infinite}
+@media (prefers-reduced-motion:reduce){#lvlbtn::before{animation:none}}
+/* anneaux du jour */
+#main .d2card{position:relative}
+#main .d2card .dh{padding-right:40px!important;display:flex;align-items:center;gap:8px}
+#main .d2card .dh b{flex:0 1 auto}
+.d2pan{width:30px;height:30px;flex:0 0 auto;border-radius:10px;border:2px solid var(--ol);background:#e3ecff;color:#19163D;padding:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--ol)}
+#main .d2card .dinf2{position:absolute!important;top:10px;right:10px;margin:0!important;width:30px!important;height:30px!important;background:#FFDA43!important;color:#19163D!important;border:2px solid var(--ol)!important;font:800 15px/1 Georgia,serif!important;font-style:normal!important;box-shadow:0 2px 0 var(--ol);z-index:2}
+#main .d2card .dinfo::after{display:none!important;content:none!important}
+#main .d2card .d2edit,#main .d2card .rpop{display:none!important}
+#main .d2rings li{display:flex;align-items:center;gap:4px}
+#main .d2rings li>button[data-a]:not(.rref){flex:1;min-width:0}
+#main .d2rings li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;line-height:1.2}
+.rref{width:28px;height:28px;flex:0 0 auto;border-radius:50%;border:2px solid var(--ol);background:var(--card);color:var(--ink);font:700 15px/1 var(--font);padding:0;display:inline-flex;align-items:center;justify-content:center}
+.rref:active{transform:rotate(180deg);transition:transform .25s}
+.rinfo p{margin:0 0 8px;font:600 15.5px/1.45 var(--font)}
+.rinfo ul{margin:0 0 12px;padding-left:4px;list-style:none;font:500 14.5px/1.6 var(--font)}
+.rimod{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:16px;border:2.5px solid var(--ol);background:var(--gold,#FFDA43);color:#19163D;font:700 15px var(--font);box-shadow:0 3px 0 var(--ol)}
+/* priorités : rafraîchir */
+.d2pri .pref{width:28px;height:28px;flex:0 0 auto;border-radius:50%;border:2px solid var(--ol);background:var(--card);color:var(--ink);font:700 15px/1 var(--font);padding:0}
+/* Lumi bouge doucement */
+#main .say>svg,#main .say .lumi,#main .say>div:first-child svg{animation:lfloat18 3.2s ease-in-out infinite}
+@keyframes lfloat18{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#main .say svg{animation:none!important}}
+.orgnote{margin:0 0 8px;font:600 14px var(--font)}
+.orgmv{margin-top:12px;width:100%;height:46px;border-radius:16px;border:2.5px dashed var(--ol);background:transparent;font:700 14.5px var(--font);color:var(--ink)}
+/* timeline du jour */
+.tlc{position:relative}
+.tlwrap{position:relative;padding:4px 0}
+.tli{position:relative;display:grid;grid-template-columns:52px 46px 1fr;align-items:center;gap:10px;min-height:62px;width:100%;border:0;background:none;padding:0;text-align:left;font-family:var(--font);color:var(--ink)}
+.tli .h{font:700 15px var(--font);text-align:right;color:#4a4470}
+.tli .ic{position:relative;z-index:1;width:46px;height:46px;border-radius:14px;border:2.5px solid var(--ol);display:flex;align-items:center;justify-content:center;font-size:22px}
+.tli .tx{min-width:0}.tli .tx b{display:block;font:700 16px var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tli .tx small{font:600 13px var(--font);color:var(--soft,#6b6690)}
+.tli.past{opacity:.55}
+.tlrail{position:absolute;left:83px;top:30px;bottom:30px;width:4px;border-radius:2px;background:linear-gradient(#FFB54C,#FF80B3,#9B6BE8);z-index:0}
+.tlnow{position:relative;display:grid;grid-template-columns:52px 46px 1fr;align-items:center;gap:10px;height:34px;color:#e5485a;font:700 15px var(--font)}
+.tlnow .h{text-align:right}.tlnow .dot{justify-self:center;position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:#ef5d72;box-shadow:0 0 0 6px rgba(239,93,114,.15)}
+.tlb{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tlb button{height:46px;padding:0 16px;border-radius:24px;border:2.5px solid var(--ol);font:700 14.5px var(--font);color:#19163D}
+.tlb .a{background:#F7D65A;box-shadow:0 4px 0 var(--ol)}.tlb .c{background:transparent;border-style:dashed;color:var(--ink)}
+.tlf{display:flex;flex-direction:column;gap:10px}.tlf label{display:flex;flex-direction:column;gap:4px;font:600 14px var(--font)}
+.tlf input{height:46px;border-radius:14px;border:2.5px solid var(--ol);padding:0 12px;font:600 16px var(--font);background:var(--card);color:var(--ink)}
+.tle{display:flex;flex-wrap:wrap;gap:6px}.tle button{width:44px;height:44px;border-radius:12px;border:2px solid var(--ol);background:var(--bg);font-size:20px}.tle button.on{background:var(--gold,#FFDA43)}
+.tlok{height:48px;border-radius:16px;border:2.5px solid var(--ol);background:var(--gold,#FFDA43);font:700 15px var(--font);color:#19163D;box-shadow:0 3px 0 var(--ol)}.tlok.s{background:#e7deff}
+#main #d2_tl{background:linear-gradient(170deg,#e3f1ff,var(--card) 60%)}html[data-theme=dark] #main #d2_tl{background:var(--card)}
+/* fix labels anneaux */
+#main .d2rings li>button:first-child{flex:1 1 auto!important;min-width:0!important;width:auto!important;display:flex!important;align-items:center;gap:8px}
+#main .d2rings li>button:first-child span{flex:1 1 auto;min-width:0;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important;line-height:1.2}
+#main .d2rings li .rref{width:30px!important;height:30px!important;flex:0 0 30px!important;padding:0!important;border:2px solid var(--ol)!important;border-radius:50%!important;background:var(--card)!important;justify-content:center!important;font:800 15px/1 var(--font)!important;color:var(--ink)!important}
+.d2pri.done .pref{display:none!important}
+</style>
+<script>
+(function(){
+/* ===== New Test v18 : en-tête, anneaux du jour, accueil épuré ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+var PAN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
+/* Niveau → profil */
+ACT.level=function(){try{shClose()}catch(e){}S.sub=null;ACT.tab('prof')};
+/* Anneaux : i en haut à droite, panneau à côté du titre, plus de bulle Lumi */
+var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments);
+ h=h.replace(/<div class="rpop" id="rpop">[\s\S]*?<\/button><\/span><\/div>/,'');
+ h=h.replace(/<button type="button" class="dinfo"[^>]*>i<\/button>/,'');
+ h=h.replace(/<button type="button" class="d2edit" data-a="d2rings"[^>]*>[\s\S]*?<\/button>/,'');
+ h=h.replace(/(<div class="dh"[^>]*>)(<b>⭕ [^<]*<\/b>)/,'$1$2<button type="button" class="d2pan" data-a="d2rings" aria-label="'+L('Modifier mes anneaux','Edit my rings','Gyűrűk szerkesztése')+'">'+PAN+'</button>');
+ h=h.replace('<div class="card d2card">','<div class="card d2card"><button type="button" class="dinfo dinf2" data-a="aringinfo" aria-label="'+L('C\'est quoi ?','What is it?','Mi ez?')+'">i</button>');
+ return h};
+ACT.aringinfo=function(){sheet(shx('ⓘ '+L('Les 3 anneaux du jour','The 3 daily rings','A 3 napi gyűrű'))+
+ '<div class="rinfo"><p>'+L('Les 3 anneaux du jour t\'aident à avancer chaque jour dans ton développement personnel avec 3 petites actions concrètes.','The 3 daily rings help you move forward in your personal growth every day with 3 small, concrete actions.','A 3 napi gyűrű segít minden nap fejlődni 3 kis, konkrét lépéssel.')+'</p>'+
+ '<ul><li>⭕ '+L('Un anneau se remplit quand l\'action est faite.','A ring fills up when the action is done.','A gyűrű megtelik, ha kész a lépés.')+'</li><li>✨ '+L('Chaque action faite te rapporte des points.','Each action done earns you points.','Minden kész lépés pontot ér.')+'</li><li>↻ '+L('Touche ↻ pour changer un anneau.','Tap ↻ to swap a ring.','Koppints a ↻-ra a cseréhez.')+'</li></ul>'+
+ '<button type="button" class="rimod" data-a="d2rings">'+PAN+' '+L('Modifier mes anneaux','Edit my rings','Gyűrűk szerkesztése')+'</button></div>')};
+ACT.arings2=function(){ACT.d2rings()};
+/* Organiser mon accueil : ajouter des tuiles (Pomodoro, outils, évolution, semaine…) */
+ACT.d4org=function(){ACT.lyadd();var si=document.getElementById('sheetin');if(!si)return;var h2=si.querySelector('h2');if(h2&&h2.firstChild&&h2.firstChild.nodeType===3)h2.firstChild.nodeValue='↕️ '+L('Organiser mon accueil','Arrange my home','Főoldal rendezése');
+ var p=document.createElement('p');p.className='orgnote';p.textContent=L('Ajoute ce que tu veux sur ton accueil :','Add what you want to your home:','Add hozzá, amit szeretnél:');var l=si.querySelector('.lyadd,.unnote');if(l)l.parentNode.insertBefore(p,l);
+ var b=document.createElement('button');b.type='button';b.className='orgmv';b.setAttribute('data-a','lyon');b.textContent='✏️ '+L('Déplacer ou masquer des tuiles','Move or hide tiles','Csempék mozgatása, elrejtése');si.appendChild(b)};
+window.V18={pan:PAN};
+})();
+(function(){
+/* ===== New Test v18 : Ma timeline du jour (reprise de To Test) ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+var KEY='protocol_tl_v1',V;
+function load(){try{V=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){V=null}if(!V||typeof V!=='object')V={};if(!V.tl)V.tl={wake:'06:30',m:'07:00',e:'21:00',bed:'22:30',slots:[]};if(!V.tl.slots)V.tl.slots=[]}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function hm2m(t){var p=String(t||'0:0').split(':');return (+p[0]||0)*60+(+p[1]||0)}
+function m2hm(m){return pad(Math.floor(m/60))+':'+pad(m%60)}
+function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+var DOME={sleep:'😴',food:'🍎',move:'🏃',mind:'🧠',rout:'🚀'};
+var TLE=['⏰','☀️','🌙','🛏️','🏋️','🍽️','📚','🧘','💼','🚶','💧','🎯'];
+function rprog(p){var D2=PROTO.DASH2||{},L0=(D2.rt&&D2.rt[p])||[],dd=((D2.rd||{})[td()]||{})[p]||[];return [dd.filter(function(i){return i<L0.length}).length,L0.length]}
+function pris(){try{return PROTO.DASHX?PROTO.DASHX.pris():[]}catch(e){return []}}
+function items(){load();var t=V.tl,a=[
+ {k:'wake',t:t.wake,e:'⏰',c:'#ffe9c9',n:L('Réveil','Wake up','Ébredés')},
+ {k:'m',t:t.m,e:'☀️',c:'#fff0c9',n:L('Routine du matin','Morning routine','Reggeli rutin'),p:'m'},
+ {k:'e',t:t.e,e:'🌙',c:'#e7deff',n:L('Routine du soir','Evening routine','Esti rutin'),p:'e'},
+ {k:'bed',t:t.bed,e:'🛏️',c:'#d9ecff',n:L('Au lit','Bedtime','Lefekvés')}];
+ t.slots.forEach(function(s){a.push({k:'s:'+s.id,t:s.t,e:s.e||'🎯',c:'#d9f5e8',n:s.n})});
+ pris().forEach(function(p){if(p&&p.rem&&p.rem.time)a.push({k:'pri',t:p.rem.time,e:p.e||DOME[p.d]||'🎯',c:'#ffe1d3',n:p.t,pr:1,done:p.done})});
+ return a.sort(function(x,y){return hm2m(x.t)-hm2m(y.t)})}
+function nowRow(n){return '<div class="tlnow"><span class="h">'+m2hm(n)+'</span><span class="dot"></span><span>'+L('Maintenant','Now','Most')+'</span></div>'}
+function card(){var it=items(),n=nowM(),put=false,h='<div class="card tlc" id="d2_tl"><div class="dh"><b>🕒 '+L('Ma timeline du jour','Today timeline','Mai idővonal')+'</b></div><div class="tlwrap"><div class="tlrail"></div>';
+ it.forEach(function(x){if(!put&&hm2m(x.t)>n){h+=nowRow(n);put=true}var past=hm2m(x.t)<=n,sub='';
+  if(x.p){var r=rprog(x.p);sub=r[0]+'/'+r[1]+' '+L('étapes','steps','lépés')}else if(x.pr)sub=x.done?'✓ '+L('Faite','Done','Kész'):L('Priorité','Priority','Prioritás');
+  h+='<button type="button" class="tli'+(past?' past':'')+'" data-a="tlopen" data-v="'+esc(x.k)+'"><span class="h">'+esc(x.t)+'</span><span class="ic" style="background:'+x.c+'">'+x.e+'</span><span class="tx"><b>'+esc(x.n)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></button>'});
+ if(!put)h+=nowRow(n);
+ return h+'</div><div class="tlb"><button type="button" class="a" data-a="tladd">+ '+L('Ajouter un créneau','Add a slot','Idősáv hozzáadása')+'</button><button type="button" class="c" data-a="tlcal">📅 '+L('Connecter mon agenda','Connect my calendar','Naptár csatlakoztatása')+'</button></div></div>'}
+var oD=PAGES.dashb;PAGES.dashb=function(){return oD.apply(this,arguments)+card()};
+var TF=null;
+function $$(i){return document.getElementById(i)}
+function mid(){var s=$$('sheet');if(s)s.classList.add('mid')}
+function tlSheet(){var cust=TF.k==='new'||/^s:/.test(TF.k);
+ sheet(shx(TF.k==='new'?'＋ '+L('Nouveau créneau','New slot','Új idősáv'):'🕒 '+esc(TF.n))+'<div class="tlf"><label>'+L('Heure','Time','Időpont')+'<input id="tlt" type="time" value="'+esc(TF.t)+'"></label>'+
+  (cust?'<label>'+L('Nom','Name','Név')+'<input id="tln" maxlength="40" value="'+esc(TF.n)+'" placeholder="'+L('Ex. : Sport','E.g. Workout','Pl. Edzés')+'"></label><div class="tle">'+TLE.map(function(e){return '<button type="button" class="'+(TF.e===e?'on':'')+'" data-a="tlemo" data-v="'+e+'">'+e+'</button>'}).join('')+'</div>':'')+
+  '<button type="button" class="tlok" data-a="tlsave">'+L('Enregistrer','Save','Mentés')+'</button>'+
+  (TF.p?'<button type="button" class="tlok s" data-a="tlrun" data-v="'+TF.p+'">▶ '+L('Ouvrir la routine','Open the routine','Rutin megnyitása')+'</button>':'')+
+  (/^s:/.test(TF.k)?'<button type="button" class="link" data-a="tldel">🗑️ '+L('Supprimer ce créneau','Delete this slot','Idősáv törlése')+'</button>':'')+'</div>');mid()}
+function grab(){if(!TF)return;var t=$$('tlt'),n=$$('tln');if(t&&t.value)TF.t=t.value;if(n)TF.n=n.value.trim()}
+ACT.tlopen=function(k){if(k==='pri'){var e=$$('d2_pri');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return}
+ var x=items().filter(function(y){return y.k===k})[0];if(!x)return;TF={k:k,t:x.t,n:x.n,e:x.e,p:x.p};tlSheet()};
+ACT.tladd=function(){var h=new Date();h.setHours(h.getHours()+1);TF={k:'new',t:pad(h.getHours())+':00',n:'',e:'🎯'};tlSheet()};
+ACT.tlemo=function(e){if(!TF)return;grab();TF.e=e;tlSheet()};
+ACT.tlsave=function(){if(!TF)return;grab();load();var t=V.tl;if(!/^\d\d:\d\d$/.test(TF.t))return;
+ if(TF.k==='new'){if(!TF.n){var n=$$('tln');if(n)n.focus();return}t.slots.push({id:Date.now().toString(36),t:TF.t,n:TF.n.slice(0,40),e:TF.e});var first=!V.slotxp;if(first)V.slotxp=1;sv();TF=null;shClose();render();if(first&&PROTO.addXP)PROTO.addXP(5);return}
+ if(/^s:/.test(TF.k)){var s=t.slots.filter(function(y){return 's:'+y.id===TF.k})[0];if(s){s.t=TF.t;s.n=(TF.n||s.n).slice(0,40);s.e=TF.e}}else t[TF.k]=TF.t;
+ sv();TF=null;shClose();render()};
+ACT.tldel=function(){if(!TF)return;load();V.tl.slots=V.tl.slots.filter(function(y){return 's:'+y.id!==TF.k});sv();TF=null;shClose();render()};
+ACT.tlrun=function(p){shClose();TF=null;if(ACT.d2tab)ACT.d2tab(p);var e=$$('d2_rt');if(e&&e.classList.contains('lyhid')&&ACT.lyshow)ACT.lyshow('#d2_rt');var D2=PROTO.DASH2;if(D2&&!D2.open&&ACT.d2rtopen)ACT.d2rtopen();else{e=$$('d2_rt');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}};
+ACT.tlcal=function(){sheet(shx('📅 '+L('Connecter mon agenda','Connect my calendar','Naptár csatlakoztatása'))+'<p style="margin:0;font-weight:600">'+L('Prochainement : tes rendez-vous Google ou Apple apparaîtront ici, à côté de tes routines.','Coming soon: your Google or Apple events will show here, next to your routines.','Hamarosan: a Google- vagy Apple-eseményeid itt jelennek meg a rutinjaid mellett.')+'</p><p class="d2note" style="margin:0">'+L('En attendant, ajoute tes créneaux à la main avec « + Ajouter un créneau ».','Meanwhile, add your slots by hand with “+ Add a slot”.','Addig add hozzá kézzel az idősávjaidat.')+'</p>');mid()};
+window.TLAPI={items:items,load:function(){load();return V}};
 })();
 </script>
 </body></html>

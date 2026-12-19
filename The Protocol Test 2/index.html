@@ -6658,7 +6658,7 @@ html.lyon .lyi{pointer-events:none}html.lyon .lyi .lytb{pointer-events:auto}
 /* ===== New Test : Agencer mes pages (réordonner / masquer les tuiles de chaque page, et le menu du bas) ===== */
 function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
 var KEY='protocol_layout_v1',Y,ON=false;
-function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
+function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19}if(Y._v<20){if(Y.dashb&&Y.dashb.order){var o=Y.dashb.order.filter(function(k){return k!=='#dbx'}),j=o.indexOf('d2card');o.splice(j<0?o.length:j+1,0,'#dbx');Y.dashb.order=o;if(Y.dashb.hid)delete Y.dashb.hid['#dbx']}Y._v=20;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
 function pkey(){return (S.tab||'')+(S.sub?'/'+S.sub:'')}
 function box(){var v=document.querySelector('#main .view');if(!v)return null;var c=v;for(var i=0;i<4;i++){var k=[].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')});if(k.length===1&&k[0].children.length>1)c=k[0];else break}return c}
@@ -6668,7 +6668,7 @@ function ikey(e,i,seen){var cls=(e.className||'').toString().split(/\s+/).filter
  if(e.id)k='#'+e.id;else if(e.getAttribute('data-a'))k='@'+e.getAttribute('data-a')+':'+(e.getAttribute('data-v')||'');else if(dist)k=dist;else{var d=e.querySelector('[data-a]');k=(cls[0]||e.tagName.toLowerCase())+(d?'>'+d.getAttribute('data-a')+':'+(d.getAttribute('data-v')||''):'')}
  var n=k,j=2;while(seen[n])n=k+'~'+(j++);seen[n]=1;return n}
 function name(e){var h=e.querySelector('h1,h2,h3,b,strong')||e;return (h.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||'…'}
-var DEF={dashb:{order:['d2top','dsep','say','d2card','#d2_state','#d2_tl','#d2_pri','#d2_todo','@d4org:'],rest:'hide',hid:{}}};
+var DEF={dashb:{order:['d2top','dsep','say','d2card','#dbx','#d2_state','#d2_tl','#d2_pri','#d2_todo','@d4org:'],rest:'hide',hid:{}}};
 function items(c){var seen={};return [].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'}).map(function(e,i){var k=ikey(e,i,seen);e.setAttribute('data-ly',k);return e})}
 function apply(){load();var c=box();if(!c)return;var its=items(c);var P=Y[pkey()];if(P&&P.order&&P.order.length){var pos={};P.order.forEach(function(k,i){pos[k]=i});var known=its.filter(function(e){return pos[e.getAttribute('data-ly')]!=null}).sort(function(a,b){return pos[a.getAttribute('data-ly')]-pos[b.getAttribute('data-ly')]});var res=[],ki=0;its.forEach(function(e){res.push(pos[e.getAttribute('data-ly')]!=null?known[ki++]:e)});var last=null;res.forEach(function(e){if(last){if(last.nextSibling!==e)c.insertBefore(e,last.nextSibling)}else if(c.firstElementChild!==e&&!(c.firstElementChild&&c.firstElementChild.classList.contains('back')))c.insertBefore(e,c.firstElementChild);last=e})}
  if(!P&&DEF[pkey()]){var D=DEF[pkey()],first=D.order.map(function(k){return its.filter(function(e){return e.getAttribute('data-ly')===k})[0]}).filter(Boolean),rest=its.filter(function(e){return first.indexOf(e)<0}),last2=null;first.concat(rest).forEach(function(e){if(last2){if(last2.nextSibling!==e)c.insertBefore(e,last2.nextSibling)}else{var f0=[].filter.call(c.children,function(x){return !x.classList.contains('back')})[0];if(f0!==e)c.insertBefore(e,f0)}last2=e})}
@@ -7111,4 +7111,136 @@ PROTO.GARDEN.state=function(){return V};
 #sheetin.d2dom{background:var(--pt)!important}
 html[data-theme=dark] .tdi.tdc{background:var(--card)!important}
 </style>
+<style>
+/* routine colorée selon le moment */
+#main .d2rt.rtp{background:linear-gradient(170deg,var(--rb),var(--card) 75%)!important}
+html[data-theme=dark] #main .d2rt.rtp,html:not([data-theme=light]) #main .d2rt.rtp{background:linear-gradient(170deg,color-mix(in srgb,var(--rc) 28%,var(--card)),var(--card) 75%)!important}
+#main .d2rt.rtp .d2bar u{background:var(--rc)!important}
+#main .d2rt.rtp .d2tabs button.on{background:var(--rc)!important;color:#fff!important}
+.rti-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:10px 0 8px;border-radius:16px;border:2.5px dashed var(--rc,var(--ol));background:color-mix(in srgb,var(--rc,#FFDA43) 16%,transparent);font:700 15px var(--font);color:var(--ink)}
+.rti-open span{font-size:16px}
+/* fenêtre idées */
+#sheetin.rtis{background:linear-gradient(var(--rb) 0,var(--rb) 120px,var(--bg) 300px)!important;color:#19163D}
+html[data-theme=dark] #sheetin.rtis,html:not([data-theme=light]) #sheetin.rtis{background:linear-gradient(color-mix(in srgb,var(--rc) 30%,var(--bg)) 0,var(--bg) 260px)!important;color:var(--ink)}
+.rti-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rti-tabs button{min-height:42px;border-radius:14px;border:2.5px solid var(--ol);background:var(--rb);font:700 14px var(--font);color:#19163D}
+.rti-tabs button.on{background:var(--rc);color:#fff;box-shadow:0 3px 0 var(--ol)}
+.rti-dur{display:flex;gap:6px;flex-wrap:wrap}
+.rti-dur button{min-height:34px;padding:0 12px;border-radius:17px;border:2px solid var(--ol);background:var(--card);font:700 13px var(--font);color:var(--ink)}
+.rti-dur button.on{background:#19163D;color:#fff}
+.rti-card{position:relative;border:2.5px solid var(--ol);border-radius:20px;background:var(--card);padding:14px;box-shadow:0 4px 0 var(--ol);color:var(--ink)}
+.rti-h{display:flex;align-items:center;gap:12px}
+.rti-e{width:50px;height:50px;flex:0 0 auto;border-radius:16px;border:2.5px solid var(--ol);background:var(--rb);display:flex;align-items:center;justify-content:center;font-size:26px}
+.rti-h div{flex:1;min-width:0}.rti-h b{display:block;font:700 18px var(--font)}.rti-h small{font:600 13px var(--font);color:var(--soft,#6b6690)}
+.rti-ref{width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:2.5px solid var(--ol);background:var(--rc);font-size:19px;box-shadow:0 3px 0 var(--ol)}
+.rti-ref:active{transform:rotate(180deg);transition:transform .25s}
+.rti-why{margin:10px 0 6px;font:500 14px/1.45 var(--font)}
+.rti-card ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rti-card li{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 10px;border-radius:12px;background:color-mix(in srgb,var(--rc) 14%,var(--card));font:700 14.5px var(--font)}
+.rti-card li span{font-size:19px}
+.rti-n{position:absolute;right:14px;bottom:-24px;font:600 12px var(--font);color:var(--soft,#6b6690)}
+.rti-go{margin-top:14px;min-height:50px;border-radius:16px;border:2.5px solid var(--ol);background:var(--rc);color:#fff;font:700 16px var(--font);box-shadow:0 4px 0 var(--ol)}
+.rti-add{min-height:46px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);color:var(--ink);font:700 14.5px var(--font)}
+.rti-own{min-height:44px;border-radius:16px;border:2.5px dashed var(--ol);background:transparent;color:var(--ink);font:700 14.5px var(--font)}
+/* choix du dashboard */
+#main .dbx{padding-bottom:12px}
+.dbx-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dbx-row::-webkit-scrollbar{display:none}
+.dbx-row button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:84px;height:72px;padding:0 10px;border-radius:18px;border:2.5px solid var(--ol);background:color-mix(in srgb,var(--dc,#ccc) 22%,var(--card));font:700 13px var(--font);color:var(--ink)}
+.dbx-row button span{font-size:22px}
+.dbx-row button.on{background:var(--dc,#FFDA43);color:#19163D;box-shadow:0 3px 0 var(--ol)}
+.dbx-row button.own{border-style:dashed;background:transparent}
+.dbx-row button.own.on{background:#FFDA43;border-style:solid}
+</style>
+<script>
+(function(){
+/* ===== New Test v20 : idées de routines (matin / midi / soir) + choix du dashboard ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function D2(){return PROTO.DASH2}
+function save2(){try{localStorage.setItem('protocol_dash2_v1',JSON.stringify(D2()))}catch(e){}}
+function autoTab(){var h=new Date().getHours();return h<11?'m':h<17?'n':'e'}
+function per(){var d=D2();return (d&&d.tab)||autoTab()}
+var PC={m:{c:'#F2A33A',bg:'#FFF0C9',n:['☀️ Matin','☀️ Morning','☀️ Reggel']},n:{c:'#2FB58C',bg:'#D6F5E8',n:['🌤️ Midi','🌤️ Midday','🌤️ Délben']},e:{c:'#7E6BE8',bg:'#E7DEFF',n:['🌙 Soir','🌙 Evening','🌙 Este']}};
+function pn(p){var x=PC[p].n;return L(x[0],x[1],x[2])}
+/* [emoji, titre FR, titre EN, minutes, pourquoi FR, pourquoi EN, étapes [[e,FR,EN],…]] */
+var R={m:[
+ ['⚡','Réveil express','Express wake-up',3,'Pour les matins pressés : l\'eau et la lumière réveillent le corps plus vite que le café.','For rushed mornings: water and light wake the body faster than coffee.',[['💧','Un grand verre d\'eau','A big glass of water'],['🪟','Ouvrir les rideaux','Open the curtains'],['🙆','10 étirements','10 stretches']]],
+ ['☀️','Matin lumière','Morning light',10,'La lumière du jour le matin règle ton horloge interne : plus d\'énergie le jour, meilleur sommeil le soir.','Morning daylight sets your body clock: more energy by day, better sleep at night.',[['💧','Un verre d\'eau','A glass of water'],['☀️','5 min dehors ou à la fenêtre','5 min outside or by the window'],['🫁','3 respirations profondes','3 deep breaths'],['📝','Choisir mes 3 priorités','Pick my 3 priorities']]],
+ ['🏃','Matin énergie','Energy morning',15,'Bouger un peu dès le réveil lance la circulation et la bonne humeur pour la journée.','Moving a little right after waking boosts circulation and mood for the day.',[['💧','Un verre d\'eau','A glass of water'],['🤸','7 min de mouvement','7 min of movement'],['🚿','30 s d\'eau fraîche à la douche','30 s of cool water in the shower'],['🍳','Petit-déj avec des protéines','Breakfast with protein']]],
+ ['🎯','Matin focus','Focus morning',12,'Clarifier ta journée avant les écrans t\'évite de la passer à réagir aux autres.','Planning your day before screens keeps you from spending it reacting to others.',[['📵','Pas de téléphone 20 min','No phone for 20 min'],['📝','Mes 3 priorités','My 3 priorities'],['🗓️','Bloquer 1 créneau focus','Block 1 focus slot'],['🫁','1 min de respiration','1 min of breathing']]],
+ ['🧘','Matin calme','Calm morning',20,'Les jours chargés, poser l\'esprit avant de commencer change toute la journée.','On busy days, settling your mind before you start changes the whole day.',[['💧','Un verre d\'eau','A glass of water'],['🧘','10 min de méditation','10 min of meditation'],['📓','3 lignes de journal','3 lines of journaling'],['🙏','1 gratitude','1 gratitude']]],
+ ['🛏️','Matin rangé','Tidy morning',5,'Une petite victoire dès le réveil donne de l\'élan pour la suite.','A small win right after waking gives momentum for the rest.',[['🛏️','Faire mon lit','Make my bed'],['💧','Un verre d\'eau','A glass of water'],['👕','Préparer ma tenue','Lay out my clothes'],['😊','Sourire au miroir','Smile in the mirror']]]],
+n:[
+ ['🍽️','Repas conscient','Mindful lunch',20,'Manger sans écran aide à sentir la faim et la satiété, et à mieux digérer.','Eating without screens helps you feel hunger and fullness, and digest better.',[['📵','Repas sans écran','Screen-free meal'],['🥗','Des légumes dans l\'assiette','Vegetables on the plate'],['🐢','Mâcher lentement','Chew slowly'],['💧','Un verre d\'eau','A glass of water']]],
+ ['🚶','Pause marche','Walking break',10,'Une courte marche après le repas réduit le coup de barre de l\'après-midi.','A short walk after lunch reduces the afternoon slump.',[['🚶','10 min de marche','10 min walk'],['☀️','Prendre la lumière','Get some daylight'],['💧','Un verre d\'eau','A glass of water']]],
+ ['⚡','Reset express','Express reset',2,'Quand la fatigue monte, 2 minutes suffisent pour relancer la machine.','When tiredness builds, 2 minutes are enough to restart.',[['🫁','Respiration 4-7-8','4-7-8 breathing'],['🙆','Étirer nuque et épaules','Stretch neck and shoulders'],['💧','Un verre d\'eau','A glass of water']]],
+ ['😴','Micro-sieste','Power nap',20,'Une sieste de moins de 20 min recharge sans abîmer le sommeil du soir.','A nap under 20 min recharges you without hurting night sleep.',[['📵','Mode avion','Airplane mode'],['😴','15 à 20 min allongé','15 to 20 min lying down'],['💧','Un verre d\'eau au réveil','A glass of water after']]],
+ ['🍅','Relance focus','Focus restart',8,'Faire le point à mi-journée garde le cap sur ce qui compte vraiment.','A midday check-in keeps you on what really matters.',[['✅','Cocher ce qui est fait','Tick what is done'],['🎯','Choisir la prochaine tâche','Pick the next task'],['🍅','Lancer un Pomodoro','Start a Pomodoro']]],
+ ['🌿','Pause anti-stress','Stress break',5,'Faire redescendre la pression au milieu de la journée, avant qu\'elle s\'accumule.','Release pressure in the middle of the day, before it builds up.',[['🫁','Respiration carrée 2 min','Box breathing 2 min'],['🎵','Une musique calme','A calm song'],['😊','Noter 1 chose positive','Note 1 good thing']]]],
+e:[
+ ['🌙','Sommeil profond','Deep sleep',20,'Baisser lumières et écrans 1 h avant le lit aide à s\'endormir plus vite.','Dimming lights and screens 1 h before bed helps you fall asleep faster.',[['📵','Couper les écrans','Screens off'],['💡','Lumières tamisées','Dim the lights'],['📖','10 min de lecture','10 min of reading'],['🛏️','Au lit à heure fixe','Bed at a set time']]],
+ ['📓','Bilan du jour','Daily review',5,'Revoir ta journée transforme l\'expérience en progrès.','Reviewing your day turns experience into progress.',[['🏆','3 victoires du jour','3 wins of the day'],['🔁','1 chose à améliorer','1 thing to improve'],['🙏','1 gratitude','1 gratitude']]],
+ ['🧹','Préparer demain','Prep tomorrow',10,'Préparer le soir, c\'est s\'offrir un matin sans stress.','Preparing in the evening gives you a stress-free morning.',[['🧹','Ranger 5 min','Tidy up 5 min'],['🎒','Préparer mes affaires','Pack my things'],['📝','Noter la priorité de demain','Write tomorrow\'s priority']]],
+ ['⚡','Soir express','Express evening',3,'Même fatigué, un mini-rituel dit à ton corps que la journée est finie.','Even when tired, a mini ritual tells your body the day is over.',[['🪥','Me brosser les dents','Brush my teeth'],['💧','Un verre d\'eau','A glass of water'],['📵','Téléphone hors de la chambre','Phone out of the bedroom']]],
+ ['🛁','Soir détente','Relaxing evening',15,'Relâcher les tensions du corps avant de dormir aide à mieux récupérer.','Releasing body tension before sleep helps you recover better.',[['🛁','Douche chaude','Warm shower'],['🙆','5 min d\'étirements doux','5 min gentle stretching'],['🫁','Respiration lente','Slow breathing']]],
+ ['💞','Soir connexion','Connection evening',15,'Un vrai moment avec tes proches fait du bien au moral.','Real time with your loved ones lifts your mood.',[['📵','Sans écran','No screens'],['💬','Parler de nos journées','Talk about our days'],['😊','Dire merci à quelqu\'un','Thank someone']]]]};
+var DUR=[['all','Toutes','All'],['q','⚡ Rapide','⚡ Quick'],['m','⏱️ Moyenne','⏱️ Medium'],['l','🧘 Longue','🧘 Long']];
+function fit(r,d){var m=r[3];return d==='all'||(d==='q'&&m<=5)||(d==='m'&&m>5&&m<=15)||(d==='l'&&m>15)}
+var I=null;
+function list(){return R[I.p].filter(function(r){return fit(r,I.d)})}
+function ideaSheet(){var Ls=list();if(!Ls.length){I.d='all';Ls=list()}var r=Ls[I.k%Ls.length],c=PC[I.p];
+ sheet(shx('✨ '+L('Idées de routines','Routine ideas','Rutinötletek'))+
+  '<div class="rti-tabs">'+['m','n','e'].map(function(p){return '<button type="button" class="'+(p===I.p?'on':'')+'" style="--rc:'+PC[p].c+';--rb:'+PC[p].bg+'" data-a="rtip" data-v="'+p+'">'+pn(p)+'</button>'}).join('')+'</div>'+
+  '<div class="rti-dur">'+DUR.map(function(d){return '<button type="button" class="'+(d[0]===I.d?'on':'')+'" data-a="rtid" data-v="'+d[0]+'">'+L(d[1],d[2])+'</button>'}).join('')+'</div>'+
+  '<div class="rti-card"><div class="rti-h"><span class="rti-e">'+r[0]+'</span><div><b>'+esc(L(r[1],r[2]))+'</b><small>⏱️ '+r[3]+' min · '+r[6].length+' '+L('étapes','steps','lépés')+'</small></div><button type="button" class="rti-ref" data-a="rtinext" aria-label="'+L('Une autre','Another one','Másik')+'">🔄</button></div>'+
+  '<p class="rti-why"><b>'+L('Pourquoi ? ','Why? ','Miért? ')+'</b>'+esc(L(r[4],r[5]))+'</p>'+
+  '<ol>'+r[6].map(function(s){return '<li><span>'+s[0]+'</span>'+esc(L(s[1],s[2]))+'</li>'}).join('')+'</ol>'+
+  '<small class="rti-n">'+((I.k%Ls.length)+1)+' / '+Ls.length+'</small></div>'+
+  '<button type="button" class="rti-go" data-a="rtiuse">✅ '+L('Utiliser pour mon ','Use for my ','Használat: ')+pn(I.p).replace(/^\S+\s/,'').toLowerCase()+'</button>'+
+  '<button type="button" class="rti-add" data-a="rtiadd">＋ '+L('Ajouter ces étapes à ma routine','Add these steps to my routine','Lépések hozzáadása')+'</button>'+
+  '<button type="button" class="rti-own" data-a="rtiown">✍️ '+L('Créer la mienne à la main','Write my own','Saját rutin írása')+'</button>');
+ var si=document.getElementById('sheetin');if(si){si.classList.add('rtis');si.style.setProperty('--rc',c.c);si.style.setProperty('--rb',c.bg)}}
+ACT.rtidea=function(p){I={p:(p&&PC[p])?p:per(),d:'all',k:0};ideaSheet()};
+ACT.rtip=function(p){I.p=p;I.k=0;ideaSheet()};
+ACT.rtid=function(d){I.d=d;I.k=0;ideaSheet()};
+ACT.rtinext=function(){I.k++;ideaSheet()};
+function steps(){var Ls=list(),r=Ls[I.k%Ls.length];return r[6].map(function(s){return {t:L(s[1],s[2]).slice(0,40),e:s[0],time:''}})}
+function done(msg){var d=D2();d.tab=I.p;d.open=true;save2();I=null;shClose();render();toast(msg);var e=document.getElementById('d2_rt');if(e&&e.classList.contains('lyhid')&&ACT.lyshow)ACT.lyshow('#d2_rt');e=document.getElementById('d2_rt');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'})}
+ACT.rtiuse=function(){if(!I)return;var d=D2();d.rt[I.p]=steps().slice(0,8);var t=td();if(d.rd&&d.rd[t])d.rd[t][I.p]=[];done('✅ '+L('Nouvelle routine prête','New routine ready','Új rutin kész'))};
+ACT.rtiadd=function(){if(!I)return;var d=D2(),Lr=d.rt[I.p]||(d.rt[I.p]=[]),n=0;steps().forEach(function(s){if(Lr.length<8&&!Lr.some(function(x){return x.t===s.t})){Lr.push(s);n++}});if(!n){toast(L('Ta routine est pleine (8 étapes max)','Your routine is full (8 steps max)','Tele van (max 8)'));return}done('＋ '+n+' '+L('étapes ajoutées','steps added','lépés hozzáadva'))};
+ACT.rtiown=function(){if(!I)return;var p=I.p,d=D2();d.tab=p;save2();I=null;shClose();render();if(ACT.d2rted)ACT.d2rted()};
+/* routine colorée selon le moment + bouton Idées */
+var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments),p=per(),c=PC[p];
+ h=h.replace(/<div class="card d2rt([^"]*)" id="d2_rt">/,'<div class="card d2rt$1 rtp" id="d2_rt" style="--rc:'+c.c+';--rb:'+c.bg+'">');
+ h=h.replace(/(<div class="d2btns"><button type="button" class="go" data-a="d2run">)/,'<button type="button" class="rti-open" data-a="rtidea" data-v="'+p+'">✨ '+L('Idées de routines','Routine ideas','Rutinötletek')+' <span>🔄</span></button>$1');
+ return h+dbx()};
+/* ===== Choisir son dashboard ===== */
+var DK='protocol_dbx_v1',TOP=['d2top','dsep','say','d2card','#dbx'];
+var PRE=[
+ ['eq','⚖️','Équilibre','Balance','#FFDA43',['#d2_state','#d2_tl','#d2_pri','#d2_todo']],
+ ['pro','🚀','Productivité','Productivity','#5AA9FF',['#d2_pri','#d2_todo','#d2_tl','@dlink:pomo','#d2_quests']],
+ ['rt','🌤️','Routines','Routines','#F2A33A',['#d2_rt','#d2_tl','#d33_hb','#d2_pri']],
+ ['sleep','😴','Sommeil','Sleep','#7E6BE8',['#d2_rt','#d2_tl','#d2_state','#d8_gd']],
+ ['body','🏃','Forme','Fitness','#2FB58C',['#dx_card','#d2_rt','evc','#d2_quests']],
+ ['mind','🧠','Mental','Mind','#FF7FB0',['#d2_state','#d33_hb','card>dtip:','@dlink:wheel','#d8_gd']],
+ ['grow','🌱','Progression','Growth','#8BD36B',['#dx_card','#pp_card','#d33_hb','#d8_gd','#d2_pri']]];
+function cur(){try{return localStorage.getItem(DK)||''}catch(e){return ''}}
+function dbx(){var c=cur();return '<div class="card dbx" id="dbx"><div class="dh"><b>🧩 '+L('Mon dashboard','My dashboard','Saját dashboard')+'</b><small>'+L('Choisis ton style','Pick your style','Válassz stílust')+'</small></div><div class="dbx-row">'+
+ PRE.map(function(x){return '<button type="button" class="'+(c===x[0]?'on':'')+'" style="--dc:'+x[4]+'" data-a="dbxset" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+L(x[2],x[3])+'</button>'}).join('')+
+ '<button type="button" class="own'+(c==='own'?' on':'')+'" data-a="dbxown"><span>✏️</span>'+L('Sur mesure','Custom','Egyedi')+'</button></div></div>'}
+function lyset(order){var K='protocol_layout_v1',Y;try{Y=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){Y={}}
+ var all=[].map.call(document.querySelectorAll('#main [data-ly]'),function(e){return e.getAttribute('data-ly')}).filter(function(k){return k&&k.indexOf('@lynav')<0});
+ var full=TOP.concat(order).concat(['@d4org:']),hid={};all.forEach(function(k){if(full.indexOf(k)<0){full.push(k);hid[k]=1}});
+ Y.dashb={order:full,hid:hid};Y._v=Math.max(Y._v||0,20);try{localStorage.setItem(K,JSON.stringify(Y))}catch(e){}}
+ACT.dbxset=function(k){var x=PRE.filter(function(y){return y[0]===k})[0];if(!x)return;lyset(x[5]);try{localStorage.setItem(DK,k)}catch(e){}render();toast(x[1]+' '+L('Dashboard ','Dashboard ','Dashboard ')+L(x[2],x[3]))};
+ACT.dbxown=function(){try{localStorage.setItem(DK,'own')}catch(e){}render();if(ACT.d4org)ACT.d4org()};
+/* toute modification à la main = sur mesure */
+['lyshow','lyhide','lyup','lydn','lyreset'].forEach(function(a){var o=ACT[a];if(o)ACT[a]=function(){var r=o.apply(this,arguments);try{if(cur()&&cur()!=='own')localStorage.setItem(DK,'own')}catch(e){}return r}});
+var oSh=window.sheet;window.sheet=function(){var si=document.getElementById('sheetin');if(si)si.classList.remove('rtis');return oSh.apply(this,arguments)};
+window.V20={R:R,PRE:PRE,per:per};
+})();
+</script>
 </body></html>

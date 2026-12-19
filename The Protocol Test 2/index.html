@@ -7741,28 +7741,28 @@ function lm(m){try{return lumi(m||'happy')}catch(e){return ''}}
 /* seuils calibrés par simulation (1000 joueurs × 3 profils) : 1er déblocage le 1er jour, écarts qui grandissent */
 var U=[
  ['u1',20,'💜','tile',['#lcx'],['Lumi te conseille','Lumi\'s advice'],['Un conseil utile chaque jour, et des défis de 2 minutes.','A useful tip every day, and 2-minute challenges.'],['Touche 2 min quand tu as un petit moment.','Tap 2 min when you have a moment.']],
- ['u2',40,'🌡️','tile',['#d2_state'],['Mon état du jour','My day check'],['Ton check-in de 30 secondes : humeur, énergie, sommeil.','Your 30-second check-in: mood, energy, sleep.'],['Fais-le chaque matin pour suivre comment tu vas.','Do it every morning to track how you feel.']],
- ['u3',80,'🚀','tile',['#d2_pri'],['Mes 3 priorités','My 3 priorities'],['Les 3 choses qui comptent vraiment aujourd\'hui.','The 3 things that really matter today.'],['Choisis-les le matin, coche-les dans la journée.','Pick them in the morning, tick them during the day.']],
- ['u4',110,'🧰','tab',['tools'],['Les Outils','Tools'],['Ta boîte à outils : hydratation et check-in pour commencer.','Your toolbox: hydration and check-in to start.'],['Chaque jour où tu utilises un outil, il monte de niveau.','Each day you use a tool, it levels up.']],
- ['u5',150,'✏️','feat',['@d4org:'],['Modifier mon dashboard','Edit my dashboard'],['Ton accueil devient à toi : ajoute, enlève, déplace tes tuiles et change tes anneaux.','Your home becomes yours: add, remove, move tiles and change your rings.'],['Touche « Modifier mon dashboard » sous tes anneaux.','Tap “Edit my dashboard” under your rings.']],
- ['u6',220,'📝','tile',['#d2_todo'],['Ma to-do','My to-do'],['Tout le reste, rangé par domaine et en couleur.','Everything else, sorted by area and colour.'],['Touche ＋, choisis le domaine, écris ou prends un exemple.','Tap ＋, pick the area, write or pick an example.']],
- ['u7',280,'🎡','tab',['wheel'],['La Roue de la vie','The wheel of life'],['6 domaines de ta vie notés de 0 à 10 : ton point de départ.','6 areas of your life rated 0 to 10: your starting point.'],['Fais la découverte rapide : 2 minutes.','Do the quick discovery: 2 minutes.']],
- ['u8',340,'🌤️','tile',['#d2_rt'],['Ma routine','My routine'],['Tes routines du matin, du midi et du soir, avec 18 idées prêtes.','Your morning, midday and evening routines, with 18 ready ideas.'],['Ouvre « Idées de routines » et choisis celle qui te va.','Open “Routine ideas” and pick one that fits you.']],
- ['u9',430,'🕒','tile',['#d2_tl'],['Ma timeline du jour','Today timeline'],['Ta journée en un coup d\'œil, avec tes créneaux.','Your day at a glance, with your slots.'],['Ajoute un créneau pour ton sport, ton travail…','Add a slot for your workout, your work…']],
- ['u10',510,'⏱️','tile',['@dlink:pomo'],['Pomodoro et défis 5 min','Pomodoro and 5-min challenges'],['Des sessions de focus et des défis un peu plus longs.','Focus sessions and slightly longer challenges.'],['Essaie un défi de 5 minutes dans « Lumi te conseille ».','Try a 5-minute challenge in “Lumi\'s advice”.']],
- ['u11',600,'🌱','tile',['#d33_hb'],['Mes mini-habitudes','My mini-habits'],['Une action de 30 secondes accrochée à un moment que tu fais déjà.','A 30-second action attached to something you already do.'],['Crée ta première mini-habitude en 4 étapes.','Create your first mini-habit in 4 steps.']],
- ['u12',700,'🎁','tab',['shop'],['Récompenses','Rewards'],['Dépense tes points, habille Lumi, débloque des codes.','Spend your points, dress Lumi, unlock codes.'],['Tes points viennent de tes actions, jamais du hasard.','Your points come from your actions, never from luck.']],
- ['u13',810,'🌙','tool',['bed','chrono'],['Outils sommeil','Sleep tools'],['Ton heure de coucher idéale et ton chronotype.','Your ideal bedtime and your chronotype.'],['Ouvre-les dans Outils › Ma boîte à outils.','Open them in Tools › My toolbox.']],
- ['u14',940,'🌳','tile',['#d8_gd'],['Le jardin de Lumi','Lumi\'s garden'],['Tes actions d\'hier deviennent des gouttes qui font pousser un arbre.','Yesterday\'s actions become drops that grow a tree.'],['Récolte tes gouttes chaque matin.','Collect your drops every morning.']],
- ['u15',1080,'⚔️','tile',['#d2_quests'],['Quêtes du jour','Daily quests'],['3 petites quêtes chaque jour.','3 small quests every day.'],['Fais-en une quand tu veux un petit défi.','Do one when you want a small challenge.']],
- ['u16',1230,'🧠','tool',['stress','player'],['Stress et profil de joueur','Stress and player profile'],['Mesure ton stress et découvre comment tu avances le mieux.','Measure your stress and learn how you progress best.'],['Chaque test prend environ 1 minute.','Each test takes about 1 minute.']],
- ['u17',1390,'🔟','feat',['c10'],['Défis 10 minutes','10-minute challenges'],['Des défis plus complets : marche, circuit, rituel du soir…','Fuller challenges: walk, circuit, evening ritual…'],['Dans « Lumi te conseille », touche 10 min.','In “Lumi\'s advice”, tap 10 min.']],
- ['u18',1570,'🃏','tile',['#dx_card'],['Mes piliers','My pillars'],['150 cartes pour apprendre, domaine par domaine.','150 cards to learn, area by area.'],['Commence par le pilier Performance.','Start with the Performance pillar.']],
- ['u19',1770,'📈','tile',['card','evc'],['Ma semaine et mon évolution','My week and my progress'],['Ta semaine en un coup d\'œil, poids, mesures et photos.','Your week at a glance, weight, measures and photos.'],['Note une mesure par semaine, pas plus.','Log one measure a week, no more.']],
- ['u20',1970,'🗺️','tile',['#pp_card'],['Mon parcours','My path'],['Ton chemin de niveaux, étape par étape.','Your level path, step by step.'],['Regarde la prochaine étape et ce qu\'elle t\'apporte.','See the next step and what it brings.']],
- ['u21',2200,'📏','tool',['imc','metab','goal'],['Corps et énergie (adultes)','Body and energy (adults)'],['IMC, métabolisme et objectif calories. Réservé aux adultes.','BMI, metabolism and calorie goal. Adults only.'],['Ce sont des repères, pas un avis médical.','These are guides, not medical advice.']],
- ['u22',2420,'🚀','tile',['@dlink:uy','sec','@drem:','@dlink:wheel'],['Univers, Lab et plus','Universe, Lab and more'],['Univers, UNLOCK You, Learning Lab, Fasting (adultes), raccourcis et rappels.','Universe, UNLOCK You, Learning Lab, Fasting (adults), shortcuts and reminders.'],['Explore à ton rythme.','Explore at your own pace.']],
- ['u23',2650,'👑','crown',[],['La couronne de Lumi','Lumi\'s crown'],['Tu as retrouvé tous les morceaux : Lumi récupère sa couronne !','You found every piece: Lumi gets her crown back!'],['Merci d\'avoir pris soin de toi tout ce temps.','Thank you for taking care of yourself all this time.']]];
+ ['u2',30,'🌡️','tile',['#d2_state'],['Mon état du jour','My day check'],['Ton check-in de 30 secondes : humeur, énergie, sommeil.','Your 30-second check-in: mood, energy, sleep.'],['Fais-le chaque matin pour suivre comment tu vas.','Do it every morning to track how you feel.']],
+ ['u3',40,'🚀','tile',['#d2_pri'],['Mes 3 priorités','My 3 priorities'],['Les 3 choses qui comptent vraiment aujourd\'hui.','The 3 things that really matter today.'],['Choisis-les le matin, coche-les dans la journée.','Pick them in the morning, tick them during the day.']],
+ ['u4',50,'🧰','tab',['tools'],['Les Outils','Tools'],['Ta boîte à outils : hydratation et check-in pour commencer.','Your toolbox: hydration and check-in to start.'],['Chaque jour où tu utilises un outil, il monte de niveau.','Each day you use a tool, it levels up.']],
+ ['u5',80,'✏️','feat',['@d4org:'],['Modifier mon dashboard','Edit my dashboard'],['Ton accueil devient à toi : ajoute, enlève, déplace tes tuiles et change tes anneaux.','Your home becomes yours: add, remove, move tiles and change your rings.'],['Touche « Modifier mon dashboard » sous tes anneaux.','Tap “Edit my dashboard” under your rings.']],
+ ['u6',120,'📝','tile',['#d2_todo'],['Ma to-do','My to-do'],['Tout le reste, rangé par domaine et en couleur.','Everything else, sorted by area and colour.'],['Touche ＋, choisis le domaine, écris ou prends un exemple.','Tap ＋, pick the area, write or pick an example.']],
+ ['u7',180,'🎡','tab',['wheel'],['La Roue de la vie','The wheel of life'],['6 domaines de ta vie notés de 0 à 10 : ton point de départ.','6 areas of your life rated 0 to 10: your starting point.'],['Fais la découverte rapide : 2 minutes.','Do the quick discovery: 2 minutes.']],
+ ['u8',240,'🌤️','tile',['#d2_rt'],['Ma routine','My routine'],['Tes routines du matin, du midi et du soir, avec 18 idées prêtes.','Your morning, midday and evening routines, with 18 ready ideas.'],['Ouvre « Idées de routines » et choisis celle qui te va.','Open “Routine ideas” and pick one that fits you.']],
+ ['u9',320,'🕒','tile',['#d2_tl'],['Ma timeline du jour','Today timeline'],['Ta journée en un coup d\'œil, avec tes créneaux.','Your day at a glance, with your slots.'],['Ajoute un créneau pour ton sport, ton travail…','Add a slot for your workout, your work…']],
+ ['u10',400,'⏱️','tile',['@dlink:pomo'],['Pomodoro et défis 5 min','Pomodoro and 5-min challenges'],['Des sessions de focus et des défis un peu plus longs.','Focus sessions and slightly longer challenges.'],['Essaie un défi de 5 minutes dans « Lumi te conseille ».','Try a 5-minute challenge in “Lumi\'s advice”.']],
+ ['u11',480,'🌱','tile',['#d33_hb'],['Mes mini-habitudes','My mini-habits'],['Une action de 30 secondes accrochée à un moment que tu fais déjà.','A 30-second action attached to something you already do.'],['Crée ta première mini-habitude en 4 étapes.','Create your first mini-habit in 4 steps.']],
+ ['u12',600,'🎁','tab',['shop'],['Récompenses','Rewards'],['Dépense tes points, habille Lumi, débloque des codes.','Spend your points, dress Lumi, unlock codes.'],['Tes points viennent de tes actions, jamais du hasard.','Your points come from your actions, never from luck.']],
+ ['u13',700,'🌙','tool',['bed','chrono'],['Outils sommeil','Sleep tools'],['Ton heure de coucher idéale et ton chronotype.','Your ideal bedtime and your chronotype.'],['Ouvre-les dans Outils › Ma boîte à outils.','Open them in Tools › My toolbox.']],
+ ['u14',860,'🌳','tile',['#d8_gd'],['Le jardin de Lumi','Lumi\'s garden'],['Tes actions d\'hier deviennent des gouttes qui font pousser un arbre.','Yesterday\'s actions become drops that grow a tree.'],['Récolte tes gouttes chaque matin.','Collect your drops every morning.']],
+ ['u15',1000,'⚔️','tile',['#d2_quests'],['Quêtes du jour','Daily quests'],['3 petites quêtes chaque jour.','3 small quests every day.'],['Fais-en une quand tu veux un petit défi.','Do one when you want a small challenge.']],
+ ['u16',1160,'🧠','tool',['stress','player'],['Stress et profil de joueur','Stress and player profile'],['Mesure ton stress et découvre comment tu avances le mieux.','Measure your stress and learn how you progress best.'],['Chaque test prend environ 1 minute.','Each test takes about 1 minute.']],
+ ['u17',1340,'🔟','feat',['c10'],['Défis 10 minutes','10-minute challenges'],['Des défis plus complets : marche, circuit, rituel du soir…','Fuller challenges: walk, circuit, evening ritual…'],['Dans « Lumi te conseille », touche 10 min.','In “Lumi\'s advice”, tap 10 min.']],
+ ['u18',1530,'🃏','tile',['#dx_card'],['Mes piliers','My pillars'],['150 cartes pour apprendre, domaine par domaine.','150 cards to learn, area by area.'],['Commence par le pilier Performance.','Start with the Performance pillar.']],
+ ['u19',1760,'📈','tile',['card','evc'],['Ma semaine et mon évolution','My week and my progress'],['Ta semaine en un coup d\'œil, poids, mesures et photos.','Your week at a glance, weight, measures and photos.'],['Note une mesure par semaine, pas plus.','Log one measure a week, no more.']],
+ ['u20',1980,'🗺️','tile',['#pp_card'],['Mon parcours','My path'],['Ton chemin de niveaux, étape par étape.','Your level path, step by step.'],['Regarde la prochaine étape et ce qu\'elle t\'apporte.','See the next step and what it brings.']],
+ ['u21',2240,'📏','tool',['imc','metab','goal'],['Corps et énergie (adultes)','Body and energy (adults)'],['IMC, métabolisme et objectif calories. Réservé aux adultes.','BMI, metabolism and calorie goal. Adults only.'],['Ce sont des repères, pas un avis médical.','These are guides, not medical advice.']],
+ ['u22',2490,'🚀','tile',['@dlink:uy','sec','@drem:','@dlink:wheel'],['Univers, Lab et plus','Universe, Lab and more'],['Univers, UNLOCK You, Learning Lab, Fasting (adultes), raccourcis et rappels.','Universe, UNLOCK You, Learning Lab, Fasting (adults), shortcuts and reminders.'],['Explore à ton rythme.','Explore at your own pace.']],
+ ['u23',2770,'👑','crown',[],['La couronne de Lumi','Lumi\'s crown'],['Tu as retrouvé tous les morceaux : Lumi récupère sa couronne !','You found every piece: Lumi gets her crown back!'],['Merci d\'avoir pris soin de toi tout ce temps.','Thank you for taking care of yourself all this time.']]];
 var TOOLU={water:'u4',ci:'u4',pomo:'u10',bed:'u13',chrono:'u13',stress:'u16',player:'u16',evo:'u19',imc:'u21',metab:'u21',goal:'u21',fast:'u22'};
 var SUBU={tbx2:'u4',pomo:'u10',evo:'u19',univers:'u22',uy:'u22',lab:'u22',fasting:'u22'};
 var TABU={tools:'u4',wheel:'u7',shop:'u12'};
@@ -7892,5 +7892,97 @@ var oSh=window.sheet;window.sheet=function(h){if(typeof h==='string'&&/data-a="r
 setTimeout(function(){try{post()}catch(e){}},300);
 })();
 (function(){['lcdom','lcref','lcmin'].forEach(function(a){var o=ACT[a];if(o)ACT[a]=function(){if(!document.querySelector('#sheetin .lcch'))return;return o.apply(this,arguments)}})})();
+</script>
+<style>
+/* ===== v23 : fun ===== */
+.funpop{position:fixed;left:50%;top:14px;z-index:9999;display:flex;align-items:center;gap:10px;max-width:92vw;width:360px;padding:10px 14px;border-radius:20px;border:2.5px solid var(--ol,#19163D);background:var(--card,#fff);box-shadow:0 5px 0 var(--ol,#19163D);font-family:var(--font);color:var(--ink);transform:translate(-50%,-140%) scale(.9);opacity:0;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s;pointer-events:none}
+.funpop.on{transform:translate(-50%,0) scale(1);opacity:1}
+.funpop.gold{background:linear-gradient(100deg,#FFF0C9,#FFE1EE,#E7DEFF);color:#19163D}
+.fpi{width:46px;height:46px;flex:0 0 auto;border-radius:14px;border:2px solid var(--ol,#19163D);background:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;animation:fpwig 1s ease-in-out 2}
+@keyframes fpwig{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(10deg)}}
+.fpt{display:flex;flex-direction:column;min-width:0}.fpt b{font:800 16px var(--font)}.fpt small{font:600 13px/1.3 var(--font);color:inherit;opacity:.8}
+@media (prefers-reduced-motion:reduce){.funpop,.fpi{transition:none;animation:none}}
+.funstrip{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.funstrip button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:14px;border:2px solid var(--ol);background:var(--card);font:700 13px var(--font);color:var(--ink)}
+.fsl{white-space:nowrap}.fsd{display:flex;gap:4px;flex:1}
+.fsd i,.fwk i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ol);background:var(--bg)}
+.fsd i.a,.fwk i.a{background:#7EE0A8}.fsd i.p,.fwk i.p{background:#FFD84D}.fsd i.t,.fwk i.t{outline:2px solid #FF7FB0;outline-offset:1px}
+.fwk{display:flex;justify-content:center;gap:10px}.fwk i{width:26px;height:26px}
+.fwn{margin:0;text-align:center;font:600 15px var(--font)}.fwn b{font:800 20px var(--font)}
+.albg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.albg span{aspect-ratio:1;border-radius:12px;border:2px dashed color-mix(in srgb,var(--ol) 40%,transparent);display:flex;align-items:center;justify-content:center;font:700 14px var(--font);color:var(--soft,#8a85a8);background:var(--bg)}
+.albg span.o{border:2px solid var(--ol);background:var(--card);font-size:22px}
+.albg span.g{border:2px solid var(--ol);font-size:22px;background:linear-gradient(135deg,#FFF0C9,#FFE1EE,#E7DEFF);box-shadow:0 0 0 2px #FFD84D inset}
+</style>
+<script>
+(function(){
+/* ===== New Test v23 : plus fun — journée parfaite, autocollants, étincelles, coffre de la semaine, Lumi drôle ===== */
+if(!window.PROG)return;
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function dk(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function td(){return dk()}
+function wk(){var d=new Date();d.setHours(0,0,0,0);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dk(d)}
+/* seuils recalibrés (simulation 1000 joueurs avec journée parfaite + coffre) */
+var TH=[20,30,40,50,80,120,180,240,320,400,480,600,700,860,1000,1160,1340,1530,1760,1980,2240,2490,2770];
+PROG.U.forEach(function(u,i){if(TH[i])u[1]=TH[i]});
+/* --- autocollants : 60 de base + 20 par saison (mois) --- */
+var BASE=[['🦊','Renard malin','Clever fox'],['🐢','Tortue zen','Zen turtle'],['🦉','Hibou savant','Wise owl'],['🐙','Poulpe câlin','Cuddly octopus'],['🦄','Licorne','Unicorn'],['🐝','Abeille pro','Busy bee'],['🐳','Baleine chill','Chill whale'],['🦔','Hérisson','Hedgehog'],['🐧','Pingouin','Penguin'],['🦥','Paresseux… mais motivé','Sloth… but motivated'],['🐸','Grenouille','Frog'],['🦋','Papillon','Butterfly'],['🐼','Panda','Panda'],['🦁','Lion courage','Brave lion'],['🐨','Koala','Koala'],
+ ['🌵','Cactus','Cactus'],['🌻','Tournesol','Sunflower'],['🍄','Champignon','Mushroom'],['🌈','Arc-en-ciel','Rainbow'],['🌊','Vague','Wave'],['🌙','Lune','Moon'],['⭐','Étoile','Star'],['☄️','Comète','Comet'],['🪐','Planète','Planet'],['🌋','Volcan','Volcano'],['❄️','Flocon','Snowflake'],['🔥','Flamme','Flame'],['⚡','Éclair','Lightning'],['🌸','Fleur','Blossom'],['🍀','Trèfle','Clover'],
+ ['🥑','Avocat','Avocado'],['🍓','Fraise','Strawberry'],['🥕','Carotte','Carrot'],['🍉','Pastèque','Watermelon'],['🥦','Brocoli héros','Hero broccoli'],['🍋','Citron','Lemon'],['🫐','Myrtille','Blueberry'],['🍵','Thé','Tea'],['🥨','Bretzel','Pretzel'],['🍯','Miel','Honey'],
+ ['🎧','Casque','Headphones'],['📚','Livres','Books'],['🧩','Puzzle','Puzzle'],['🎯','Cible','Target'],['🚀','Fusée','Rocket'],['🛹','Skate','Skateboard'],['🎨','Palette','Palette'],['🎸','Guitare','Guitar'],['🏆','Trophée','Trophy'],['🧘','Zen','Zen'],
+ ['💎','Diamant','Diamond'],['🔮','Boule magique','Crystal ball'],['🗝️','Clé','Key'],['🧭','Boussole','Compass'],['🎈','Ballon','Balloon'],['🪁','Cerf-volant','Kite'],['🛸','OVNI','UFO'],['🏔️','Montagne','Mountain'],['🌅','Lever de soleil','Sunrise'],['👑','Mini-couronne','Mini crown']];
+var SEAS=[['❄️','Hiver','Winter',['⛄','🧣','☕','🎿','🦌','🌨️','🧤','🕯️','🎄','🍪','🐻‍❄️','🏂','🫖','🧦','🌟','🛷','🎁','🥶','🍫','🔔']],['🌸','Printemps','Spring',['🌷','🐣','🌱','🦋','🌼','🐝','🌦️','🍓','🐞','🌳','🪴','🐰','🌿','🥚','☔','🐦','🍃','🌺','🌈','🧺']],['☀️','Été','Summer',['🏖️','🍦','🌴','🩴','🏄','🍹','🐚','⛱️','🦀','🍉','🌞','🚲','🎡','🪸','🐬','🧃','🕶️','⛵','🌻','🎆']],['🍂','Automne','Autumn',['🍁','🎃','🌰','🍄','🦔','☕','🧥','🍎','🌧️','🦉','🍠','🕸️','🥧','📚','🐿️','🌫️','🍇','🧶','🪵','🌕']]];
+function season(){var m=new Date().getMonth();return SEAS[m<2||m===11?0:m<5?1:m<8?2:3]}
+var K='protocol_fun_v1',F;
+function load(){try{F=JSON.parse(localStorage.getItem(K)||'null')}catch(e){F=null}if(!F||typeof F!=='object')F={};F.st=F.st||{};F.days=F.days||{};F.perf=F.perf||{};F.wk=F.wk||{};F.sp=F.sp|0;F.last=F.last||''}
+function sv(){try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}}
+load();
+function pool(){var s=season(),m=new Date().getFullYear()+'-'+new Date().getMonth();return BASE.map(function(b,i){return {id:'b'+i,e:b[0],n:L(b[1],b[2]),set:L('Collection Lumi','Lumi collection','Lumi gyűjtemény')}}).concat(s[3].map(function(e,i){return {id:'s'+s[1]+i,e:e,n:L(s[1],s[2])+' '+(i+1),set:s[0]+' '+L('Saison','Season','Évszak')+' '+L(s[1],s[2])}}))}
+function nextSticker(){load();var P0=pool();return P0.filter(function(x){return !F.st[x.id]})[0]}
+function giveSticker(gold){load();var x=nextSticker();if(!x)return null;F.st[x.id]=gold?2:1;sv();return x}
+function shine(id){load();if(F.st[id]===1){F.st[id]=2;sv()}}
+/* --- toast festif (pas une fenêtre : ça ne coupe pas le jeu) --- */
+function pop(ic,t,s,gold){var d=document.createElement('div');d.className='funpop'+(gold?' gold':'');d.innerHTML='<span class="fpi">'+ic+'</span><span class="fpt"><b>'+esc(t)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</span>';document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});setTimeout(function(){d.classList.remove('on');setTimeout(function(){d.remove()},400)},2100)}
+var POPQ=[],POPB=false;function q(ic,t,s,g){POPQ.push([ic,t,s,g]);if(!POPB)nx()}function nx(){var a=POPQ.shift();if(!a){POPB=false;return}POPB=true;pop(a[0],a[1],a[2],a[3]);setTimeout(nx,2300)}
+function boom(){try{window.confetti&&window.confetti()}catch(e){}}
+/* --- Lumi drôle --- */
+var FUN={fr:['Tu viens de faire mieux que mon canapé. 🛋️','Lumi approuve. Lumi est fière. Lumi danse. 💃','+1 point de classe. Et de style. 😎','Je l\'écris dans mon journal intime : « il/elle assure ». 📓','Même ma couronne perdue serait jalouse. 👑','Petite action, grand effet papillon. 🦋','Ton futur toi te fait un high five. ✋','Je fais une roulade de joie. Imagine-la. 🌀','Énergie détectée. Niveau : impressionnant. ⚡','Si c\'était les JO, tu serais sur le podium. 🥇','Une de plus ! Les habitudes adorent la répétition. 🔁','Bip bip, ici Lumi : mission accomplie. 🛰️','Je note : humain très fiable. ✅','Ça, c\'est du développement personnel en direct. 📺','Respect. Je m\'incline. (Sans couronne, c\'est plus facile.) 🙇'],
+ en:['You just beat my couch. 🛋️','Lumi approves. Lumi is proud. Lumi dances. 💃','+1 class point. And style. 😎','Writing in my diary: “they rock”. 📓','Even my lost crown would be jealous. 👑','Small action, big butterfly effect. 🦋','Future you just high-fived you. ✋','I\'m doing a happy roll. Picture it. 🌀','Energy detected. Level: impressive. ⚡','If this were the Olympics, you\'d be on the podium. 🥇','One more! Habits love repetition. 🔁','Beep beep, Lumi here: mission accomplished. 🛰️','Noted: very reliable human. ✅','That\'s personal growth, live. 📺','Respect. I bow. (Easier without a crown.) 🙇']};
+function fun(){var a=FUN[S.lang==='fr'?'fr':'en'];load();F.fi=((F.fi|0)+1)%a.length;sv();return a[F.fi]}
+var SPARK={fr:['Étincelle ! Ma couronne brille un peu plus. ✨','Étincelle ! Je sens un morceau de couronne pas loin…','Étincelle ! Tu chauffes, tu chauffes… 🔥','Étincelle ! Continue, c\'est magique. 🪄'],en:['Spark! My crown shines a little more. ✨','Spark! I can feel a crown piece nearby…','Spark! You\'re getting warmer… 🔥','Spark! Keep going, it\'s magic. 🪄']};
+function quiet(){var e=document.getElementById('ucel');if(!e)return;var h=e.innerHTML;if(/⭐|🎁|🏅/.test(h))return;e.style.visibility='hidden';clearTimeout(quiet.t);quiet.t=setTimeout(function(){e.style.visibility=''},3500)}
+/* --- actions : réaction drôle, autocollant, journée parfaite, coffre de la semaine --- */
+var oPact=ACT.pact;ACT.pact=function(v){var st=PROG.state(),before=((st.done||{})[td()]||[]).length,was=((st.done||{})[td()]||[]).indexOf(+v)>=0,x0=S.xp|0;
+ var ot=window.toast;window.toast=function(){};try{oPact.apply(this,arguments)}finally{window.toast=ot}
+ quiet();if(was)return;load();var after=((PROG.state().done||{})[td()]||[]).length,gx=(S.xp|0)-x0;
+ var first=!F.days[td()];F.days[td()]=1;var w=wk(),chest=false;if(first){F.wk[w]=(F.wk[w]|0)+1;chest=F.wk[w]===4}var ks=Object.keys(F.days).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(function(z){delete F.days[z]});
+ var back=F.last&&F.last!==td()&&(new Date(td())-new Date(F.last))/864e5>=3;F.last=td();sv();
+ if(back)q('🤗',L('Te revoilà !','Welcome back!','Újra itt!'),L('Pas de pression : une action par jour, c\'est déjà top.','No pressure: one action a day is already great.','Semmi nyomás.'));
+ var head=(after>=3?'3/3':after+'/3')+(gx?' · +'+gx+' XP':'');if(first){var s=giveSticker(false);if(s)q(s.e,head+' · '+L('Autocollant !','Sticker!','Matrica!'),s.n+' — '+fun());else q('✅',head,fun())}else if(after<3)q(['🎉','💪','🌟'][after%3],head,fun());
+ if(after>=3&&!F.perf[td()]){F.perf[td()]=1;sv();
+  var pg=0;try{var g=UNI.grant('mission','perfect','life');pg=g&&!g.dup?(g.xp||0):0}catch(e){}
+  quiet();boom();var lastS=Object.keys(F.st).filter(function(k){return F.st[k]===1}).pop();if(lastS)shine(lastS);
+  q('🌈',L('Journée parfaite !','Perfect day!','Tökéletes nap!')+(gx?' +'+gx+' XP':''),(pg?'+'+pg+' XP · ':'')+L('ton autocollant du jour devient brillant ✨','today\'s sticker turns shiny ✨','a mai matricád csillog ✨'),true);
+  }
+ if(chest){var cx=0;try{var g2=UNI.grant('chest','week:'+w,'life');cx=g2&&!g2.dup?(g2.xp||0):0}catch(e){}quiet();var s2=giveSticker(true);setTimeout(boom,1500);
+   q('🎁',L('Coffre de la semaine !','Weekly chest!','Heti kincsesláda!'),(cx?'+'+cx+' XP':'')+(s2?' · '+s2.e+' '+s2.n:''),true)}
+ render()};
+/* étincelles tous les 50 XP */
+var lastXp=S.xp|0;var oR=render;render=function(){oR.apply(this,arguments);try{var x=S.xp|0;if(Math.floor(x/50)>Math.floor(lastXp/50)&&lastXp>0){var a=SPARK[S.lang==='fr'?'fr':'en'];load();F.sp=(F.sp+1)%a.length;F.spn=(F.spn|0)+1;sv();setTimeout(function(){q('✨',L('Étincelle','Spark','Szikra')+' · '+Math.floor(x/50)*50+' XP',a[F.sp])},300)}lastXp=x}catch(e){}};
+/* --- carte « Prochain déblocage » : semaine et album --- */
+function weekDots(){load();var w=wk(),d0=new Date(w+'T00:00:00'),h='';for(var i=0;i<7;i++){var d=new Date(d0);d.setDate(d0.getDate()+i);var k=dk(d);h+='<i class="'+(F.perf[k]?'p':F.days[k]?'a':'')+(k===td()?' t':'')+'"></i>'}return h}
+var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments);load();var n=F.wk[wk()]|0,got=Object.keys(F.st).length,tot=pool().length;
+ var strip='<div class="funstrip"><button type="button" data-a="funweek"><span class="fsl">🎁 '+L('Semaine','Week','Hét')+'</span><span class="fsd">'+weekDots()+'</span><small>'+(n>=4?'✓':Math.min(n,4)+'/4')+'</small></button><button type="button" data-a="album"><span class="fsl">📒 '+L('Album','Album','Album')+'</span><small>'+got+'/'+tot+'</small></button></div>';
+ return h.replace(/(<div class="card pnext[^"]*" id="pnext">[\s\S]*?<\/button>)(<\/div>)/,'$1'+strip+'$2')};
+ACT.funweek=function(){load();var n=F.wk[wk()]|0;sheet(shx('🎁 '+L('Coffre de la semaine','Weekly chest','Heti láda'))+'<div class="pstory">'+(function(){try{return lumi('happy')}catch(e){return ''}})()+'<div class="wbub"><p>'+L('Agis au moins 4 jours dans la semaine (pas forcément d\'affilée) et le coffre s\'ouvre. Une semaine ratée ? Aucune pénalité, on repart lundi.','Act on at least 4 days of the week (not necessarily in a row) and the chest opens. Missed a week? No penalty, we restart Monday.','Legalább 4 aktív nap a héten = láda. Nincs büntetés.')+'</p></div></div><div class="fwk">'+weekDots()+'</div><p class="fwn"><b>'+Math.min(n,4)+'/4</b> '+L('jours actifs','active days','aktív nap')+'</p><p class="pnote">🟡 '+L('journée parfaite','perfect day','tökéletes nap')+' · 🟢 '+L('au moins une action','at least one action','legalább egy lépés')+'</p>');var s=document.getElementById('sheet');if(s)s.classList.add('mid')};
+ACT.album=function(){load();var P0=pool(),sets={};P0.forEach(function(x){(sets[x.set]=sets[x.set]||[]).push(x)});
+ var got=Object.keys(F.st).length,gold=Object.keys(F.st).filter(function(k){return F.st[k]===2}).length;
+ var h='<div class="pstory">'+(function(){try{return lumi('happy')}catch(e){return ''}})()+'<div class="wbub"><p>'+L('Un autocollant par jour où tu agis. Journée parfaite = il devient brillant ✨. Chaque saison apporte 20 nouveaux autocollants.','One sticker per day you act. Perfect day = it turns shiny ✨. Each season brings 20 new stickers.','Naponta egy matrica.')+'</p></div></div><p class="fwn"><b>'+got+'/'+P0.length+'</b> · ✨ '+gold+' '+L(gold>1?'brillants':'brillant','shiny','csillogó')+'</p>';
+ Object.keys(sets).forEach(function(sn){h+='<b class="mdh">'+esc(sn)+'</b><div class="albg">'+sets[sn].map(function(x){var o=F.st[x.id];return '<span class="'+(o===2?'g':o?'o':'')+'" title="'+esc(o?x.n:'?')+'">'+(o?x.e:'?')+'</span>'}).join('')+'</div>'});
+ sheet(shx('📒 '+L('Mon album','My album','Albumom'))+h);var s=document.getElementById('sheet');if(s)s.classList.add('mid')};
+window.FUN23={pool:pool,state:function(){load();return F},TH:TH};
+})();
 </script>
 </body></html>

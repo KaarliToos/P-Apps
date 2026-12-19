@@ -1660,7 +1660,7 @@ document.getElementById('sheet').addEventListener('click',function(e){if(e.targe
 
 PROTO.DASH=D;PROTO.DASHX={D:function(){return D},d:d,ci:ci,pris:pris,MOODE:MOODE,SLE:SLE,tipPool:tipPool,lumiSt:lumiSt,dk:dk,save:saveD,tileD:tileD,discovered:discovered,esc:esc};
 render();
-if(!D.wel)setTimeout(welSheet,400);
+if(!D.wel)setTimeout(function(){if(!D.wel)welSheet()},400);
 })();
 </script>
 

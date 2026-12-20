@@ -6658,7 +6658,7 @@ html.lyon .lyi{pointer-events:none}html.lyon .lyi .lytb{pointer-events:auto}
 /* ===== New Test : Agencer mes pages (réordonner / masquer les tuiles de chaque page, et le menu du bas) ===== */
 function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
 var KEY='protocol_layout_v1',Y,ON=false;
-function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19}if(Y._v<20){if(Y.dashb&&Y.dashb.order){var o=Y.dashb.order.filter(function(k){return k!=='#dbx'}),j=o.indexOf('d2card');o.splice(j<0?o.length:j+1,0,'#dbx');Y.dashb.order=o;if(Y.dashb.hid)delete Y.dashb.hid['#dbx']}Y._v=20}if(Y._v<21){if(Y.dashb&&Y.dashb.order){var o2=Y.dashb.order.filter(function(k){return k!=='#dbx'&&k!=='@d4org:'&&k!=='#lcx'}),j2=o2.indexOf('d2card');if(j2<0)j2=o2.length-1;o2.splice(j2+1,0,'@d4org:');var j3=o2.indexOf('#d2_state');o2.splice(j3<0?j2+2:j3+1,0,'#lcx');Y.dashb.order=o2;if(Y.dashb.hid){delete Y.dashb.hid['#lcx'];delete Y.dashb.hid['@d4org:']}}Y._v=21}if(Y._v<22){if(Y.dashb&&Y.dashb.order&&Y.dashb.order.indexOf('#pnext')<0){var o4=Y.dashb.order,j4=o4.indexOf('d2card');o4.splice(j4<0?o4.length:j4+1,0,'#pnext');if(Y.dashb.hid)delete Y.dashb.hid['#pnext']}Y._v=22;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
+function load(){try{Y=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){Y=null}if(!Y||typeof Y!=='object')Y={};if(!Y._v||Y._v<18){delete Y.dashb;Y._v=18}if(Y._v<19){if(Y.dashb){Y.dashb.hid=Y.dashb.hid||{};Y.dashb.hid['#d33_hb']=1;Y.dashb.hid['#d8_gd']=1}Y._v=19}if(Y._v<20){if(Y.dashb&&Y.dashb.order){var o=Y.dashb.order.filter(function(k){return k!=='#dbx'}),j=o.indexOf('d2card');o.splice(j<0?o.length:j+1,0,'#dbx');Y.dashb.order=o;if(Y.dashb.hid)delete Y.dashb.hid['#dbx']}Y._v=20}if(Y._v<21){if(Y.dashb&&Y.dashb.order){var o2=Y.dashb.order.filter(function(k){return k!=='#dbx'&&k!=='@d4org:'&&k!=='#lcx'}),j2=o2.indexOf('d2card');if(j2<0)j2=o2.length-1;o2.splice(j2+1,0,'@d4org:');var j3=o2.indexOf('#d2_state');o2.splice(j3<0?j2+2:j3+1,0,'#lcx');Y.dashb.order=o2;if(Y.dashb.hid){delete Y.dashb.hid['#lcx'];delete Y.dashb.hid['@d4org:']}}Y._v=21}if(Y._v<22){if(Y.dashb&&Y.dashb.order&&Y.dashb.order.indexOf('#pnext')<0){var o4=Y.dashb.order,j4=o4.indexOf('d2card');o4.splice(j4<0?o4.length:j4+1,0,'#pnext');if(Y.dashb.hid)delete Y.dashb.hid['#pnext']}Y._v=22}if(Y._v<23){if(Y.dashb&&Y.dashb.order&&Y.dashb.order.indexOf('#plan1')<0){var o5=Y.dashb.order,j5=o5.indexOf('#pnext');if(j5<0)j5=o5.indexOf('d2card');o5.splice(j5<0?o5.length:j5+1,0,'#plan1');if(Y.dashb.hid)delete Y.dashb.hid['#plan1']}Y._v=23;try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
 function pkey(){return (S.tab||'')+(S.sub?'/'+S.sub:'')}
 function box(){var v=document.querySelector('#main .view');if(!v)return null;var c=v;for(var i=0;i<4;i++){var k=[].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')});if(k.length===1&&k[0].children.length>1)c=k[0];else break}return c}
@@ -6668,7 +6668,7 @@ function ikey(e,i,seen){var cls=(e.className||'').toString().split(/\s+/).filter
  if(e.id)k='#'+e.id;else if(e.getAttribute('data-a'))k='@'+e.getAttribute('data-a')+':'+(e.getAttribute('data-v')||'');else if(dist)k=dist;else{var d=e.querySelector('[data-a]');k=(cls[0]||e.tagName.toLowerCase())+(d?'>'+d.getAttribute('data-a')+':'+(d.getAttribute('data-v')||''):'')}
  var n=k,j=2;while(seen[n])n=k+'~'+(j++);seen[n]=1;return n}
 function name(e){var h=e.querySelector('h1,h2,h3,b,strong')||e;return (h.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||'…'}
-var DEF={dashb:{order:['d2top','dsep','say','d2card','#pnext','@d4org:','#d2_state','#lcx','#d2_tl','#d2_pri','#d2_todo'],rest:'hide',hid:{}}};
+var DEF={dashb:{order:['d2top','dsep','say','d2card','#pnext','#plan1','@d4org:','#d2_state','#lcx','#d2_tl','#d2_pri','#d2_todo'],rest:'hide',hid:{}}};
 function items(c){var seen={};return [].filter.call(c.children,function(x){return !x.classList.contains('back')&&!x.classList.contains('lytb')&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'}).map(function(e,i){var k=ikey(e,i,seen);e.setAttribute('data-ly',k);return e})}
 function apply(){load();var c=box();if(!c)return;var its=items(c);var P=Y[pkey()];if(P&&P.order&&P.order.length){var pos={};P.order.forEach(function(k,i){pos[k]=i});var known=its.filter(function(e){return pos[e.getAttribute('data-ly')]!=null}).sort(function(a,b){return pos[a.getAttribute('data-ly')]-pos[b.getAttribute('data-ly')]});var res=[],ki=0;its.forEach(function(e){res.push(pos[e.getAttribute('data-ly')]!=null?known[ki++]:e)});var last=null;res.forEach(function(e){if(last){if(last.nextSibling!==e)c.insertBefore(e,last.nextSibling)}else if(c.firstElementChild!==e&&!(c.firstElementChild&&c.firstElementChild.classList.contains('back')))c.insertBefore(e,c.firstElementChild);last=e})}
  if(!P&&DEF[pkey()]){var D=DEF[pkey()],first=D.order.map(function(k){return its.filter(function(e){return e.getAttribute('data-ly')===k})[0]}).filter(Boolean),rest=its.filter(function(e){return first.indexOf(e)<0}),last2=null;first.concat(rest).forEach(function(e){if(last2){if(last2.nextSibling!==e)c.insertBefore(e,last2.nextSibling)}else{var f0=[].filter.call(c.children,function(x){return !x.classList.contains('back')})[0];if(f0!==e)c.insertBefore(e,f0)}last2=e})}
@@ -7884,7 +7884,7 @@ function post(){load();
  [].forEach.call(document.querySelectorAll('#bnav [data-tab]'),function(b){var t=b.getAttribute('data-tab'),lk=TABU[t]&&!ok(TABU[t]);b.classList.toggle('nlock',!!lk)});
  if(TABU[S.tab]&&!ok(TABU[S.tab])&&!S.sub){S.tab='dashb';oRender();return post()}
  if(S.tab==='dashb'&&!S.sub)[].forEach.call(document.querySelectorAll('#main .view [data-ly]'),function(e){var k=e.getAttribute('data-ly');if(KEYU[k]&&!ok(KEYU[k]))e.classList.add('lyhid','plk')});
- if(CEL||S.tab==='intro'||!P.onb)return;var sh=document.getElementById('sheet');if(sh&&sh.classList.contains('on'))return;
+ if(CEL||S.tab==='intro'||S.tab==='start'||S.sub==='plan1'||!P.onb)return;var sh=document.getElementById('sheet');if(sh&&sh.classList.contains('on'))return;
  var nu=U.filter(function(u){return ok(u[0])&&P.seen.indexOf(u[0])<0})[0];if(!nu)return;
  P.seen.push(nu[0]);sv();CEL=true;if(nu[3]==='tile'&&!ok('u5')&&window.V21A&&V21A.write){var on0=V21A.state().on;nu[4].forEach(function(k){if(on0.indexOf(k)<0)on0.push(k)});V21A.write(on0);setTimeout(function(){render()},0)}setTimeout(function(){CEL=false;var sh2=document.getElementById('sheet');if(sh2&&sh2.classList.contains('on')){P.seen.splice(P.seen.indexOf(nu[0]),1);sv();return}celebrate(nu)},400)}
 /* plus de double présentation sur la Roue : seule la nouvelle « Bienvenue » reste */
@@ -7983,6 +7983,248 @@ ACT.album=function(){load();var P0=pool(),sets={};P0.forEach(function(x){(sets[x
  Object.keys(sets).forEach(function(sn){h+='<b class="mdh">'+esc(sn)+'</b><div class="albg">'+sets[sn].map(function(x){var o=F.st[x.id];return '<span class="'+(o===2?'g':o?'o':'')+'" title="'+esc(o?x.n:'?')+'">'+(o?x.e:'?')+'</span>'}).join('')+'</div>'});
  sheet(shx('📒 '+L('Mon album','My album','Albumom'))+h);var s=document.getElementById('sheet');if(s)s.classList.add('mid')};
 window.FUN23={pool:pool,state:function(){load();return F},TH:TH};
+})();
+</script>
+<style>
+/* ===== v24 : Start (Éveil de Lumi) + Plan en 1 minute ===== */
+#bnav{gap:2px}
+#bnav button b{font-size:10.5px}
+.ev,.pl{display:flex;flex-direction:column;gap:12px;padding-bottom:10px}
+.evtop,.pltop{display:flex;align-items:center;gap:10px}
+.evback{width:42px;height:42px;flex:0 0 auto;border-radius:14px;border:2.5px solid var(--ol);background:var(--card);font:800 22px var(--font);color:var(--ink);box-shadow:0 3px 0 var(--ol)}
+.evsp{width:42px;flex:0 0 auto}
+.evbar{flex:1;display:flex;gap:4px}.evbar i{flex:1;height:10px;border-radius:6px;border:2px solid var(--ol);background:var(--card)}.evbar i.on{background:linear-gradient(90deg,#FF7FB0,#FFD84D)}
+.evn{font:800 13px var(--font);color:var(--soft,#5b5680);width:34px;text-align:right}
+.evcenter{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 0}
+.evcenter .lm,.evcenter svg{width:150px;height:auto}
+.evcenter h2{margin:0;font:800 25px/1.15 var(--font)}
+.evsub{margin:0;font:600 14.5px/1.4 var(--font);color:var(--soft,#5b5680);text-align:center}
+.evegg{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;min-height:430px;justify-content:center;border:0;background:none;font-family:var(--font);color:var(--ink)}
+.egg{position:relative;width:150px;height:180px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;border:4px solid var(--ol);background:radial-gradient(circle at 35% 30%,#fff,#FFE1EE 45%,#E7DEFF);box-shadow:0 8px 0 var(--ol),0 0 50px 10px rgba(255,216,77,.55);animation:eggbob 2.6s ease-in-out infinite}
+@keyframes eggbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.egg i{position:absolute;font:800 22px var(--font);font-style:normal;color:#7E6BE8;opacity:0;animation:zz 3s infinite}
+.egg .z1{right:-14px;top:20px}.egg .z2{right:-28px;top:-4px;animation-delay:1s;font-size:26px}.egg .z3{right:-44px;top:-30px;animation-delay:2s;font-size:32px}
+@keyframes zz{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.evegg b{font:700 17px var(--font);padding:10px 18px;border-radius:20px;border:2.5px solid var(--ol);background:#FFD84D;color:#19163D;box-shadow:0 4px 0 var(--ol);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.evwake{animation:wakepop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes wakepop{0%{transform:scale(.3) rotate(-20deg);opacity:0}100%{transform:scale(1);opacity:1}}
+.evglow{filter:drop-shadow(0 0 22px rgba(255,216,77,.95));animation:glow 2s ease-in-out infinite}@keyframes glow{50%{filter:drop-shadow(0 0 36px rgba(255,127,176,.9))}}
+.evsay{display:flex;align-items:center;gap:10px}.evsay>.lm,.evsay>svg{flex:0 0 auto;width:80px}
+.evsay .wbub p{-webkit-line-clamp:4}
+.evgo{min-height:56px;border-radius:18px;border:3px solid var(--ol);background:#FFD84D;color:#19163D;font:800 17px var(--font);box-shadow:0 5px 0 var(--ol)}
+.evgo:disabled{opacity:.45;box-shadow:0 2px 0 var(--ol)}
+.evgo:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--ol)}
+.evredo{min-height:46px;border-radius:16px;border:2.5px dashed var(--ol);background:transparent;font:700 14.5px var(--font);color:var(--ink)}
+.evlab{display:flex;flex-direction:column;gap:6px;font:700 15px var(--font)}
+.evin{height:58px;border-radius:18px;border:3px solid var(--ol);padding:0 16px;font:700 20px var(--font);background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--ol)}
+.evavp{display:flex;flex-direction:column;align-items:center;gap:4px}.evavp .av{animation:wakepop .4s ease}.evavp b{font:800 18px var(--font)}
+.evgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.evgrid button{aspect-ratio:1;border-radius:18px;border:2.5px solid var(--ol);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0}
+.evgrid button.on{background:#FFF0C9;box-shadow:0 4px 0 var(--ol);transform:translateY(-2px)}
+.evrow{display:flex;flex-direction:column;gap:6px}.evrow small{font:700 13px var(--font);color:var(--soft,#5b5680)}.evrow>div{display:flex;flex-wrap:wrap;gap:8px}
+.evsw{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ol);padding:0}
+.evsw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #19163D}
+.evch{min-height:40px;padding:0 12px;border-radius:20px;border:2.5px solid var(--ol);background:var(--card);font:700 13.5px var(--font);color:var(--ink)}.evch.on{background:#FFD84D;color:#19163D}
+.evwheel{display:flex;justify-content:center}
+.evuni{display:flex;flex-direction:column;gap:8px}
+.evu{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card)}
+.evu.evpr{background:color-mix(in srgb,var(--uc) 22%,var(--card));box-shadow:0 3px 0 var(--ol)}
+.evu .star{width:36px;height:36px;flex:0 0 auto;border:0;background:none;font-size:22px;padding:0;color:var(--ink)}
+.evu .un{flex:1;min-width:0;font:700 14.5px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evu .uv{display:flex;gap:3px}.evu .uv button{width:30px;height:34px;border-radius:9px;border:2px solid var(--ol);background:var(--bg);font:800 13px var(--font);color:var(--ink);padding:0}
+.evu .uv button.on{background:var(--uc);color:#19163D}
+.evwhy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.evwhy button{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 10px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);font:700 13.5px/1.2 var(--font);color:var(--ink);text-align:left}
+.evwhy button span{font-size:21px}.evwhy button.on{background:#FFD84D;color:#19163D;box-shadow:0 3px 0 var(--ol)}
+.evh{font:800 15px var(--font)}
+.evbig3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.evbig3 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:86px;border-radius:20px;border:3px solid var(--ol);background:var(--card);font:700 14px var(--font);color:var(--ink)}
+.evbig3 button span{font:800 26px/1 var(--font)}.evbig3 button.on{background:#FFD84D;color:#19163D;box-shadow:0 4px 0 var(--ol)}
+.evcenter.fin .lm,.evcenter.fin svg{width:120px}
+.evcard{position:relative;border-radius:24px;border:3px solid var(--ol);background:linear-gradient(150deg,#FFF0C9,#FFE1EE 50%,#E7DEFF);box-shadow:0 6px 0 var(--ol);padding:14px;color:#19163D}
+.evch1{display:flex;align-items:center;gap:12px}.evch1 b{display:block;font:800 22px var(--font)}
+.evbadge{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:12px;border:2px solid #19163D;background:#FFD84D;font:800 12.5px var(--font)}
+.evch2{display:flex;align-items:center;gap:8px;margin-top:8px}.evinfo{flex:1;min-width:0;display:flex;flex-direction:column}.evinfo small{font:700 11.5px var(--font);opacity:.7;margin-top:4px}.evinfo b{font:700 14px/1.25 var(--font)}
+.evxp{position:absolute;top:-14px;right:14px;padding:4px 12px;border-radius:14px;border:2.5px solid #19163D;background:#7EE0A8;font:800 15px var(--font);transform:rotate(4deg);animation:wakepop .6s .3s both}
+.evpc{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:10px 14px;border-radius:20px;border:2.5px solid var(--ol);background:linear-gradient(100deg,#FFF0C9,#FFE1EE);box-shadow:0 4px 0 var(--ol);text-align:left;font-family:var(--font);color:#19163D}
+.evpc>span:not(.evpi){flex:1;min-width:0;display:flex;flex-direction:column}.evpc b{font:800 17px var(--font)}.evpc small{font:600 12.5px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evpc i{font:800 22px var(--font);font-style:normal}
+.evpi{width:46px;height:46px;flex:0 0 auto;border-radius:14px;border:2px solid #19163D;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-size:22px}
+html[data-theme=dark] .evcard,html[data-theme=dark] .evpc{color:#19163D}
+/* plan en 1 minute */
+.plt{position:relative;width:46px;height:46px;flex:0 0 auto}.plt b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 14px var(--font);color:#19163D}
+.plq{margin:6px 0 2px;font:800 24px/1.2 var(--font);text-align:center}
+.plopts{display:grid;gap:10px}.plopts.n4{grid-template-columns:1fr 1fr}.plopts.n3{grid-template-columns:1fr}.plopts.n5{grid-template-columns:1fr 1fr}
+.plopts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border-radius:22px;border:3px solid var(--ol);background:var(--card);font:700 16px var(--font);color:var(--ink);box-shadow:0 4px 0 var(--ol)}
+.plopts.n3 button{flex-direction:row;min-height:70px;gap:12px}
+.plopts button span{font-size:34px}.plopts button.on{background:#FFD84D;color:#19163D}
+.plopts button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.pltd{display:flex;flex-direction:column;gap:8px}
+.pla{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;border:2.5px solid var(--ol);background:var(--card)}
+.pla.main{background:linear-gradient(100deg,#FFF0C9,var(--card));box-shadow:0 4px 0 var(--ol)}
+html[data-theme=dark] .pla.main{background:color-mix(in srgb,#FFD84D 18%,var(--card))}
+.pae{width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:2px solid var(--ol);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pla>div{flex:1;min-width:0;display:flex;flex-direction:column}.pla small{font:800 11.5px var(--font);text-transform:uppercase;letter-spacing:.04em;color:#7a4fe0}.pla b{font:700 15px/1.25 var(--font)}
+.pla em{font-style:normal;font:800 12.5px/1.3 var(--font);text-align:right;white-space:nowrap}
+.plwk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.plwk>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;border:2px solid var(--ol);background:var(--card)}
+.plwk b{font:800 13px var(--font)}.plwk span{font-size:17px}.plwk small{font:700 11px var(--font);color:var(--soft,#5b5680)}
+.plwk.sm>div{padding:4px 2px}.plwk>div.t{background:#FFD84D;color:#19163D}.plwk>div.t small{color:#19163D}
+.plan{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;border:2.5px dashed var(--ol);background:color-mix(in srgb,#B9A0FF 14%,var(--card))}
+.plan span{font-size:22px}.plan p{margin:0;font:700 14.5px/1.35 var(--font)}
+.pldone{text-align:center;padding:12px;border-radius:16px;border:2.5px solid var(--ol);background:#D6F5E8;color:#19163D;font:800 15px var(--font)}
+#main .pl1{background:linear-gradient(110deg,#E3ECFF,#F1E8FF)!important}
+html[data-theme=dark] #main .pl1,html:not([data-theme=light]) #main .pl1{background:linear-gradient(110deg,color-mix(in srgb,#5AA9FF 22%,var(--card)),color-mix(in srgb,#8E7CF0 22%,var(--card)))!important}
+.pl1b{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:0;text-align:left;font-family:var(--font);color:var(--ink)}
+.pl1i{width:48px;height:48px;flex:0 0 auto;border-radius:15px;border:2.5px solid var(--ol);background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 0 var(--ol)}
+.pl1t{flex:1;min-width:0;display:flex;flex-direction:column}.pl1t b{font:800 16.5px var(--font)}.pl1t small{font:600 12.5px var(--font);color:var(--soft,#5b5680)}
+.pl1b em{font-style:normal;padding:9px 14px;border-radius:14px;background:#19163D;color:#fff;font:800 14px var(--font)}
+.pl1l{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}.pl1l span{font:700 14px var(--font)}.pl1l span.m{font-weight:800}.pl1l i{font-style:normal;font:700 12px var(--font);color:var(--soft,#5b5680)}
+</style>
+<script>
+(function(){
+/* ===== New Test v24 : onglet Start « L'Éveil de Lumi » + tuile « Ton plan en 1 minute » ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function lm(m,c){try{return lumi(m||'happy',c)}catch(e){return ''}}
+function g1(k,ref){try{var g=UNI.grant(k,ref,'life');return g&&!g.dup?(g.xp||0):0}catch(e){return 0}}
+function grant(ref,xp){if(xp>=50)return g1('create',ref)+g1('quiz',ref);return g1('quiz',ref)}
+/* ---------- avatar ---------- */
+var SKIN=['#FFE0C7','#F6C9A0','#E4A77B','#C68654','#8D5A3B','#5E3A26'];
+var HAIRC=['#1E1A2E','#5B3A29','#B7752F','#F2C14E','#E86A8E','#7E6BE8'];
+var COL=['#FF8FB8','#5FA0FF','#7EE0A8','#FFD84D','#B9A0FF','#FF9F5A'];
+var HAIRN=[['Court','Short'],['Long','Long'],['Bouclé','Curly'],['Chignon','Bun'],['Crête','Spiky']];
+var PRE=[{s:0,h:0,hc:0,c:0,e:0},{s:2,h:1,hc:1,c:1,e:1},{s:4,h:2,hc:0,c:2,e:0},{s:1,h:3,hc:3,c:3,e:2},{s:3,h:4,hc:4,c:4,e:1},{s:5,h:2,hc:1,c:5,e:0},{s:0,h:1,hc:5,c:2,e:2},{s:2,h:0,hc:2,c:3,e:1}];
+function hair(h,c){var K='#19163D',st=' fill="'+c+'" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"';
+ if(h===0)return '<path d="M27 46Q27 19 50 19Q73 19 73 46Q66 31 50 31Q34 31 27 46Z"'+st+'/>';
+ if(h===1)return '<path d="M26 47Q25 17 50 17Q75 17 74 47L75 74Q66 77 63 66L63 34Q50 28 37 34L37 66Q34 77 25 74Z"'+st+'/>';
+ if(h===2)return '<g'+st+'><circle cx="31" cy="34" r="8"/><circle cx="40" cy="24" r="9"/><circle cx="52" cy="21" r="9"/><circle cx="63" cy="26" r="9"/><circle cx="70" cy="37" r="7"/></g>';
+ if(h===3)return '<circle cx="50" cy="14" r="9"'+st+'/><path d="M27 46Q27 20 50 20Q73 20 73 46Q66 31 50 31Q34 31 27 46Z"'+st+'/>';
+ return '<path d="M30 40L33 22L40 32L45 14L50 30L56 13L60 31L67 21L70 40Q60 30 50 30Q40 30 30 40Z"'+st+'/>'}
+function eyes(e){var K='#19163D';if(e===1)return '<path d="M38 47q4-5 8 0M54 47q4-5 8 0" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ if(e===2)return '<circle cx="42" cy="47" r="3.3" fill="'+K+'"/><path d="M54 47q4-4 8 0" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ return '<circle cx="42" cy="47" r="3.5" fill="'+K+'"/><circle cx="58" cy="47" r="3.5" fill="'+K+'"/><circle cx="43.2" cy="45.8" r="1.1" fill="#fff"/><circle cx="59.2" cy="45.8" r="1.1" fill="#fff"/>'}
+function avatar(a,sz){a=a||PRE[0];var K='#19163D';return '<svg class="av" viewBox="0 0 100 100" width="'+(sz||96)+'" height="'+(sz||96)+'" aria-hidden="true"><path d="M18 100Q18 72 50 72Q82 72 82 100Z" fill="'+COL[a.c]+'" stroke="'+K+'" stroke-width="3"/><circle cx="50" cy="48" r="23" fill="'+SKIN[a.s]+'" stroke="'+K+'" stroke-width="3"/>'+hair(a.h,HAIRC[a.hc])+eyes(a.e)+'<circle cx="37" cy="55" r="3.5" fill="#FF8FB8" opacity=".55"/><circle cx="63" cy="55" r="3.5" fill="#FF8FB8" opacity=".55"/><path d="M44 57q6 6 12 0" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
+/* ---------- roue de départ (5 univers) ---------- */
+var UNIV=[['corps','💪','Corps','Body','#FF9F5A'],['sommeil','🌙','Sommeil','Sleep','#7E6BE8'],['mental','🧠','Mental','Mind','#FF7FB0'],['focus','🎯','Focus','Focus','#5AA9FF'],['energie','⚡','Énergie','Energy','#F2C14E']];
+function radar(w,sz){sz=sz||150;var c=sz/2,R=sz/2-18,pts=function(k){return UNIV.map(function(u,i){var a=-Math.PI/2+i*2*Math.PI/5,r=R*(k===null?1:(w[u[0]]||1)/5);return (c+r*Math.cos(a)).toFixed(1)+','+(c+r*Math.sin(a)).toFixed(1)}).join(' ')};
+ var g='';for(var l=1;l<=5;l++)g+='<polygon points="'+UNIV.map(function(u,i){var a=-Math.PI/2+i*2*Math.PI/5,r=R*l/5;return (c+r*Math.cos(a)).toFixed(1)+','+(c+r*Math.sin(a)).toFixed(1)}).join(' ')+'" fill="none" stroke="#d9d3e8" stroke-width="1.2"/>';
+ var lab=UNIV.map(function(u,i){var a=-Math.PI/2+i*2*Math.PI/5,r=R+11;return '<text x="'+(c+r*Math.cos(a)).toFixed(1)+'" y="'+(c+r*Math.sin(a)+5).toFixed(1)+'" text-anchor="middle" font-size="14">'+u[1]+'</text>'}).join('');
+ return '<svg viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" height="'+sz+'" class="evrad" aria-hidden="true">'+g+'<polygon points="'+pts()+'" fill="rgba(255,127,176,.35)" stroke="#19163D" stroke-width="2.5" stroke-linejoin="round"/>'+lab+'</svg>'}
+/* ---------- état ---------- */
+var PK='protocol_profile',E;
+function eload(){try{E=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){E=null}if(!E||typeof E!=='object')E={};E.step=E.step|0;E.av=E.av||JSON.parse(JSON.stringify(PRE[0]));E.wheel=E.wheel||{corps:3,sommeil:3,mental:3,focus:3,energie:3};E.name=E.name||'';E.why=E.why||'';E.moment=E.moment||'';E.time=E.time|0;E.prio=E.prio||''}
+function esv(){try{localStorage.setItem(PK,JSON.stringify(E))}catch(e){}}
+eload();
+window.TXT&&['fr','en','hu'].forEach(function(l){if(TXT[l])TXT[l].start='Start'});
+if(window.NI)NI.start='<circle cx="16" cy="16" r="11" fill="#FFD84D" stroke="#1c1640" stroke-width="2.3"/><path d="M16 9.5l1.9 4.1 4.4.5-3.3 3 1 4.4-4-2.3-4 2.3 1-4.4-3.3-3 4.4-.5z" fill="#fff" stroke="#1c1640" stroke-width="1.6" stroke-linejoin="round"/>';
+if(Array.isArray(window.TABS)&&TABS.indexOf('start')<0)TABS.unshift('start');
+var WHY=[['⚡','Avoir plus d\'énergie','Have more energy'],['😴','Mieux dormir','Sleep better'],['🧘','Être plus serein','Feel calmer'],['🎯','Être plus concentré','Focus better'],['💪','Me sentir bien dans mon corps','Feel good in my body'],['🌱','Prendre soin de moi','Take care of myself']];
+var MOM=[['m','☀️','Matin','Morning'],['n','🌤️','Midi','Midday'],['e','🌙','Soir','Evening']];
+var NST=7;
+function bar(){return '<div class="evtop">'+(E.step>0&&E.step<6?'<button type="button" class="evback" data-a="evprev" aria-label="'+L('Retour','Back','Vissza')+'">‹</button>':'<span class="evsp"></span>')+'<div class="evbar">'+Array.apply(null,{length:NST}).map(function(_,i){return '<i class="'+(i<=E.step?'on':'')+'"></i>'}).join('')+'</div><span class="evn">'+(E.step+1)+'/'+NST+'</span></div>'}
+function say(t,m,c){return '<div class="evsay">'+lm(m||'happy',c)+'<div class="wbub"><p>'+t+'</p></div></div>'}
+function nextBtn(ok,lab){return '<button type="button" class="evgo" data-a="evnext"'+(ok?'':' disabled')+'>'+(lab||L('Suivant','Next','Tovább'))+' ›</button>'}
+PAGES.start=function(){eload();var h='<div class="ev">'+bar(),s=E.step;
+ if(s===0){h+=E.woke?'<div class="evcenter">'+lm('celebrating','evwake')+'<h2>'+L('Salut… tu m\'as réveillé !','Hi… you woke me up!','Szia… felébresztettél!')+'</h2><p class="evsub">'+L('On fait connaissance ? Ça prend 2 minutes.','Shall we get to know each other? It takes 2 minutes.','Ismerkedjünk? 2 perc.')+'</p></div>'+nextBtn(true):
+   '<button type="button" class="evegg" data-a="evwake" aria-label="'+L('Réveiller Lumi','Wake Lumi','Ébreszd fel Lumit')+'"><span class="egg"><i class="z1">z</i><i class="z2">z</i><i class="z3">Z</i></span><b>'+L('Touche pour réveiller Lumi','Tap to wake Lumi','Koppints Lumi felébresztéséhez')+'</b></button>'}
+ else if(s===1){h+=say('<span id="evhi">'+(E.name?L('Enchanté, ','Nice to meet you, ','Örvendek, ')+'<b>'+esc(E.name)+'</b> !':L('Comment je t\'appelle ?','What should I call you?','Hogy szólítsalak?'))+'</span>')+'<label class="evlab">'+L('Ton pseudo','Your nickname','Beceneved')+'<input id="evname" class="evin" maxlength="18" autocomplete="nickname" value="'+esc(E.name)+'" placeholder="'+L('Ex. : Charlie','E.g. Charlie','Pl. Charlie')+'"></label>'+nextBtn(!!E.name.trim())}
+ else if(s===2){var a=E.av;h+='<div class="evavp">'+avatar(a,132)+'<b>'+esc(E.name||'')+'</b></div><div class="evgrid">'+PRE.map(function(p,i){return '<button type="button" class="'+(a.p===i?'on':'')+'" data-a="evpre" data-v="'+i+'" aria-label="Avatar '+(i+1)+'">'+avatar(p,54)+'</button>'}).join('')+'</div>'+
+   row(L('Peau','Skin','Bőr'),SKIN.map(function(c,i){return sw('s',i,c,a.s===i)}).join(''))+row(L('Coiffure','Hair','Frizura'),HAIRN.map(function(n,i){return '<button type="button" class="evch'+(a.h===i?' on':'')+'" data-a="evav" data-v="h:'+i+'">'+L(n[0],n[1])+'</button>'}).join(''))+row(L('Cheveux','Hair colour','Hajszín'),HAIRC.map(function(c,i){return sw('hc',i,c,a.hc===i)}).join(''))+row(L('Couleur','Colour','Szín'),COL.map(function(c,i){return sw('c',i,c,a.c===i)}).join(''))+nextBtn(true)}
+ else if(s===3){h+=say(L('Où en es-tu ? Note chaque univers de 1 à 5, et choisis ta priorité ⭐.','Where are you? Rate each area 1 to 5, and pick your priority ⭐.','Hol tartasz? Értékeld 1-5, és válassz prioritást ⭐.'))+'<div class="evwheel">'+radar(E.wheel,150)+'</div><div class="evuni">'+UNIV.map(function(u){var v=E.wheel[u[0]]||1;return '<div class="evu'+(E.prio===u[0]?' evpr':'')+'" style="--uc:'+u[4]+'"><button type="button" class="star" data-a="evprio" data-v="'+u[0]+'" aria-label="'+L('Priorité','Priority','Prioritás')+'">'+(E.prio===u[0]?'⭐':'☆')+'</button><span class="un">'+u[1]+' '+L(u[2],u[3])+'</span><span class="uv">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="'+(n<=v?'on':'')+'" data-a="evw" data-v="'+u[0]+':'+n+'" aria-label="'+n+'">'+n+'</button>'}).join('')+'</span></div>'}).join('')+'</div>'+nextBtn(!!E.prio,E.prio?'':L('Choisis ta priorité ⭐','Pick your priority ⭐','Válassz ⭐'))}
+ else if(s===4){h+=say(L('Pourquoi tu es là ? Une phrase, c\'est ton moteur.','Why are you here? One sentence, it\'s your engine.','Miért vagy itt? Egy mondat.'))+'<div class="evwhy">'+WHY.map(function(w){var t=L(w[1],w[2]);return '<button type="button" class="'+(E.why===t?'on':'')+'" data-a="evwhy" data-v="'+esc(t)+'"><span>'+w[0]+'</span>'+esc(t)+'</button>'}).join('')+'</div><label class="evlab">'+L('Ou écris le tien','Or write yours','Vagy írd be a sajátod')+'<input id="evwhyin" class="evin" maxlength="50" value="'+esc(WHY.some(function(w){return L(w[1],w[2])===E.why})?'':E.why)+'" placeholder="'+L('Ex. : Être fier de moi','E.g. Be proud of myself','Pl. Büszke lenni magamra')+'"></label>'+nextBtn(!!E.why)}
+ else if(s===5){h+=say(L('Ton rythme idéal ?','Your ideal rhythm?','Az ideális ritmusod?'))+'<b class="evh">'+L('Moment préféré','Favourite time','Kedvenc időpont')+'</b><div class="evbig3">'+MOM.map(function(m){return '<button type="button" class="'+(E.moment===m[0]?'on':'')+'" data-a="evmom" data-v="'+m[0]+'"><span>'+m[1]+'</span>'+L(m[2],m[3])+'</button>'}).join('')+'</div><b class="evh">'+L('Temps par jour','Time per day','Napi idő')+'</b><div class="evbig3">'+[5,10,20].map(function(n){return '<button type="button" class="'+(E.time===n?'on':'')+'" data-a="evtime" data-v="'+n+'"><span>'+n+'</span>min</button>'}).join('')+'</div>'+nextBtn(!!E.moment&&!!E.time,L('Terminer','Finish','Befejezés'))}
+ else{var m=MOM.filter(function(x){return x[0]===E.moment})[0];h+='<div class="evcenter fin">'+lm('celebrating','evglow')+'</div><div class="evcard"><div class="evch1">'+avatar(E.av,84)+'<div><b>'+esc(E.name)+'</b><span class="evbadge">✨ '+L('Éveillé','Awakened','Felébredt')+'</span></div></div><div class="evch2">'+radar(E.wheel,120)+'<div class="evinfo"><small>'+L('Mon pourquoi','My why','Miértem')+'</small><b>« '+esc(E.why)+' »</b><small>'+L('Mon rythme','My rhythm','Ritmusom')+'</small><b>'+(m?m[1]+' '+L(m[2],m[3]):'')+' · '+E.time+' min</b><small>'+L('Ma priorité','My priority','Prioritásom')+'</small><b>'+UNIV.filter(function(u){return u[0]===E.prio}).map(function(u){return u[1]+' '+L(u[2],u[3])}).join('')+'</b></div></div><div class="evxp">+50 XP</div></div><button type="button" class="evgo" data-a="evstart">🚀 '+L('Commencer l\'aventure','Start the adventure','Kezdődjön a kaland')+'</button><button type="button" class="evredo" data-a="evredo">↺ '+L('Modifier mon profil','Edit my profile','Profil szerkesztése')+'</button>'}
+ return h+'</div>'};
+function row(t,c){return '<div class="evrow"><small>'+t+'</small><div>'+c+'</div></div>'}
+function sw(k,i,c,on){return '<button type="button" class="evsw'+(on?' on':'')+'" style="background:'+c+'" data-a="evav" data-v="'+k+':'+i+'" aria-label="'+k+' '+(i+1)+'"></button>'}
+function grab(){var n=document.getElementById('evname');if(n){E.name=n.value.trim().slice(0,18)}var w=document.getElementById('evwhyin');if(w&&w.value.trim())E.why=w.value.trim().slice(0,50)}
+ACT.evwake=function(){eload();E.woke=1;esv();render();try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}};
+ACT.evnext=function(){eload();grab();if(E.step===1&&!E.name)return;if(E.step===3&&!E.prio)return;if(E.step===4&&!E.why)return;if(E.step===5&&(!E.moment||!E.time))return;
+ E.step=Math.min(NST-1,E.step+1);if(E.step===NST-1&&!E.done){E.done=1;E.badge='eveille';E.at=Date.now();esv();var gx=grant('eveil',50);render();try{window.confetti&&window.confetti()}catch(e){}toast('✨ '+L('Badge « Éveillé »','“Awakened” badge','„Felébredt” jelvény')+(gx?' · +'+gx+' XP':''));return}esv();render();scrollTop()};
+ACT.evprev=function(){eload();grab();E.step=Math.max(0,E.step-1);esv();render();scrollTop()};
+ACT.evpre=function(v){eload();var p=PRE[+v];E.av={p:+v,s:p.s,h:p.h,hc:p.hc,c:p.c,e:p.e};esv();render()};
+ACT.evav=function(v){eload();var p=v.split(':');E.av[p[0]]=+p[1];esv();render()};
+ACT.evprio=function(k){eload();E.prio=k;esv();render()};
+ACT.evw=function(v){eload();var p=v.split(':');E.wheel[p[0]]=+p[1];esv();render()};
+ACT.evwhy=function(t){eload();E.why=t;esv();render()};
+ACT.evmom=function(m){eload();E.moment=m;esv();render()};
+ACT.evtime=function(n){eload();E.time=+n;esv();render()};
+ACT.evstart=function(){S.sub=null;ACT.tab('dashb');try{if(window.PROG&&!PROG.state().onb&&ACT.tour)ACT.tour()}catch(e){}};
+ACT.evredo=function(){eload();E.step=1;esv();render()};
+function scrollTop(){try{document.getElementById('main').scrollTop=0;window.scrollTo(0,0)}catch(e){}}
+/* champs vivants : pseudo et pourquoi */
+var oRen=render;render=function(){if(Array.isArray(window.TABS)){var ix=TABS.indexOf('start');if(ix!==0){if(ix>0)TABS.splice(ix,1);TABS.unshift('start')}}oRen.apply(this,arguments);try{var bn=document.getElementById('bnav'),bs=bn&&bn.querySelector('[data-tab=start]'),bi=bn&&bn.querySelector('[data-tab=intro]');if(bn&&!bs){var on=S.tab==='start';bn.insertAdjacentHTML('afterbegin','<button type="button" data-a="tab" data-v="start" data-tab="start" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg viewBox="0 0 32 32" aria-hidden="true">'+(window.NI&&NI.start||'')+'</svg><b>Start</b></button>');bs=bn.querySelector('[data-tab=start]')}if(bs&&bi&&bs.compareDocumentPosition(bi)&Node.DOCUMENT_POSITION_PRECEDING)bn.insertBefore(bs,bi)}catch(e){}var n=document.getElementById('evname');if(n&&!n._b){n._b=1;n.addEventListener('input',function(){var v=n.value.trim(),h=document.getElementById('evhi'),b=document.querySelector('.ev [data-a=evnext]');eload();E.name=v.slice(0,18);esv();if(h)h.innerHTML=v?L('Enchanté, ','Nice to meet you, ','Örvendek, ')+'<b>'+esc(v)+'</b> !':L('Comment je t\'appelle ?','What should I call you?','Hogy szólítsalak?');if(b)b.disabled=!v});n.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ACT.evnext()}})}
+ var w=document.getElementById('evwhyin');if(w&&!w._b){w._b=1;w.addEventListener('input',function(){var v=w.value.trim(),b=document.querySelector('.ev [data-a=evnext]');eload();if(v){E.why=v.slice(0,50);esv();[].forEach.call(document.querySelectorAll('.evwhy .on'),function(x){x.classList.remove('on')})}if(b)b.disabled=!E.why})}};
+/* carte profil en haut de la page Profil */
+var oP=PAGES.prof;if(oP)PAGES.prof=function(){var h=oP.apply(this,arguments);eload();if(!E.done)return '<button type="button" class="evpc todo" data-a="tab" data-v="start"><span class="evpi">⭐</span><span><b>'+L('Crée ton avatar avec Lumi','Create your avatar with Lumi','Készítsd el az avatarod')+'</b><small>'+L('2 minutes · +50 XP · badge Éveillé','2 minutes · +50 XP · Awakened badge','2 perc · +50 XP')+'</small></span><i>›</i></button>'+h;
+ return '<button type="button" class="evpc" data-a="tab" data-v="start">'+avatar(E.av,58)+'<span><b>'+esc(E.name)+'</b><small>✨ '+L('Éveillé','Awakened','Felébredt')+' · « '+esc(E.why)+' »</small></span><i>›</i></button>'+h};
+function navFix(){try{var bn=document.getElementById('bnav');if(!bn)return;var bs=bn.querySelector('[data-tab=start]'),bi=bn.querySelector('[data-tab=intro]');if(!bs){var on=S.tab==='start';bn.insertAdjacentHTML('afterbegin','<button type="button" data-a="tab" data-v="start" data-tab="start" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg viewBox="0 0 32 32" aria-hidden="true">'+(window.NI&&NI.start||'')+'</svg><b>Start</b></button>');bs=bn.querySelector('[data-tab=start]')}if(bs&&bi&&(bs.compareDocumentPosition(bi)&Node.DOCUMENT_POSITION_PRECEDING))bn.insertBefore(bs,bi)}catch(e){}}
+(function(){var bn=document.getElementById('bnav');if(bn&&window.MutationObserver)new MutationObserver(function(){if(!bn.querySelector('[data-tab=start]')||bn.firstElementChild.getAttribute('data-tab')!=='start')navFix()}).observe(bn,{childList:true});navFix()})();
+window.EVEIL={state:function(){eload();return E},avatar:avatar,radar:radar};
+
+/* ===================== Ton plan en 1 minute ===================== */
+function QQf(){return [['feel',L('Comment tu te sens aujourd\'hui ?','How do you feel today?','Hogy érzed magad ma?'),[['0','😴',L('Fatigué','Tired','Fáradt')],['1','😐',L('Bof','Meh','Közepes')],['2','🙂',L('Bien','Good','Jól')],['3','⚡',L('En forme','Great','Szuper')]]],
+ ['sleep',L('Tu as dormi combien ?','How much did you sleep?','Mennyit aludtál?'),[['0','🥱','< 6 h'],['1','😶','6-7 h'],['2','😌','7-8 h'],['3','😴','8 h +']]],
+ ['goal',L('Ton objectif n°1 en ce moment ?','Your #1 goal right now?','Az első számú célod?'),[['energie','⚡',L('Énergie','Energy','Energia')],['sommeil','🌙',L('Sommeil','Sleep','Alvás')],['mental','🧠',L('Mental','Mind','Mentál')],['focus','🎯',L('Focus','Focus','Fókusz')],['corps','💪',L('Corps','Body','Test')]]],
+ ['time',L('Tu as combien de temps par jour ?','How much time per day?','Mennyi időd van naponta?'),[['5','⏱️','5 min'],['10','⏲️','10 min'],['20','🕰️','20 min']]],
+ ['mom',L('Ton moment préféré ?','Your favourite time?','Kedvenc időpontod?'),[['m','☀️',L('Matin','Morning','Reggel')],['n','🌤️',L('Midi','Midday','Dél')],['e','🌙',L('Soir','Evening','Este')]]]]}
+function qs(){return QQf()}
+
+/* actions : [emoji, FR, EN, minutes, légère] — au moins 3 par univers et par durée */
+var A={corps:[['🙆','Étirements doux','Gentle stretches',2,1],['🦵','20 squats tranquilles','20 easy squats',2,0],['🧍','Debout et 1 min de marche sur place','Stand and march in place',2,1],['🚶','Marche dehors','Walk outside',5,1],['🤸','Mini-circuit : squats, gainage, fentes','Mini circuit: squats, plank, lunges',5,0],['🪜','Escaliers à bon rythme','Stairs at a good pace',5,0],['🚶','Marche rapide','Brisk walk',10,0],['🧘','Yoga doux','Gentle yoga',10,1],['💃','Danse sur 3 chansons','Dance to 3 songs',10,0],['🏃','Séance active','Active session',20,0],['🚲','Balade à vélo','Bike ride',20,1],['🧘','Yoga complet','Full yoga',20,1]],
+ sommeil:[['📵','Téléphone hors de la chambre','Phone out of the bedroom',2,1],['💡','Baisser les lumières','Dim the lights',2,1],['📝','Noter 3 pensées pour vider ta tête','Jot 3 thoughts to clear your head',2,1],['🫁','Respiration 4-7-8','4-7-8 breathing',5,1],['🛁','Douche chaude','Warm shower',5,1],['☀️','Lumière du matin dehors','Morning light outside',5,1],['📖','Lecture papier au lit','Paper reading in bed',10,1],['🙆','Étirements du soir','Evening stretches',10,1],['😴','Micro-sieste (avant 15 h)','Power nap (before 3 pm)',20,1],['🌙','Rituel complet du soir','Full evening ritual',20,1],['🚶','Marche au soleil','Sunlit walk',10,1],['🧘','Relaxation guidée','Guided relaxation',20,1]],
+ mental:[['🫁','Soupir qui calme ×5','Calming sigh ×5',2,1],['🙏','Écrire 1 gratitude','Write 1 gratitude',2,1],['😮‍💨','Relâcher mâchoire et épaules','Release jaw and shoulders',2,1],['🧘','Mini-méditation','Mini meditation',5,1],['💬','Message sincère à un proche','Sincere text to a loved one',5,1],['📓','Journal : ce qui va bien','Journal: what\'s going well',5,1],['🌳','Pause nature sans téléphone','Nature break, no phone',10,1],['🎧','Musique, yeux fermés','Music, eyes closed',10,1],['📓','Journal du soir','Evening journal',10,1],['🧘','Méditation','Meditation',20,1],['🚶','Marche consciente','Mindful walk',20,1],['🤝','Café avec un ami','Coffee with a friend',20,1]],
+ focus:[['✅','Faire une tâche de 2 min','Do a 2-min task',2,1],['📋','Choisir mes 3 priorités','Pick my 3 priorities',2,1],['🔕','Couper les notifications 1 h','Mute notifications for 1 h',2,1],['🧹','Ranger mon bureau','Tidy my desk',5,1],['🎯','Planifier la tâche n°1','Plan task #1',5,1],['📵','5 min sans écran pour reposer les yeux','5 screen-free minutes',5,1],['🍅','Pomodoro court','Short Pomodoro',10,0],['🗂️','Vider ma boîte de réception','Clear my inbox',10,0],['📖','Lire 10 pages','Read 10 pages',10,1],['🍅','Pomodoro de 20 min','20-min Pomodoro',20,0],['🧠','Apprendre un truc nouveau','Learn something new',20,0],['🗓️','Préparer ma semaine','Plan my week',20,1]],
+ energie:[['💧','Grand verre d\'eau','Big glass of water',2,1],['🪟','Ouvrir la fenêtre et respirer','Open the window and breathe',2,1],['🙆','Secouer bras et jambes','Shake arms and legs',2,1],['☀️','Prendre la lumière dehors','Get daylight outside',5,1],['🍎','Collation fruit + noix','Fruit + nuts snack',5,1],['🎵','Danse sur une chanson','Dance to one song',5,0],['🚶','Marche énergie','Energy walk',10,0],['🚿','Douche fraîche 30 s à la fin','Cool 30-s shower finish',10,0],['🥗','Déjeuner avec des légumes','Lunch with vegetables',10,1],['🏃','Bouger vraiment','Really move',20,0],['😴','Micro-sieste (avant 15 h)','Power nap (before 3 pm)',20,1],['🚲','Vélo ou marche rapide','Bike or brisk walk',20,0]]};
+var HAB={corps:['🙆','min d\'étirements','min of stretching'],sommeil:['📵','min sans écran avant le lit','screen-free min before bed'],mental:['🫁','min de respiration calme','min of calm breathing'],focus:['🎯','min de focus sans téléphone','min of phone-free focus'],energie:['🚶','min de marche','min of walking']};
+var ANC={m:['mon café du matin','my morning coffee'],n:['mon déjeuner','my lunch'],e:['m\'être brossé les dents','brushing my teeth']};
+var COMP={corps:'energie',sommeil:'mental',mental:'sommeil',focus:'energie',energie:'corps'};
+function xpOf(m){return m<=2?5:m<=5?10:m<=10?15:20}
+function pick(u,dur,light,avoid){var l=A[u].filter(function(a){return a[3]===dur&&(!light||a[4])&&avoid.indexOf(a[1])<0});if(!l.length)l=A[u].filter(function(a){return a[3]<=dur&&avoid.indexOf(a[1])<0});if(!l.length)l=A[u];return l[Math.floor(Math.random()*l.length)]}
+function build(r){var tired=r.feel==='0'||r.sleep==='0',t=+r.time,main=t<=5?2:t<=10?5:10;if(tired&&main>2)main=main===10?5:2;
+ var g=r.goal,b1=(+r.sleep<=1&&g!=='sommeil')?'sommeil':COMP[g],b2=g==='mental'||b1==='mental'?'energie':'mental';if(b2===g||b2===b1)b2='focus';if(b2===g||b2===b1)b2='corps';
+ var used=[],mk=function(u,d,main){var a=pick(u,d,tired||u==='sommeil',used);used.push(a[1]);return {e:a[0],t:L(a[1],a[2]),u:u,min:a[3],xp:xpOf(a[3]),main:main}};
+ var today=[mk(g,main,1),mk(b1,2,0),mk(b2,2,0)];
+ var h=HAB[g],steps=[1,1,2,2,3,3,5],days=L('LMMJVSD','MTWTFSS','HKSCPSV').split('');
+ var week=steps.map(function(n,i){return {d:days[i],n:n,t:n+' '+L(h[1],h[2]),e:h[0]}});
+ var a2=pick(g,2,1,[]);var anchor=L('Après ','After ','Miután ')+L(ANC[r.mom][0],ANC[r.mom][1])+L(', je fais : ',', I do: ',', ezt csinálom: ')+L(a2[1],a2[2]).toLowerCase()+' (2 min).';
+ var say=tired?L('Journée douce : on garde l\'élan sans forcer. Même 2 minutes, ça compte 💛','Gentle day: keep the momentum without forcing. Even 2 minutes counts 💛','Lassú nap: 2 perc is számít 💛'):r.feel==='3'?L('Tu es en forme ! On en profite, mais ton plan reste simple pour durer ⚡','You\'re on fire! Let\'s use it, but keep it simple to last ⚡','Formában vagy! ⚡'):({energie:L('Plus d\'énergie, ça commence par de petites étincelles ✨','More energy starts with small sparks ✨','Kis szikrákkal kezdődik ✨'),sommeil:L('Un meilleur sommeil se prépare dès la journée 🌙','Better sleep starts during the day 🌙','A jó alvás nappal kezdődik 🌙'),mental:L('Ta tête mérite des pauses autant que ton corps 🧠','Your mind deserves breaks as much as your body 🧠','A fejed is pihenőt érdemel 🧠'),focus:L('Une chose à la fois, et tu vas loin 🎯','One thing at a time, and you go far 🎯','Egyszerre egy dolog 🎯'),corps:L('Ton corps adore qu\'on le bouge un peu chaque jour 💪','Your body loves a little movement every day 💪','A tested imádja a mozgást 💪')})[g];
+ return {date:td(),r:r,today:today,week:week,anchor:anchor,say:say}}
+var PLK='protocol_plan',PL,T0=0,TMR=null;
+function pload(){try{PL=JSON.parse(localStorage.getItem(PLK)||'null')}catch(e){PL=null}if(!PL||typeof PL!=='object')PL={};PL.r=PL.r||{};PL.step=PL.step|0}
+function psv(){try{localStorage.setItem(PLK,JSON.stringify(PL))}catch(e){}}
+pload();
+function left(){return Math.max(0,60-Math.floor((Date.now()-T0)/1000))}
+function chrono(){var l=left(),c=2*Math.PI*20,p=l/60;return '<span class="plt" id="plt"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#19163D" stroke-width="3"/><circle cx="24" cy="24" r="20" fill="none" stroke="#FF7FB0" stroke-width="5" stroke-dasharray="'+(c*p).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 24 24)" stroke-linecap="round"/></svg><b>'+l+'</b></span>'}
+function tick(){clearInterval(TMR);TMR=setInterval(function(){var e=document.getElementById('plt');if(!e||S.sub!=='plan1'){clearInterval(TMR);return}e.outerHTML=chrono()},1000)}
+PAGES.plan1=function(){pload();var h='<button type="button" class="pill back" data-a="back">‹ '+L('Accueil','Home','Főoldal')+'</button><div class="pl">',s=PL.step,QQ=qs();
+ if(s===0){h+='<div class="evcenter">'+lm('encouraging')+'<h2>'+L('1 minute, et je te fais ton plan.','1 minute, and I\'ll make your plan.','1 perc, és kész a terved.')+'</h2><p class="evsub">'+L('5 questions, que des boutons.','5 questions, buttons only.','5 kérdés, csak gombok.')+'</p></div><button type="button" class="evgo" data-a="plgo">⏱️ '+L('C\'est parti','Let\'s go','Indulás')+'</button>'}
+ else if(s<=5){var q=QQ[s-1];h+='<div class="pltop">'+chrono()+'<div class="evbar">'+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=s?'on':'')+'"></i>'}).join('')+'</div>'+(s>1?'<button type="button" class="evback" data-a="plprev" aria-label="‹">‹</button>':'')+'</div><h2 class="plq">'+q[1]+'</h2><div class="plopts n'+q[2].length+'">'+q[2].map(function(o){return '<button type="button" class="'+(PL.r[q[0]]===o[0]?'on':'')+'" data-a="plans" data-v="'+q[0]+':'+o[0]+'"><span>'+o[1]+'</span>'+esc(o[2])+'</button>'}).join('')+'</div>'}
+ else{var P=PL.res;if(!P){PL.step=0;psv();return PAGES.plan1()}var adopted=PL.adopted===td()&&PL.cur&&PL.cur.date===td();
+  h+='<div class="evsay">'+lm('celebrating')+'<div class="wbub"><p><b>'+L('Ton plan est prêt','Your plan is ready','Kész a terved')+(PL.sec?' · '+PL.sec+' s':'')+'</b><br>'+esc(P.say)+'</p></div></div>'+
+   '<b class="evh">☀️ '+L('Aujourd\'hui','Today','Ma')+'</b><div class="pltd">'+P.today.map(function(a){return '<div class="pla'+(a.main?' main':'')+'"><span class="pae">'+a.e+'</span><div><small>'+(a.main?L('Principale','Main','Fő'):L('Bonus','Bonus','Bónusz'))+'</small><b>'+esc(a.t)+'</b></div><em>'+a.min+' min<br>+'+a.xp+' XP</em></div>'}).join('')+'</div>'+
+   '<b class="evh">📅 '+L('Ta semaine','Your week','A heted')+'</b><div class="plwk">'+P.week.map(function(d){return '<div><b>'+d.d+'</b><span>'+d.e+'</span><small>'+d.n+' min</small></div>'}).join('')+'</div><p class="evsub">'+P.week[0].e+' '+esc(P.week[0].t)+' → '+esc(P.week[6].t)+'</p>'+
+   '<div class="plan"><span>🔗</span><p>'+esc(P.anchor)+'</p></div>'+
+   (adopted?'<div class="pldone">✅ '+L('Plan adopté pour aujourd\'hui','Plan adopted for today','Ma elfogadva')+'</div>':'<button type="button" class="evgo" data-a="pladopt">💛 '+L('J\'adopte ce plan','I adopt this plan','Elfogadom')+' · +20 XP</button>')+
+   '<button type="button" class="evredo" data-a="plredo">↺ '+L('Refaire','Redo','Újra')+'</button>'}
+ return h+'</div>'};
+ACT.plopen=function(){pload();if(!(PL.cur&&PL.cur.date===td()))PL.step=0;else{PL.res=PL.cur;PL.step=6}psv();S.sub='plan1';render();scrollTop()};
+ACT.plgo=function(){pload();PL.step=1;PL.r={};psv();T0=Date.now();render();tick()};
+ACT.plans=function(v){pload();var p=v.split(':');PL.r[p[0]]=p[1];if(PL.step<5)PL.step++;else{PL.res=build(PL.r);PL.sec=T0?Math.min(60,Math.round((Date.now()-T0)/1000)):0;PL.step=6;clearInterval(TMR)}psv();render();if(PL.step<=5)tick()};
+ACT.plprev=function(){pload();PL.step=Math.max(1,PL.step-1);psv();render();tick()};
+ACT.plredo=function(){pload();PL.step=1;PL.r={};PL.res=null;psv();T0=Date.now();render();tick()};
+ACT.pladopt=function(){pload();if(!PL.res)return;PL.cur=PL.res;PL.adopted=td();psv();var gx=grant('plan:'+td(),20);
+ try{var st=PROG.state();st.acts=PL.res.today.map(function(a){return [a.e,a.t.slice(0,40)]});localStorage.setItem('protocol_prog_v1',JSON.stringify(st));var D2=PROTO.DASH2;if(D2&&D2.rings.every(function(k){return /^a\d$/.test(k)})){}}catch(e){}
+ render();try{window.confetti&&window.confetti()}catch(e){}toast('💛 '+L('Plan adopté','Plan adopted','Terv elfogadva')+(gx?' · +'+gx+' XP':'')+' · '+L('tes 3 actions sont mises à jour','your 3 actions are updated','a 3 lépésed frissült'))};
+/* tuile d'accueil */
+function tile(){pload();var c=PL.cur&&PL.cur.date===td()?PL.cur:null,wk=PL.cur&&PL.cur.week;
+ if(!c)return '<div class="card pl1" id="plan1"><button type="button" class="pl1b" data-a="plopen"><span class="pl1i">⏱️</span><span class="pl1t"><b>'+L('Ton plan en 1 minute','Your plan in 1 minute','A terved 1 perc alatt')+'</b><small>'+L('5 questions → ton plan du jour et de la semaine','5 questions → your plan for today and the week','5 kérdés → napi és heti terv')+'</small></span><em>'+L('Go','Go','Mehet')+' ›</em></button></div>';
+ var di=(new Date().getDay()+6)%7;
+ return '<div class="card pl1" id="plan1"><div class="dh"><b>⏱️ '+L('Mon plan du jour','My plan for today','Mai tervem')+'</b><button type="button" class="lcnext" data-a="plopen">'+L('Voir','View','Megnéz')+' ›</button></div><div class="pl1l">'+c.today.map(function(a){return '<span class="'+(a.main?'m':'')+'">'+a.e+' '+esc(a.t)+' <i>'+a.min+' min</i></span>'}).join('')+'</div>'+(wk?'<div class="plwk sm">'+wk.map(function(d,i){return '<div class="'+(i===di?'t':'')+'"><b>'+d.d+'</b><small>'+d.n+'′</small></div>'}).join('')+'</div>':'')+'</div>'}
+var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments),c=tile(),j=h.search(/<button[^>]*data-a="d4org"/);if(j>=0)return h.slice(0,j)+c+h.slice(j);return h+c};
+window.PLAN1={build:build,A:A,state:function(){pload();return PL}};
 })();
 </script>
 </body></html>

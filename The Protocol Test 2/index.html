@@ -7740,7 +7740,7 @@ function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-
 function lm(m){try{return lumi(m||'happy')}catch(e){return ''}}
 /* seuils calibrés par simulation (1000 joueurs × 3 profils) : 1er déblocage le 1er jour, écarts qui grandissent */
 var U=[
- ['u1',20,'💜','tile',['#lcx'],['Lumi te conseille','Lumi\'s advice'],['Un conseil utile chaque jour, et des défis de 2 minutes.','A useful tip every day, and 2-minute challenges.'],['Touche 2 min quand tu as un petit moment.','Tap 2 min when you have a moment.']],
+ ['u1',10,'💜','tile',['#lcx'],['Lumi te conseille','Lumi\'s advice'],['Un conseil utile chaque jour, et des défis de 2 minutes.','A useful tip every day, and 2-minute challenges.'],['Touche 2 min quand tu as un petit moment.','Tap 2 min when you have a moment.']],
  ['u2',30,'🌡️','tile',['#d2_state'],['Mon état du jour','My day check'],['Ton check-in de 30 secondes : humeur, énergie, sommeil.','Your 30-second check-in: mood, energy, sleep.'],['Fais-le chaque matin pour suivre comment tu vas.','Do it every morning to track how you feel.']],
  ['u3',40,'🚀','tile',['#d2_pri'],['Mes 3 priorités','My 3 priorities'],['Les 3 choses qui comptent vraiment aujourd\'hui.','The 3 things that really matter today.'],['Choisis-les le matin, coche-les dans la journée.','Pick them in the morning, tick them during the day.']],
  ['u4',50,'🧰','tab',['tools'],['Les Outils','Tools'],['Ta boîte à outils : hydratation et check-in pour commencer.','Your toolbox: hydration and check-in to start.'],['Chaque jour où tu utilises un outil, il monte de niveau.','Each day you use a tool, it levels up.']],
@@ -8225,6 +8225,23 @@ function tile(){pload();var c=PL.cur&&PL.cur.date===td()?PL.cur:null,wk=PL.cur&&
  return '<div class="card pl1" id="plan1"><div class="dh"><b>⏱️ '+L('Mon plan du jour','My plan for today','Mai tervem')+'</b><button type="button" class="lcnext" data-a="plopen">'+L('Voir','View','Megnéz')+' ›</button></div><div class="pl1l">'+c.today.map(function(a){return '<span class="'+(a.main?'m':'')+'">'+a.e+' '+esc(a.t)+' <i>'+a.min+' min</i></span>'}).join('')+'</div>'+(wk?'<div class="plwk sm">'+wk.map(function(d,i){return '<div class="'+(i===di?'t':'')+'"><b>'+d.d+'</b><small>'+d.n+'′</small></div>'}).join('')+'</div>':'')+'</div>'}
 var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments),c=tile(),j=h.search(/<button[^>]*data-a="d4org"/);if(j>=0)return h.slice(0,j)+c+h.slice(j);return h+c};
 window.PLAN1={build:build,A:A,state:function(){pload();return PL}};
+})();
+</script>
+<style>
+/* v25 : corrections des 100 parties */
+.funstrip{grid-template-columns:minmax(0,1fr) auto}
+.funstrip button{min-width:0;overflow:hidden}
+.fsd{min-width:0}
+@media (max-width:374px){.funstrip .fsl{font-size:0}.funstrip .fsl::first-letter{font-size:15px}.fsd{gap:3px}.fsd i{width:10px;height:10px}.funstrip button{padding:0 8px;gap:6px}}
+</style>
+<script>
+(function(){
+/* v25 : un anneau ne pointe jamais vers une fonction encore verrouillée */
+var RINGU={mood:'u2',eve:'u2',pri:'u3',water:'u4',todo:'u6',routine:'u8',focus:'u10',quests:'u15'};
+function fixRings(){try{var D2=PROTO.DASH2;if(!D2||!D2.rings||!window.PROG||PROG.state().test)return false;var ch=false,free=['a1','a2','a3'].filter(function(k){return D2.rings.indexOf(k)<0});
+ D2.rings=D2.rings.map(function(k){if(RINGU[k]&&!PROG.ok(RINGU[k])&&free.length){ch=true;return free.shift()}return k});
+ if(ch)try{localStorage.setItem('protocol_dash2_v1',JSON.stringify(D2))}catch(e){}return ch}catch(e){return false}}
+var oR=render;render=function(){fixRings();return oR.apply(this,arguments)};
 })();
 </script>
 </body></html>

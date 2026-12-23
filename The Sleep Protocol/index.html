@@ -3,143 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Sleep Protocol</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.0.13/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.0.13/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.0.13/700.css">
+<title>THE Protocol Sleep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#17123A;--bg2:#211A4F;--card:#2B2363;--card2:#352C78;--ink:#FFF6E6;--soft:#C9C1EE;--ol:#0C0926;--moon:#FFE08A;--pink:#FF9EC7;--lav:#B9A6FF;--mint:#8FE3C0;--sky:#8EC5FF;--peach:#FFB98A;--font:'Fredoka',ui-rounded,system-ui,sans-serif}
-body.day{--bg:#FFF6E6;--bg2:#FFF0D2;--card:#FFFFFF;--card2:#FFF7EA;--ink:#1D1745;--soft:#6B6593;--ol:#1D1745}
+:root{
+ --bg:#FBF6ED;--ink:#19163D;--soft:#6b6590;--card:#ffffff;--card2:#FBF6ED;--trk:#f1ebf7;--ol:#19163D;--bg2:#f1ebf7;
+ --pink:#ffd3e4;--lilac:#e7deff;--mint:#c9f2df;--sun:#fff0b8;--sky:#d9ecff;--peach:#ffe1d3;
+ --accent:#ff4fa0;--gold:#FFDA43;--moon:#FFDA43;--lav:#c9b2ff;
+ --font:'Fredoka',ui-rounded,'Nunito','Segoe UI',system-ui,sans-serif;color-scheme:light
+}
+:root[data-theme="dark"]{--bg:#120f24;--ink:#f3efff;--soft:#a9a2d0;--card:#1e1938;--card2:#241e44;--trk:#2a2350;--ol:#05030f;--bg2:#2a2350;--pink:#4a2340;--lilac:#30285c;--mint:#1c3d33;--sun:#3d3418;--sky:#1d3150;--peach:#43291f;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
-body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#3A2F86 0,transparent 70%),var(--bg);transition:background .6s}
-body.day{background:radial-gradient(900px 500px at 50% -200px,#FFE3B8 0,transparent 70%),var(--bg)}
-button{font-family:var(--font);cursor:pointer;color:inherit}
-input,textarea,select{font-family:var(--font)}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-body.day #stars{opacity:0}
-.app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:12px 14px 110px}
-header.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.brand .mo{width:38px;height:38px;border-radius:50%;border:3px solid var(--ol);background:radial-gradient(circle at 65% 35%,var(--bg2) 0 38%,transparent 39%),var(--moon);box-shadow:3px 3px 0 var(--ol);animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.brand b{display:block;font:700 16px/1 var(--font);letter-spacing:.02em}.brand small{font:600 11.5px var(--font);color:var(--soft)}
-.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:19px;border:3px solid var(--ol);background:var(--card);box-shadow:3px 3px 0 var(--ol);font:700 14px var(--font);white-space:nowrap}
-.card{position:relative;background:var(--card);border:3px solid var(--ol);border-radius:24px;box-shadow:5px 5px 0 var(--ol);padding:16px;margin-bottom:16px}
-.card h2{margin:0 0 10px;font:700 19px var(--font);display:flex;align-items:center;gap:8px}
-.card h2 small{margin-left:auto;font:600 12.5px var(--font);color:var(--soft)}
+body{min-height:100vh;transition:background .5s}
+button{font-family:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
+:root[data-theme="dark"] #stars{opacity:1}
+:root[data-theme="dark"] body{background:radial-gradient(1100px 700px at 50% -250px,#2b2366 0,transparent 70%),#120f24}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:10px 16px 120px}
+/* en-tête THE Protocol */
+.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:7px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}
+.logo i{width:32px;height:32px;border-radius:50%;flex:0 0 auto;background:conic-gradient(#ff4fa0,#ffb100,#ffe14d,#4fd18b,#3aa8ff,#8458e0,#ff4fa0);border:2.5px solid var(--ol);display:flex;align-items:center;justify-content:center;animation:ring 9s linear infinite}
+.logo i::after{content:'';width:13px;height:13px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ol)}
+@keyframes ring{to{transform:rotate(360deg)}}
+.logo span{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+.logo b{font-size:13px;font-weight:700;line-height:1}
+.logo small{font-size:11.5px;font-weight:600;color:#7b5cf0;letter-spacing:.3px}
+.pill{height:40px;min-width:40px;flex:0 0 auto;border-radius:21px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);display:inline-flex;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:14px;padding:0 10px;white-space:nowrap}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol)}
+.pill .rg{width:22px;height:22px;border-radius:50%;background:conic-gradient(#ff4fa0,#ffb100,#ffe14d,#4fd18b,#3aa8ff,#8458e0,#ff4fa0);border:2px solid var(--ol);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#19163D}
+.pill .rg span{width:14px;height:14px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+/* cartes */
+.card{position:relative;background:var(--card);border:2.5px solid var(--ol);border-radius:24px;box-shadow:0 4px 0 var(--ol);padding:15px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font:700 18px var(--font);display:flex;align-items:center;gap:8px}
+.card h2 small{margin-left:auto;font:600 12.5px var(--font);color:var(--soft);text-align:right}
 .muted{color:var(--soft);font:500 14px/1.4 var(--font);margin:0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:18px;border:3px solid var(--ol);background:var(--moon);color:#1D1745;font:700 16.5px var(--font);box-shadow:4px 4px 0 var(--ol);transition:transform .1s}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ol)}
-.btn.s{background:var(--card2);color:var(--ink)}.btn.p{background:var(--pink)}.btn.l{background:var(--lav)}.btn.m{background:var(--mint)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:18px;border:2.5px solid var(--ol);background:var(--gold);color:#19163D;font:700 16.5px var(--font);box-shadow:0 4px 0 var(--ol);transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.btn.s{background:var(--card);color:var(--ink)}.btn.p{background:#ffa9bd}.btn.l{background:#c9b2ff}.btn.m{background:#9fe5df}
 .btn:disabled{opacity:.45}
-.row{display:flex;gap:10px;align-items:center}.grow{flex:1;min-width:0}
-.mt{margin-top:12px}
-/* nav */
-nav.bn{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:min(470px,calc(100% - 16px));padding:6px;border-radius:24px;border:3px solid var(--ol);background:var(--card);box-shadow:4px 4px 0 var(--ol)}
-nav.bn button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:54px;border:0;border-radius:16px;background:none;font:600 11.5px var(--font);color:var(--soft)}
-nav.bn button span{font-size:21px;line-height:1.1}
-nav.bn button.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ol)}
-/* lumi */
-.lm{display:block;width:96px;height:auto;flex:0 0 auto}
-.lm.float{animation:flo 3.4s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-7px) rotate(-2deg)}}
-.say{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.bub{position:relative;flex:1;min-width:0;background:var(--card);border:3px solid var(--ol);border-radius:20px;box-shadow:4px 4px 0 var(--ol);padding:12px 14px;font:600 15px/1.4 var(--font)}
-.bub::before{content:'';position:absolute;left:-12px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--card);border-left:3px solid var(--ol);border-bottom:3px solid var(--ol);transform:rotate(45deg);border-radius:0 0 0 5px}
-.bub b{display:block;font:700 18px/1.25 var(--font)}
-/* hero soir */
-.hero{text-align:center;background:linear-gradient(170deg,#3D3192,#2B2363 70%)}
-body.day .hero{background:linear-gradient(170deg,#FFE8C2,#FFF 70%)}
-.big{font:700 48px/1 var(--font);letter-spacing:.02em;margin:4px 0}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;border:2.5px solid var(--ol);background:var(--card2);font:700 13px var(--font)}
+.link{display:block;margin:10px auto 0;background:none;border:0;padding:8px;font:700 14.5px var(--font);color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1;min-width:0}.mt{margin-top:12px}
+/* barre du bas en tuiles 3D */
+nav.bn{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:20;display:flex;justify-content:space-between;gap:5px;width:min(520px,100%);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2.5px solid var(--ol);border-radius:22px 22px 0 0}
+nav.bn button{flex:1 1 0;min-width:0;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2.5px solid var(--ol);border-radius:18px;background:linear-gradient(170deg,var(--ns),var(--nm));box-shadow:0 3px 0 var(--ol);padding:3px 1px;color:#19163D;font:700 10.5px var(--font);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+nav.bn button span{font-size:22px;line-height:1.1}
+nav.bn button.on{transform:translateY(-5px);box-shadow:0 6px 0 var(--ol);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+nav.bn [data-v=soir]{--nm:#c9b2ff;--ns:#efe8ff}nav.bn [data-v=matin]{--nm:#ffd45e;--ns:#fff4c8}nav.bn [data-v=jour]{--nm:#9fe5df;--ns:#dcf7f4}nav.bn [data-v=adv]{--nm:#ffb199;--ns:#ffe6dc}nav.bn [data-v=coach]{--nm:#ffa9bd;--ns:#ffe1e8}
+/* Lumi */
+.lm{display:block;flex:0 0 auto;width:70px;height:80px}
+.lm svg{width:100%;height:100%;overflow:visible;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.marm,.mcrown{transform-box:fill-box}
+.marm.r{transform-origin:0 100%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-14deg)}90%{transform:rotate(8deg)}}
+.lz{animation:zz 2.6s ease-in-out infinite}.lz.b{animation-delay:1.3s}
+@keyframes zz{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.lspk{transform-box:fill-box;transform-origin:center;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.6);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.lm.xl{width:118px;height:136px;margin:0 auto}
+.say{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.bub{position:relative;flex:1;min-width:0;background:var(--card);border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);border-radius:22px;padding:12px 14px;font:600 15px/1.4 var(--font)}
+.bub::before{content:'';position:absolute;left:-9px;top:50%;width:14px;height:14px;background:var(--card);border-left:2.5px solid var(--ol);border-bottom:2.5px solid var(--ol);transform:translateY(-50%) rotate(45deg)}
+.bub b{display:block;font:700 17.5px/1.25 var(--font);margin-bottom:2px}
+.dots{display:flex;gap:5px;margin-top:8px}.dots i{width:7px;height:7px;border-radius:4px;background:var(--trk);transition:width .25s}.dots i.on{width:20px;background:var(--accent)}
+.hd h1{font:700 28px/1.1 var(--font);margin:0 0 4px;text-wrap:balance}
+/* héros de nuit, toujours étoilé */
+.hero{text-align:center;overflow:hidden;color:#FFF6E6;background:radial-gradient(500px 260px at 50% 0,#3e3192,#1e1850 70%) ;--soft:#cfc6f5}
+.hero .hsky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(.hsky){position:relative}
+.hero .chip{background:rgba(255,255,255,.1);border-color:#0c0926;color:#FFF6E6}
+.hsky circle{animation:tw 3s ease-in-out infinite}
+.big{font:700 46px/1 var(--font);font-variant-numeric:tabular-nums;margin:4px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;border:2.5px solid var(--ol);background:var(--card);font:700 13px var(--font)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 /* listes */
-.chk{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;margin-bottom:8px;border-radius:16px;border:3px solid var(--ol);background:var(--card2);text-align:left;font:600 15.5px var(--font)}
-.chk i{width:30px;height:30px;flex:0 0 auto;border-radius:10px;border:3px solid var(--ol);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
-.chk.on{background:color-mix(in srgb,var(--mint) 30%,var(--card2))}.chk.on i{background:var(--mint);color:#1D1745}
+.chk{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;margin-bottom:8px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);text-align:left;font:600 15.5px var(--font)}
+.chk i{width:30px;height:30px;flex:0 0 auto;border-radius:10px;border:2.5px solid var(--ol);background:var(--trk);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#19163D}
+.chk.on{background:var(--mint)}.chk.on i{background:#4fd18b}
 .chk .e{font-size:22px}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tool{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:12px;border-radius:20px;border:3px solid var(--ol);background:var(--card2);box-shadow:4px 4px 0 var(--ol);text-align:left}
+.tool{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:98px;padding:12px;border-radius:20px;border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);text-align:left;background:linear-gradient(140deg,var(--c,var(--lilac)),var(--card))}
+.tool:nth-child(2){--c:var(--sky)}.tool:nth-child(3){--c:var(--peach)}.tool:nth-child(4){--c:var(--mint)}
+.tool:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
 .tool span{font-size:28px}.tool b{font:700 15px var(--font)}.tool small{font:500 12.5px/1.3 var(--font);color:var(--soft)}
-/* formulaire matin */
+/* tuiles (Coach) */
+.tile{display:flex;align-items:center;gap:12px;border:2.5px solid var(--ol);box-shadow:0 4px 0 var(--ol);border-radius:24px;padding:13px;background:linear-gradient(120deg,var(--c1,var(--lilac)),var(--card));text-align:left;width:100%;margin-bottom:12px;font-family:var(--font)}
+.tile .ti{width:50px;height:50px;border-radius:16px;border:2.5px solid var(--ol);background:var(--c2,var(--card));display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto}
+.tile .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tile b{font-size:16.5px;font-weight:700;line-height:1.15}.tile small{font-size:13px;font-weight:600;color:var(--soft);line-height:1.3}
+.tile em{font-style:normal;flex:0 0 auto;border:2.5px solid var(--ol);border-radius:16px;padding:6px 10px;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase;background:var(--card);box-shadow:0 3px 0 var(--ol)}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.tile.lock{opacity:.55}
+/* formulaire */
 .q{font:700 16px var(--font);margin:14px 0 8px}
 .opts{display:grid;gap:8px}.o2{grid-template-columns:1fr 1fr}.o4{grid-template-columns:repeat(4,1fr)}.o5{grid-template-columns:repeat(5,1fr)}
-.opt{min-height:54px;border-radius:16px;border:3px solid var(--ol);background:var(--card2);font:700 14px/1.15 var(--font);padding:4px}
-.opt.on{background:var(--moon);color:#1D1745;box-shadow:3px 3px 0 var(--ol)}
+.opt{min-height:54px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:700 14px/1.15 var(--font);padding:4px}
+.opt.on{background:var(--gold);color:#19163D}
 .opt .em{display:block;font-size:24px}
-.tin{width:100%;height:58px;border-radius:16px;border:3px solid var(--ol);background:var(--card2);color:var(--ink);font:700 24px var(--font);text-align:center}
+.tin{width:100%;height:58px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);color:var(--ink);font:700 24px var(--font);text-align:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{min-height:42px;padding:0 12px;border-radius:21px;border:2.5px solid var(--ol);background:var(--card2);font:600 13.5px var(--font)}
-.tag.on{background:var(--lav);color:#1D1745}
-textarea.tx{width:100%;min-height:74px;border-radius:16px;border:3px solid var(--ol);background:var(--card2);color:var(--ink);font:500 15px/1.4 var(--font);padding:10px 12px;resize:vertical}
+.tag{min-height:42px;padding:0 12px;border-radius:21px;border:2.5px solid var(--ol);background:var(--card);font:600 13.5px var(--font)}
+.tag.on{background:#c9b2ff;color:#19163D}
+textarea.tx{width:100%;min-height:74px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);color:var(--ink);font:500 15px/1.4 var(--font);padding:10px 12px;resize:vertical}
 /* énergie */
-.en{display:flex;height:34px;border-radius:12px;border:3px solid var(--ol);overflow:hidden}
-.en i{display:block;height:100%}
+.en{display:flex;height:34px;border-radius:12px;border:2.5px solid var(--ol);overflow:hidden}.en i{display:block;height:100%}
 .enl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .enl div{display:flex;align-items:center;gap:8px;font:600 13px var(--font)}
 .enl u{width:14px;height:14px;border-radius:4px;border:2px solid var(--ol);text-decoration:none;flex:0 0 auto}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:78px;border-radius:16px;border:3px solid var(--ol);background:var(--card2);text-align:center;padding:4px}
+.kpi div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:78px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card2);text-align:center;padding:4px}
+.kpi div:nth-child(1){background:var(--lilac)}.kpi div:nth-child(2){background:var(--mint)}.kpi div:nth-child(3){background:var(--sun)}
 .kpi b{font:700 21px var(--font)}.kpi small{font:600 11.5px/1.2 var(--font);color:var(--soft)}
-/* journal */
 .chart{width:100%;height:auto;display:block}
-.night{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:3px solid var(--ol);background:var(--card2)}
+.chart text{fill:var(--soft)}
+.night{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card2)}
 .night .d{width:48px;text-align:center;font:700 13px/1.1 var(--font)}.night .d small{display:block;font:600 11px var(--font);color:var(--soft)}
 .night .m{flex:1;min-width:0}.night .m b{font:700 16px var(--font)}.night .m small{display:block;font:500 12.5px var(--font);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .night .c{font-size:24px}
-.ins{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:2.5px dashed var(--ol);background:color-mix(in srgb,var(--lav) 14%,var(--card));font:600 14px/1.4 var(--font)}
+.ins{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:2.5px dashed var(--ol);background:var(--lilac);font:600 14px/1.4 var(--font)}
 .ins span{font-size:22px}
 /* aventure */
 .map{position:relative;display:flex;flex-direction:column-reverse;gap:14px;padding:6px 0}
-.isl{position:relative;display:flex;align-items:center;gap:12px;width:86%;padding:12px;border-radius:22px;border:3px solid var(--ol);background:var(--card2);box-shadow:4px 4px 0 var(--ol);text-align:left}
+.isl{position:relative;display:flex;align-items:center;gap:12px;width:86%;padding:12px;border-radius:22px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 4px 0 var(--ol);text-align:left;font-family:var(--font)}
 .isl:nth-child(even){align-self:flex-end}
-.isl .ie{width:58px;height:58px;flex:0 0 auto;border-radius:50%;border:3px solid var(--ol);display:flex;align-items:center;justify-content:center;font-size:30px}
+.isl .ie{width:56px;height:56px;flex:0 0 auto;border-radius:50%;border:2.5px solid var(--ol);display:flex;align-items:center;justify-content:center;font-size:28px}
 .isl b{display:block;font:700 16px var(--font)}.isl small{font:500 12.5px/1.3 var(--font);color:var(--soft)}
-.isl.lock{opacity:.55;filter:grayscale(.6)}.isl.cur{outline:4px solid var(--moon);outline-offset:3px}
-.bar{height:14px;border-radius:8px;border:3px solid var(--ol);background:var(--bg2);overflow:hidden}.bar u{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--pink),var(--moon));text-decoration:none}
+.isl.lock{opacity:.55;filter:grayscale(.6)}.isl.cur{outline:4px solid var(--gold);outline-offset:3px}
+.bar{height:14px;border:2.5px solid var(--ol);border-radius:9px;background:var(--trk);overflow:hidden}.bar u{display:block;height:100%;background:linear-gradient(90deg,#ff7ebd,#ffb100);text-decoration:none;transition:width .5s}
 .dex{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dx{position:relative;aspect-ratio:1;border-radius:16px;border:3px solid var(--ol);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;padding:2px}
+.dx{position:relative;aspect-ratio:1;border-radius:16px;border:2.5px solid var(--ol);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;padding:2px;font-family:var(--font)}
 .dx small{font:600 9.5px/1.1 var(--font);color:var(--soft);text-align:center}
 .dx.no{font-size:18px;color:var(--soft);border-style:dashed;background:transparent}
 .dx .st{position:absolute;top:2px;right:4px;font-size:10px}
-.sky{display:block;width:100%;height:auto;border-radius:18px;border:3px solid var(--ol);background:radial-gradient(circle at 50% 30%,#2D2470,#120E33)}
+.sky{display:block;width:100%;height:auto;border-radius:18px;border:2.5px solid var(--ol);background:radial-gradient(circle at 50% 30%,#2D2470,#120E33)}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:3px solid var(--ol);background:var(--card2);text-align:center;font:600 11.5px/1.2 var(--font)}
-.bd span{font-size:28px}.bd.no{opacity:.4;filter:grayscale(1)}
-/* sheet */
-#sh{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(8,6,25,.65)}
+.bd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:2.5px solid var(--ol);background:var(--sun);text-align:center;font:600 11.5px/1.2 var(--font)}
+.bd span{font-size:28px}.bd.no{opacity:.4;filter:grayscale(1);background:var(--card2)}
+/* feuille */
+#sh{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(20,14,40,.45)}
 #sh.on{display:flex}
-#shc{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg2);border:3px solid var(--ol);border-bottom:0;border-radius:28px 28px 0 0;padding:18px 16px 26px;animation:up .3s cubic-bezier(.2,1.2,.4,1)}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
+#shc{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);border:2.5px solid var(--ol);border-bottom:0;border-radius:28px 28px 0 0;padding:16px 16px 26px;animation:up .3s cubic-bezier(.3,1.3,.5,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
 .shh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.shh h3{flex:1;margin:0;font:700 21px var(--font)}
-.x{width:44px;height:44px;border-radius:14px;border:3px solid var(--ol);background:var(--card);font:700 20px var(--font)}
-/* respiration */
+.x{width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ol);background:var(--card);font:700 18px var(--font);box-shadow:0 3px 0 var(--ol)}
 .br{display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px 0}
-.brc{width:200px;height:200px;border-radius:50%;border:4px solid var(--ol);background:radial-gradient(circle,var(--lav),var(--pink));display:flex;align-items:center;justify-content:center;font:700 22px var(--font);color:#1D1745;transition:transform 4s ease-in-out}
+.brc{width:200px;height:200px;border-radius:50%;border:3px solid var(--ol);background:radial-gradient(circle,#e7deff,#ffd3e4);display:flex;align-items:center;justify-content:center;font:700 22px var(--font);color:#19163D;transition:transform 4s ease-in-out;box-shadow:0 5px 0 var(--ol)}
 .sounds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.snd{min-height:84px;border-radius:18px;border:3px solid var(--ol);background:var(--card);font:700 15px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.snd span{font-size:28px}.snd.on{background:var(--lav);color:#1D1745;box-shadow:3px 3px 0 var(--ol)}
+.snd{min-height:84px;border-radius:18px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:700 15px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.snd span{font-size:28px}.snd.on{background:#c9b2ff;color:#19163D}
 .story p{font:500 17px/1.65 var(--font);margin:0 0 12px}
-/* récolte */
 .harv{text-align:center}
 .harv .cr{font-size:72px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1);opacity:1}}
 .gain{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
-.gain span{padding:6px 12px;border-radius:14px;border:2.5px solid var(--ol);background:var(--moon);color:#1D1745;font:700 14px var(--font);animation:pop .6s both}
-.gain span:nth-child(2){animation-delay:.15s;background:var(--lav)}.gain span:nth-child(3){animation-delay:.3s;background:var(--mint)}.gain span:nth-child(4){animation-delay:.45s;background:var(--pink)}
-.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-150%);transition:transform .4s cubic-bezier(.2,1.4,.4,1);max-width:92vw;padding:10px 16px;border-radius:18px;border:3px solid var(--ol);background:var(--moon);color:#1D1745;box-shadow:4px 4px 0 var(--ol);font:700 15px var(--font)}
-.toast.on{transform:translate(-50%,0)}
+.gain span{padding:6px 12px;border-radius:14px;border:2.5px solid var(--ol);background:var(--gold);color:#19163D;font:700 14px var(--font);animation:pop .6s both}
+.gain span:nth-child(2){animation-delay:.15s;background:#c9b2ff}.gain span:nth-child(3){animation-delay:.3s;background:#9fe5df}.gain span:nth-child(4){animation-delay:.45s;background:#ffa9bd}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.3,1.4,.5,1);max-width:92vw;padding:10px 16px;border-radius:18px;border:2.5px solid var(--ol);background:#1c1640;color:#fff;font:700 15px var(--font);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .lab{display:flex;flex-direction:column;gap:6px;font:700 14px var(--font);margin-bottom:12px}
-.inp{height:54px;border-radius:16px;border:3px solid var(--ol);background:var(--card);color:var(--ink);font:700 18px var(--font);padding:0 14px}
-.steps{display:flex;gap:5px;margin-bottom:14px}.steps i{flex:1;height:10px;border-radius:6px;border:2px solid var(--ol);background:var(--card)}.steps i.on{background:var(--moon)}
+.inp{height:54px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);color:var(--ink);font:700 18px var(--font);padding:0 14px}
+.steps{display:flex;gap:5px;margin-bottom:14px}.steps i{flex:1;height:10px;border-radius:6px;border:2px solid var(--ol);background:var(--card)}.steps i.on{background:var(--accent)}
 .disc{font:500 12.5px/1.4 var(--font);color:var(--soft);text-align:center;margin-top:12px}
+.welcome{text-align:center;padding-top:18px}
+.welcome h1{font:700 30px/1.12 var(--font);margin:10px 0 8px;text-wrap:balance}
+.welcome p{font:500 16px/1.45 var(--font);color:var(--soft);margin:0 0 18px}
+.lesson .lc{font:600 17px/1.5 var(--font);margin:0 0 6px;min-height:6em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bub{text-align:left}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="app">
- <header class="top"><div class="brand"><div class="mo" aria-hidden="true"></div><div><b>The Sleep Protocol</b><small id="lvlname">Petit rêveur</small></div></div><button class="pill" data-a="tab" data-v="adv" aria-label="Poussière de rêve">✨ <span id="dust">0</span></button><button class="pill" data-a="tab" data-v="prof" aria-label="Niveau">🌙 <span id="lvl">1</span></button></header>
+ <header class="top"><button class="logo" type="button" data-a="tab" data-v="soir" aria-label="THE PROTOCOL Sleep"><i aria-hidden="true"></i><span><b>THE PROTOCOL</b><small>Sleep</small></span></button><span id="tpills" style="display:flex;gap:6px"><button class="pill" data-a="tab" data-v="adv" aria-label="Poussière de rêve">✨ <span id="dust">0</span></button><button class="pill" data-a="tab" data-v="prof" aria-label="Mon profil"><span class="rg"><span>🌙</span></span><span id="lvl">1</span></button><button class="pill" data-a="theme" id="thm" aria-label="Thème jour ou nuit">🌓</button></span></header>
  <main id="main"></main>
 </div>
 <nav class="bn" id="bn"></nav>
@@ -151,7 +193,7 @@ textarea.tx{width:100%;min-height:74px;border-radius:16px;border:3px solid var(-
 /* ============ données ============ */
 var KEY='sleep_protocol_v1',D;
 function load(){try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null}
- if(!D||typeof D!=='object')D={};D.prof=D.prof||{};D.nights=D.nights||[];D.xp=D.xp|0;D.dust=D.dust|0;D.dustTot=D.dustTot|0;D.rit=D.rit||{};D.ritItems=D.ritItems||null;D.crea=D.crea||{};D.chest=D.chest||{};D.chal=D.chal||{};D.daily=D.daily||{};D.badges=D.badges||{};D.seenIsl=D.seenIsl|0;D.quest=D.quest||{};D.gold=D.gold||{};D.tab=D.tab||''}
+ if(!D||typeof D!=='object')D={};D.prof=D.prof||{};D.nights=D.nights||[];D.xp=D.xp|0;D.dust=D.dust|0;D.dustTot=D.dustTot|0;D.rit=D.rit||{};D.ritItems=D.ritItems||null;D.crea=D.crea||{};D.chest=D.chest||{};D.chal=D.chal||{};D.daily=D.daily||{};D.badges=D.badges||{};D.seenIsl=D.seenIsl|0;D.quest=D.quest||{};D.coach=D.coach||{done:{},act:''};D.coach.done=D.coach.done||{};D.gold=D.gold||{};D.tab=D.tab||''}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 load();
 var $=function(id){return document.getElementById(id)};
@@ -167,11 +209,51 @@ function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
 function wk(k){var d=new Date((k||today())+'T12:00:00'),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dk(d)}
 var DOW=['dim','lun','mar','mer','jeu','ven','sam'];
 /* ============ Lumi de nuit ============ */
-function lumi(m,cls){var K='#0C0926',eyes=m==='sleep'?'<path d="M38 52q5 5 10 0M56 52q5 5 10 0" stroke="'+K+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>':m==='proud'?'<path d="M37 51q5-6 10 0M55 51q5-6 10 0" stroke="'+K+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<circle cx="43" cy="50" r="5" fill="'+K+'"/><circle cx="61" cy="50" r="5" fill="'+K+'"/><circle cx="44.6" cy="48.4" r="1.6" fill="#fff"/><circle cx="62.6" cy="48.4" r="1.6" fill="#fff"/>';
- var mouth=m==='sleep'?'<ellipse cx="52" cy="64" rx="3.5" ry="2.6" fill="'+K+'"/>':'<path d="M45 61q7 7 14 0" stroke="'+K+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
- var zz=m==='sleep'?'<text x="84" y="22" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#B9A6FF" stroke="'+K+'" stroke-width="1">z</text><text x="94" y="10" font-family="Fredoka,sans-serif" font-weight="700" font-size="12" fill="#B9A6FF">z</text>':'';
- var spark=m==='proud'?'<path d="M14 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFE08A" stroke="'+K+'" stroke-width="2"/><path d="M92 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFE08A" stroke="'+K+'" stroke-width="2"/>':'';
- return '<svg class="lm '+(cls||'float')+'" viewBox="0 0 104 104" aria-hidden="true">'+spark+zz+'<path d="M52 18C30 18 16 36 18 58c2 22 18 34 34 34s32-12 34-34C88 36 74 18 52 18z" fill="#FFB3D4" stroke="'+K+'" stroke-width="3.5"/><path d="M22 40C24 18 46 8 66 14c10 3 20 12 22 26-12-12-40-14-66 0z" fill="#8E7CF0" stroke="'+K+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M86 34c6 2 10 8 8 14" stroke="'+K+'" stroke-width="3" fill="none"/><circle cx="94" cy="52" r="6" fill="#FFF6E6" stroke="'+K+'" stroke-width="3"/>'+eyes+'<circle cx="35" cy="60" r="5" fill="#FF7FB0" opacity=".55"/><circle cx="69" cy="60" r="5" fill="#FF7FB0" opacity=".55"/>'+mouth+'</svg>'}
+var K='#1c1640';
+function spk(x,y,s){return '<path class="lspk" d="M'+x+' '+(y-3*s)+'l'+(.9*s)+' '+(2.1*s)+' '+(2.1*s)+' '+(.9*s)+'-'+(2.1*s)+' '+(.9*s)+'-'+(.9*s)+' '+(2.1*s)+'-'+(.9*s)+'-'+(2.1*s)+'-'+(2.1*s)+'-'+(.9*s)+' '+(2.1*s)+'-'+(.9*s)+'z" fill="#ffd23d" stroke="'+K+'" stroke-width=".8"/>'}
+var MOUTH=/<path d="M27 51\.5q5 6 10 0z"[^>]*\/>/,TONGUE=/<path d="M29\.5 54\.3[^>]*\/>/,EYES=/<g class="eyes">.*?<\/g>/;
+
+function mascot(i){var K='#1c1640';return '<svg viewBox="0 0 64 74"><defs>'+
+ '<radialGradient id="mb'+i+'" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff2f9"/><stop offset=".35" stop-color="#ffb8dc"/><stop offset=".75" stop-color="#ff7ebd"/><stop offset="1" stop-color="#f2569f"/></radialGradient>'+
+ '<linearGradient id="mg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#ffb100"/></linearGradient></defs>'+
+ '<ellipse cx="32" cy="70.5" rx="16" ry="2.6" fill="rgba(28,22,64,.18)"/>'+
+ '<g class="marm l"><path d="M12 46q-6 2-7 8" stroke="'+K+'" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M12 46q-6 2-7 8" stroke="#ff8cc6" stroke-width="4.4" stroke-linecap="round" fill="none"/></g>'+
+ '<g class="marm r"><path d="M52 46q6-2 8-8" stroke="'+K+'" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M52 46q6-2 8-8" stroke="#f56aae" stroke-width="4.4" stroke-linecap="round" fill="none"/></g>'+
+ '<path d="M32 21c13.6 0 23 9.4 23 23 0 13-9.6 22-23 22S9 57 9 44c0-13.6 9.4-23 23-23z" fill="url(#mb'+i+')" stroke="'+K+'" stroke-width="2.4"/>'+
+ '<ellipse cx="21" cy="30" rx="6" ry="3.2" fill="#fff" opacity=".6" transform="rotate(-30 21 30)"/>'+
+ '<g class="mcrown"><path d="M20 23L17.5 9.5L25.5 15L32 5.5L38.5 15L46.5 9.5L44 23Z" fill="url(#mg'+i+')" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+ '<path d="M20.5 19.5h23" stroke="'+K+'" stroke-width="1.4" opacity=".5"/><circle cx="32" cy="5.5" r="2.4" fill="#ff4f93" stroke="'+K+'" stroke-width="1.4"/><circle cx="17.5" cy="9.5" r="2" fill="#49a6e0" stroke="'+K+'" stroke-width="1.4"/><circle cx="46.5" cy="9.5" r="2" fill="#5fd27a" stroke="'+K+'" stroke-width="1.4"/>'+
+ '<path class="mtw" d="M51 4l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#ffd23d" stroke="'+K+'" stroke-width=".8"/></g>'+
+ '<g class="eyes"><ellipse cx="25" cy="43" rx="5" ry="6.2" fill="#fff" stroke="'+K+'" stroke-width="1.8"/><ellipse cx="39" cy="43" rx="5" ry="6.2" fill="#fff" stroke="'+K+'" stroke-width="1.8"/>'+
+ '<circle cx="25.8" cy="44.4" r="3.2" fill="'+K+'"/><circle cx="39.8" cy="44.4" r="3.2" fill="'+K+'"/><circle cx="24.6" cy="42.8" r="1.3" fill="#fff"/><circle cx="38.6" cy="42.8" r="1.3" fill="#fff"/></g>'+
+ '<ellipse cx="18" cy="51" rx="3.8" ry="2.3" fill="#ff3d84" opacity=".5"/><ellipse cx="46" cy="51" rx="3.8" ry="2.3" fill="#ff3d84" opacity=".5"/>'+
+ '<path d="M27 51.5q5 6 10 0z" fill="#3b1446" stroke="'+K+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M29.5 54.3q2.5 1.5 5 0q-2.5-1.3-5 0z" fill="#ff7aa5"/></svg>'}
+
+function mascotZen(i){var K='#1c1640',m=mascot(i);
+ m=m.replace(/<g class="marm l">.*?<\/g>/,'').replace(/<g class="marm r">.*?<\/g>/,'');
+ m=m.replace(/<g class="eyes">.*?<\/g>/,'<path d="M19.5 42.5q5.5 5.5 11 0M33.5 42.5q5.5 5.5 11 0" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round" fill="none"/>');
+ m=m.replace(/<path d="M27 51\.5q5 6 10 0z"[^>]*\/>/,'<path d="M28 51.5q4 4 8 0" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round" fill="none"/>').replace(/<path d="M29\.5 54\.3[^>]*\/>/,'');
+ var extra='<path d="M12 48q-6 6-3 13" stroke="'+K+'" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M12 48q-6 6-3 13" stroke="#ff8cc6" stroke-width="4.4" stroke-linecap="round" fill="none"/>'+
+ '<path d="M52 48q6 6 3 13" stroke="'+K+'" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M52 48q6 6 3 13" stroke="#f56aae" stroke-width="4.4" stroke-linecap="round" fill="none"/>'+
+ '<path d="M10 63q22 9 44 0" stroke="'+K+'" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M10 63q22 9 44 0" stroke="#f56aae" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+ '<ellipse cx="24" cy="66.5" rx="8" ry="3.8" fill="#ff8cc6" stroke="'+K+'" stroke-width="1.8"/><ellipse cx="40" cy="66.5" rx="8" ry="3.8" fill="#ff8cc6" stroke="'+K+'" stroke-width="1.8"/>'+
+ '<circle cx="9.5" cy="61.5" r="3.6" fill="#ff8cc6" stroke="'+K+'" stroke-width="1.8"/><circle cx="54.5" cy="61.5" r="3.6" fill="#f56aae" stroke="'+K+'" stroke-width="1.8"/>';
+ return m.replace('</svg>',extra+'</svg>')}
+
+function lumiSVG(st,id){var m;if(st==='calm')return mascotZen(id);m=mascot(id);
+  if(st==='celebrating'||st==='encouraging'){m=m.replace(MOUTH,'<path d="M25.5 50.5q6.5 10.5 13 0z" fill="#3b1446" stroke="'+K+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M29 55.8q3 2.4 6 0q-3-1.9-6 0z" fill="#ff7aa5"/>').replace(TONGUE,'')}
+  if(st==='celebrating'){m=m.replace(EYES,'<path d="M20 45q5-7 10 0M34 45q5-7 10 0" stroke="'+K+'" stroke-width="2.8" stroke-linecap="round" fill="none"/>').replace(/M12 46q-6 2-7 8/g,'M12 44q-7-4-7-12').replace(/M52 46q6-2 8-8/g,'M52 44q7-4 7-12');m=m.replace('</svg>',spk(5,24,1.6)+spk(60,26,1.3)+spk(57,58,1)+'</svg>')}
+  if(st==='encouraging')m=m.replace('</svg>',spk(58,24,1.2)+'</svg>');
+  if(st==='sleeping'){m=m.replace(EYES,'<path d="M20 43q5 4.5 10 0M34 43q5 4.5 10 0" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round" fill="none"/>').replace(MOUTH,'<ellipse cx="32" cy="53.5" rx="2.3" ry="2.7" fill="#3b1446" stroke="'+K+'" stroke-width="1.4"/>').replace(TONGUE,'');
+    m=m.replace(/<g class="marm l">.*?<\/g>/,'').replace(/<g class="marm r">.*?<\/g>/,'');m=m.replace('</svg>','<text class="lz" x="50" y="24" font-size="9" font-weight="700" fill="#6b7cff" font-family="Fredoka,sans-serif">z</text><text class="lz b" x="55" y="15" font-size="12" font-weight="700" fill="#6b7cff" font-family="Fredoka,sans-serif">Z</text></svg>')}
+  if(st==='focused'){m=m.replace(EYES,'<g class="eyes"><ellipse cx="25" cy="44" rx="5" ry="4.6" fill="#fff" stroke="'+K+'" stroke-width="1.8"/><ellipse cx="39" cy="44" rx="5" ry="4.6" fill="#fff" stroke="'+K+'" stroke-width="1.8"/><circle cx="25.8" cy="44.8" r="3" fill="'+K+'"/><circle cx="39.8" cy="44.8" r="3" fill="'+K+'"/></g><path d="M19.5 38l10 1.5M44.5 38l-10 1.5" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/>').replace(MOUTH,'<path d="M28.5 53.5h7" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/>').replace(TONGUE,'');
+    m=m.replace('<g class="mcrown">','<path d="M10.5 33q21.5-8 43 0" stroke="'+K+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M10.5 33q21.5-8 43 0" stroke="#3a7bff" stroke-width="3.4" fill="none" stroke-linecap="round"/><g class="mcrown">')}
+  if(st==='thinking'){m=m.replace(/<circle cx="25\.8" cy="44\.4" r="3\.2"/,'<circle cx="27" cy="42" r="3.2"').replace(/<circle cx="39\.8" cy="44\.4" r="3\.2"/,'<circle cx="41" cy="42" r="3.2"').replace(MOUTH,'<path d="M28.5 54q3.5 1.6 7-.8" stroke="'+K+'" stroke-width="2.3" stroke-linecap="round" fill="none"/>').replace(TONGUE,'');
+    m=m.replace('</svg>','<circle class="lth" cx="53" cy="22" r="1.9" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle class="lth b" cx="57.5" cy="15" r="2.6" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle class="lth c" cx="61" cy="7" r="3.4" fill="#fff" stroke="'+K+'" stroke-width="1.2"/></svg>')}
+  return m}
+
+var LMOOD={sleep:'sleeping',proud:'celebrating',happy:'happy',calm:'calm',wave:'encouraging'};
+function lumi(m,cls){return '<span class="lm '+(cls||'')+'" aria-hidden="true">'+lumiSVG(LMOOD[m]||m||'happy','l'+Math.random().toString(36).slice(2,7))+'</span>'}
 function say(txt,m){return '<div class="say">'+lumi(m||'happy')+'<div class="bub">'+txt+'</div></div>'}
 /* ============ contenu ============ */
 var RITUAL=[['📵','Écrans éteints'],['💡','Lumières tamisées'],['🫖','Tisane ou eau'],['📖','10 min de lecture'],['🫁','Respiration 4-7-8']];
@@ -222,7 +304,7 @@ function ritReward(r,quiet){var items=D.ritItems||RITUAL,n=items.filter(function
 function ritDone(d){var r=D.rit[d]=D.rit[d]||{};(D.ritItems||RITUAL).forEach(function(x,i){r[i]=1});ritReward(r,true)}
 function chalFor(d){var L=CHAL.filter(function(c){return !(isTeen()&&/alcool|café/.test(c[1]))});return L[hash(d)%L.length]}
 var LEVELS=['Petit rêveur','Dormeur curieux','Explorateur de nuit','Gardien des songes','Chasseur d\'étoiles','Maître des rêves','Légende de la Lanterne'];
-var BADGES=[['first','🌱','1re nuit notée',function(){return D.nights.length>=1}],['n7','📓','7 nuits notées',function(){return D.nights.length>=7}],['n30','📚','30 nuits notées',function(){return D.nights.length>=30}],['perfect','🌟','Nuit parfaite',function(){return D.nights.some(function(n){return n.st===2})}],['reg','⏰','Régularité 80+',function(){return stats(7).reg>=80}],['rit7','🕯️','7 rituels du soir',function(){return Object.keys(D.rit).filter(function(k){return D.rit[k].done}).length>=7}],['moon','🌕','Pleine lune',function(){return Object.keys(D.chest).length>=1}],['dex12','🦉','12 créatures',function(){return Object.keys(D.crea).length>=12}],['isl4','🏔️','4 îles atteintes',function(){return islIdx()>=3}],['dream','💭','Rêve noté',function(){return D.nights.some(function(n){return n.dream})}],['debt0','💸','Dette remboursée',function(){return D.nights.length>=5&&stats(14).debt<30}],['lantern','🏮','La Lanterne',function(){return islIdx()>=7}],['quest','🗒️','1re quête',function(){return Object.keys(D.quest).length>=1}],['quest10','📜','10 quêtes',function(){return Object.keys(D.quest).length>=10}],['gold','👑','Rêvelin doré',function(){return Object.keys(D.gold).length>=1}],['rhythm','🎵','Nuit lovée au rythme',function(){return D.nights.some(function(n){return n.st===2&&n.rh>=2&&styleOf(n)<2})}]];
+var BADGES=[['first','🌱','1re nuit notée',function(){return D.nights.length>=1}],['n7','📓','7 nuits notées',function(){return D.nights.length>=7}],['n30','📚','30 nuits notées',function(){return D.nights.length>=30}],['perfect','🌟','Nuit parfaite',function(){return D.nights.some(function(n){return n.st===2})}],['reg','⏰','Régularité 80+',function(){return stats(7).reg>=80}],['rit7','🕯️','7 rituels du soir',function(){return Object.keys(D.rit).filter(function(k){return D.rit[k].done}).length>=7}],['moon','🌕','Pleine lune',function(){return Object.keys(D.chest).length>=1}],['dex12','🦉','12 créatures',function(){return Object.keys(D.crea).length>=12}],['isl4','🏔️','4 îles atteintes',function(){return islIdx()>=3}],['dream','💭','Rêve noté',function(){return D.nights.some(function(n){return n.dream})}],['debt0','💸','Dette remboursée',function(){return D.nights.length>=5&&stats(14).debt<30}],['lantern','🏮','La Lanterne',function(){return islIdx()>=7}],['quest','🗒️','1re quête',function(){return Object.keys(D.quest).length>=1}],['quest10','📜','10 quêtes',function(){return Object.keys(D.quest).length>=10}],['coach1','📖','1re leçon',function(){return Object.keys(D.coach.done).length>=1}],['coach6','🎓','Diplômé du sommeil',function(){return Object.keys(D.coach.done).length>=6}],['gold','👑','Rêvelin doré',function(){return Object.keys(D.gold).length>=1}],['rhythm','🎵','Nuit lovée au rythme',function(){return D.nights.some(function(n){return n.st===2&&n.rh>=2&&styleOf(n)<2})}]];
 /* ============ calculs sommeil ============ */
 function goalM(){return Math.round((+D.prof.goal||8)*60)}
 function wakeM(){return hm2m(D.prof.wake||'07:00')}
@@ -245,18 +327,23 @@ function islIdx(){var i=0;ISL.forEach(function(s,k){if(D.dustTot>=s[3])i=k});ret
 function gainXP(n){D.xp+=n}
 function gainDust(n){D.dust+=n;D.dustTot+=n}
 /* ============ UI ============ */
-var TABS=[['soir','🌙','Ce soir'],['matin','☀️','Réveil'],['jour','📓','Journal'],['adv','🗺️','Aventure'],['prof','👤','Moi']];
+var TABS=[['soir','🌙','Ce soir'],['matin','☀️','Réveil'],['jour','📓','Journal'],['adv','🗺️','Aventure'],['coach','🎓','Coach']];
 function defTab(){var h=new Date().getHours();return h>=4&&h<12?'matin':h>=12&&h<17?'jour':'soir'}
 var TAB=defTab();
 function nav(){$('bn').innerHTML=TABS.map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-a="tab" data-v="'+t[0]+'"'+(TAB===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
-function head(){var L=lvlOf(D.xp);$('lvl').textContent=L.l;$('lvlname').textContent=LEVELS[Math.min(LEVELS.length-1,Math.floor((L.l-1)/3))];$('dust').textContent=D.dust}
-function render(){load();var onb=!!D.prof.onb;document.body.classList.toggle('day',onb&&TAB==='matin');$('bn').style.display=onb?'':'none';nav();head();var P=onb?(PAGES[TAB]||PAGES.soir):onbHTML;$('main').innerHTML=P();if(onb){checkQuests();checkGold()}checkBadges()}
+function isDark(){var t=D.theme||'auto',h=new Date().getHours();return t==='dark'||(t==='auto'&&(h>=20||h<7))}
+function applyTheme(){document.documentElement.setAttribute('data-theme',isDark()?'dark':'light')}
+function head(){var L=lvlOf(D.xp),t=D.theme||'auto';$('lvl').textContent=L.l;$('dust').textContent=D.dust;$('thm').textContent=t==='dark'?'🌙':t==='light'?'☀️':'🌓'}
+function skySVG(n){var s='<svg class="hsky" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';for(var i=0;i<n;i++){var x=hash('sx'+i)%320,y=hash('sy'+i)%200,r=0.6+(hash('sr'+i)%14)/10;s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(i%9===0?'#FFDA43':'#fff')+'" style="animation-delay:-'+(hash('sd'+i)%30)/10+'s"/>'}return s+'<path d="M236 30a16 16 0 1 0 16 22a13 13 0 1 1-16-22z" fill="#FFDA43" stroke="#0c0926" stroke-width="2"/></svg>'}
+function render(){load();var onb=!!D.prof.onb;applyTheme();$('bn').style.display=onb?'':'none';$('tpills').style.visibility=onb?'':'hidden';nav();head();var P=onb?(PAGES[TAB]||PAGES.soir):onbHTML;$('main').innerHTML=P();if(onb){checkQuests();checkGold()}checkBadges()}
 var PAGES={};
 /* ---------- CE SOIR ---------- */
 PAGES.soir=function(){var b=bedM(),now=nowM(),diff=((rel(b)-rel(now))+1440)%1440,t=today(),r=D.rit[t]||{},items=D.ritItems||RITUAL,ch=chalToday(),cd=D.chal[t];
  if(diff>1200)diff=diff-1440;
  var when=diff>0?'dans '+dur(diff):diff>-60?'c\'est le moment 🌙':'il est tard, pas de panique';
- var h='<div class="card hero">'+lumi('sleep')+(r.done?'<div class="chip" style="margin-bottom:6px">🕯️ Rituel fait · bonne nuit 💜</div>':'')+'<p class="muted">Ton heure idéale pour te coucher</p><div class="big">'+m2hm(b)+'</div><div class="chip">⏳ '+when+'</div><div class="chips"><span class="chip">🌙 Fenêtre : '+m2hm(b-30)+' – '+m2hm(b+30)+'</span><span class="chip">⏰ Réveil '+m2hm(wakeM())+'</span><span class="chip">☕ Dernier café '+m2hm(b-480)+'</span></div></div>';
+ var h='<div class="card hero">'+skySVG(70)+lumi('sleep','xl')+(r.done?'<div class="chip" style="margin-bottom:6px">🕯️ Rituel fait · bonne nuit 💜</div>':'')+'<p class="muted">Ton heure idéale pour te coucher</p><div class="big">'+m2hm(b)+'</div><div class="chip">⏳ '+when+'</div><div class="chips"><span class="chip">🌙 Fenêtre : '+m2hm(b-30)+' – '+m2hm(b+30)+'</span><span class="chip">⏰ Réveil '+m2hm(wakeM())+'</span><span class="chip">☕ Dernier café '+m2hm(b-480)+'</span></div></div>';
+ var nl=Object.keys(D.coach.done).length;if(nl<6){var ni=0;while(D.coach.done[ni])ni++;var ls=lesState(ni);if(!ls.lock)h+='<button class="tile" data-a="les" data-v="'+ni+'" style="--c1:'+LCOL[ni]+'"><span class="ti">'+LESSONS[ni][0]+'</span><span class="tx"><b>Leçon '+(ni+1)+' : '+LESSONS[ni][1]+'</b><small>2 min avec ton coach</small></span><em>+30 XP</em></button>'}
+ if(D.coach.act)h+='<div class="card" style="background:var(--pink)"><h2>🎓 Ta mission coach</h2><p class="muted" style="color:var(--ink)">'+esc(D.coach.act)+'</p></div>';
  h+='<div class="card"><h2>🎯 Défi de la nuit<small>+10 XP · +5 ✨</small></h2><div class="row"><span style="font-size:30px">'+ch[0]+'</span><b class="grow" style="font-size:16px">'+esc(ch[1])+'</b></div>'+(cd?'<p class="muted mt">'+(cd===2?'✅ Réussi ! Bravo.':cd===3?'💜 Pas cette fois. Demain est un autre jour.':'🤞 Accepté. Tu diras demain matin si c\'est réussi.')+'</p>':'<button class="btn l mt" data-a="chalok">Je relève le défi</button>')+'</div>';
  var n=items.filter(function(x,i){return r[i]}).length;
  h+='<div class="card"><h2>🕯️ Mon rituel du soir<small>'+n+'/'+items.length+(r.done?' · ✓':' · jusqu\'à +15 XP')+'</small></h2>'+items.map(function(x,i){return '<button class="chk'+(r[i]?' on':'')+'" data-a="rit" data-v="'+i+'"><i>'+(r[i]?'✓':'')+'</i><span class="e">'+x[0]+'</span><span class="grow">'+esc(x[1])+'</span></button>'}).join('')+'</div>';
@@ -273,7 +360,7 @@ PAGES.matin=function(){if(!D.prof.onb)return onbHTML();var n=logged();if(n&&!F)r
  if(!F){var b=bedM();F={chal:null,bed:m2hm(Math.round(b/5)*5),up:m2hm(Math.round(Math.min(nowM(),wakeM()+120)/5)*5),lat:null,wk:null,q:null,mood:null,tags:[],dream:'',edit:!!n};if(n){F={bed:n.bed,up:n.up,lat:n.lat,wk:n.wk,q:n.q,mood:n.mood,tags:(n.tags||[]).slice(),dream:n.dream||'',edit:true}}}
  var ok=F.lat!=null&&F.wk!=null&&F.q!=null;
  var lastD=sorted().map(function(x){return x.d}).filter(function(x){return x<today()}).pop(),gap=lastD?Math.round((new Date(today()+'T12:00:00')-new Date(lastD+'T12:00:00'))/864e5):0,yd=addDays(today(),-1),cy=D.chal[yd];
- var h=say(gap>=4?'<b>Content de te revoir '+esc(D.prof.name||'')+' 💜</b>Rien n\'est perdu : ton aventure t\'attendait. Raconte-moi ta nuit.':'<b>Bonjour '+esc(D.prof.name||'')+' ☀️</b>Raconte-moi ta nuit : je vais voir quelle créature est venue dormir près de toi.','happy');
+ var h=say(gap>=4?'<b>Content de te revoir'+(D.prof.name?' '+esc(D.prof.name):'')+' 💜</b>Rien n\'est perdu : ton aventure t\'attendait. Raconte-moi ta nuit.':'<b>Bonjour'+(D.prof.name?' '+esc(D.prof.name):'')+' ☀️</b>Raconte-moi ta nuit : je vais voir quelle créature est venue dormir près de toi.','happy');
  h+='<div class="card"><div class="row"><label class="grow lab" style="margin:0">🛏️ Couché à<input class="tin" type="time" id="fbed" value="'+F.bed+'"></label><label class="grow lab" style="margin:0">⏰ Levé à<input class="tin" type="time" id="fup" value="'+F.up+'"></label></div>';
  h+='<div class="q">Endormi en…</div><div class="opts o4">'+['< 15 min','15-30 min','30-60 min','+ 1 h'].map(function(t,i){return opt('lat',i,t)}).join('')+'</div>';
  h+='<div class="q">Réveils pendant la nuit</div><div class="opts o4">'+['0','1','2','3 +'].map(function(t,i){return opt('wk',i,t)}).join('')+'</div>';
@@ -308,7 +395,7 @@ PAGES.jour=function(){if(!D.prof.onb)return onbHTML();var s7=stats(7),s14=stats(
  return h};
 function chart(){var L=lastN(14),W=320,H=150,g=goalM(),mx=Math.max(g+60,...L.map(function(n){return nightCalc(n).tst}),600),bw=W/14;
  var s='<svg class="chart mt" viewBox="0 0 '+W+' '+(H+22)+'" role="img" aria-label="Heures de sommeil des 14 dernières nuits">';
- var gy=H-(g/mx)*H;s+='<line x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'" stroke="#FFE08A" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(W-2)+'" y="'+(gy-4)+'" text-anchor="end" font-size="10" fill="#FFE08A" font-family="Fredoka">objectif '+dur(g)+'</text>';
+ var gy=H-(g/mx)*H;s+='<line x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'" stroke="#ff4fa0" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(W-2)+'" y="'+(gy-4)+'" text-anchor="end" font-size="10" fill="#FFE08A" font-family="Fredoka">objectif '+dur(g)+'</text>';
  L.forEach(function(n,i){var c=nightCalc(n),h=c.tst/mx*H,x=(14-L.length+i)*bw+3,col=['#FF9EC7','#B9A6FF','#8FE3C0'][n.st|0];s+='<rect x="'+x+'" y="'+(H-h)+'" width="'+(bw-6)+'" height="'+h+'" rx="5" fill="'+col+'" stroke="#0C0926" stroke-width="2"><title>'+n.d+' : '+dur(c.tst)+'</title></rect><text x="'+(x+(bw-6)/2)+'" y="'+(H+15)+'" text-anchor="middle" font-size="10" fill="#C9C1EE" font-family="Fredoka">'+DOW[new Date(n.d+'T12:00:00').getDay()][0]+'</text>'});
  return s+'</svg>'}
 function insights(){var out=[],N=D.nights;if(N.length<5)return out;
@@ -344,32 +431,42 @@ function skyCard(){var stars=D.nights.filter(function(n){return n.st>=1}).length
  return '<div class="card"><h2>⭐ Ton ciel<small>'+ci+' constellation'+(ci>1?'s':'')+'</small></h2><p class="muted">Chaque nuit calme ou parfaite allume une étoile. 7 étoiles = une constellation.</p>'+s+'</svg><p class="muted mt">En cours : <b>'+names[ci%names.length]+'</b> · '+inC+'/7</p></div>'}
 /* ---------- MOI ---------- */
 PAGES.prof=function(){if(!D.prof.onb)return onbHTML();var L=lvlOf(D.xp),p=D.prof;
- var h=say('<b>'+esc(p.name)+'</b>'+LEVELS[Math.min(LEVELS.length-1,Math.floor((L.l-1)/3))]+' · niveau '+L.l,'proud');
+ var h=say('<b>'+(p.name?esc(p.name):'Mon profil')+'</b>'+LEVELS[Math.min(LEVELS.length-1,Math.floor((L.l-1)/3))]+' · niveau '+L.l,'proud');
  h+='<div class="card"><h2>🌙 Niveau '+L.l+'<small>'+L.cur+'/'+L.need+' XP</small></h2><div class="bar"><u style="width:'+Math.round(L.cur/L.need*100)+'%"></u></div><p class="muted mt">XP : nuit notée +20 · rituel jusqu\'à +15 · défi +10 · quête +10 · respiration +5</p></div>';
  h+='<div class="card"><h2>⚙️ Mes réglages</h2><label class="lab">Prénom<input class="inp" id="pname" maxlength="20" value="'+esc(p.name)+'"></label><label class="lab">Objectif de sommeil<select class="inp" id="pgoal">'+(isTeen()?[8,8.5,9,9.5,10]:[6.5,7,7.5,8,8.5,9,9.5]).map(function(g){return '<option value="'+g+'"'+(+p.goal===g?' selected':'')+'>'+dur(g*60)+'</option>'}).join('')+'</select></label><label class="lab">Heure de lever habituelle<input class="inp" type="time" id="pwake" value="'+esc(p.wake||'07:00')+'"></label><button class="btn" data-a="psave">Enregistrer</button></div>';
  h+='<div class="card"><h2>🕯️ Mon rituel</h2><p class="muted">Personnalise les 5 étapes de ton rituel du soir.</p>'+(D.ritItems||RITUAL).map(function(x,i){return '<label class="lab" style="margin-top:8px">Étape '+(i+1)+'<input class="inp" id="ri'+i+'" maxlength="40" value="'+esc(x[0]+' '+x[1])+'"></label>'}).join('')+'<button class="btn s" data-a="ritsave">Enregistrer mon rituel</button></div>';
+ h+='<div class="card"><h2>🌓 Ambiance</h2><p class="muted">Automatique : mode nuit étoilé après 20 h, crème le jour.</p><button class="btn s mt" data-a="theme">Changer · '+({auto:'Automatique',dark:'Nuit',light:'Jour'})[D.theme||'auto']+'</button></div>';
  h+='<div class="card"><h2>💾 Sauvegarde</h2><p class="muted">Tes données restent sur ton appareil. Fais une copie de temps en temps pour ne rien perdre.</p><button class="btn s mt" data-a="exp">⬇️ Copier ma sauvegarde</button><button class="btn s mt" data-a="imp">⬆️ Restaurer une sauvegarde</button></div>';
  h+='<div class="card"><h2>⚠️ Recommencer</h2><button class="btn s" data-a="reset">Tout effacer</button></div>';
  h+='<p class="disc">The Sleep Protocol est un compagnon de bien-être, pas un dispositif médical. Si tu as des difficultés de sommeil persistantes (plus de 3 nuits par semaine pendant des semaines), parles-en à un professionnel de santé.</p>';
  return h};
 /* ---------- accueil / onboarding ---------- */
 var O={s:0,name:'',goal:8,wake:'07:00',issue:'',age:''};
-function onbHTML(){var s=O.s,h='<div class="steps">'+[0,1,2,3,4,5].map(function(i){return '<i class="'+(i<=s?'on':'')+'"></i>'}).join('')+'</div>';
- if(s===0)h+='<div class="card hero">'+lumi('sleep')+'<h2 style="justify-content:center;font-size:24px">Bienvenue dans The Sleep Protocol</h2><p class="muted">Lumi s\'est endormie loin de chez elle. Pour rentrer, elle doit retrouver <b>la Lanterne des Rêves</b>. Chaque nuit que tu notes l\'aide à avancer.</p><div class="chips"><span class="chip">🌙 Rituel du soir</span><span class="chip">☀️ Récolte du matin</span><span class="chip">🦉 72 créatures</span><span class="chip">🗺️ 8 îles</span></div><button class="btn mt" data-a="onext">Réveiller Lumi ✨</button></div>';
- else if(s===1)h+=say('<b>Salut ! Moi c\'est Lumi 🌙</b>Et toi, comment je t\'appelle ?','happy')+'<div class="card"><label class="lab">Ton prénom<input class="inp" id="oname" maxlength="20" value="'+esc(O.name)+'" placeholder="Ex. : Charles"></label><button class="btn" data-a="onext">Suivant ›</button></div>';
- else if(s===2)h+=say('<b>Tu as quel âge ?</b>Le besoin de sommeil change avec l\'âge.','happy')+'<div class="card"><div class="opts o2">'+[['ado','🎒','13 – 17 ans'],['adulte','🧑','18 ans et +']].map(function(a){return '<button class="opt'+(O.age===a[0]?' on':'')+'" data-a="oage" data-v="'+a[0]+'"><span class="em">'+a[1]+'</span>'+a[2]+'</button>'}).join('')+'</div><button class="btn mt" data-a="onext"'+(O.age?'':' disabled')+'>Suivant ›</button></div>';
- else if(s===3)h+=say(O.age==='ado'?'<b>Ton besoin de sommeil</b>Entre 13 et 17 ans, le corps a besoin de 8 à 10 h. Choisis ce qui te semble juste.':'<b>Ton besoin de sommeil</b>La plupart des adultes ont besoin de 7 à 9 h. Choisis ce qui te semble juste.','happy')+'<div class="card"><div class="opts o4">'+(O.age==='ado'?[8.5,9,9.5,10]:[7,7.5,8,8.5]).map(function(g){return '<button class="opt'+(O.goal===g?' on':'')+'" data-a="ogoal" data-v="'+g+'">'+dur(g*60)+'</button>'}).join('')+'</div><div class="q">Tu te lèves vers…</div><input class="tin" type="time" id="owake" value="'+O.wake+'"><button class="btn mt" data-a="onext">Suivant ›</button></div>';
- else if(s===4)h+=say('<b>Ton plus gros défi ?</b>On va s\'y attaquer ensemble.','happy')+'<div class="card"><div class="opts">'+[['😵','Je m\'endors difficilement'],['🌗','Je me réveille la nuit'],['🥱','Je suis fatigué le matin'],['🔀','Mes horaires changent tout le temps']].map(function(o,i){return '<button class="opt'+(O.issue===i?' on':'')+'" data-a="oissue" data-v="'+i+'" style="text-align:left;padding:0 14px;display:flex;align-items:center;gap:10px"><span class="em">'+o[0]+'</span>'+o[1]+'</button>'}).join('')+'</div><button class="btn mt" data-a="onext"'+(O.issue===''?' disabled':'')+'>Suivant ›</button></div>';
- else{var b=hm2m(O.wake)-O.goal*60-15;h+='<div class="card hero">'+lumi('proud')+'<h2 style="justify-content:center;font-size:22px">C\'est parti, '+esc(O.name)+' !</h2><p class="muted">Ton heure idéale pour te coucher</p><div class="big">'+m2hm(b)+'</div><p class="muted mt">'+['Ce soir, essaie le rituel et la respiration 4-7-8 : ils aident à s\'endormir.','La nuit, si tu te réveilles plus de 20 min, lève-toi un moment au calme.','Le matin, la lumière du jour dès le lever te réveille mieux qu\'un café.','Commence par une heure de lever fixe, même le week-end.'][O.issue]+'</p><button class="btn mt" data-a="ofin">🌙 Commencer l\'aventure</button></div>'}
- return h}
+var INTRO=[['🌙','Le soir','Je te donne ton heure idéale pour dormir, et un petit rituel pour t\'endormir en douceur.'],['☀️','Le matin','Tu notes ta nuit en 30 secondes. Une créature des rêves t\'attend à chaque réveil.'],['🗺️','L\'aventure','Chaque nuit notée m\'aide à traverser 8 îles pour retrouver la Lanterne des Rêves.'],['🎓','Le coach','6 leçons de 2 minutes, inspirées de la méthode qui marche le mieux contre l\'insomnie.']];
+function qsteps(n){return '<div class="steps">'+[0,1,2,3].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>'}).join('')+'</div>'}
+function onbHTML(){var s=O.s,h='',skip='<button class="link" data-a="oskipq">Passer</button>';
+ if(s===0)return '<div class="welcome">'+lumi('sleep','xl')+'<h1>Bienvenue dans The Sleep Protocol</h1><p>Ton coach sommeil, version jeu.<br>Mieux dormir, une nuit après l\'autre.</p><button class="btn" data-a="onext">Découvrir ›</button><button class="link" data-a="oskip">Passer l\'intro</button></div>';
+ if(s>=1&&s<=4){var it=INTRO[s-1];return '<div style="padding-top:8px">'+say('<b>'+it[0]+' '+it[1]+'</b>'+it[2]+'<div class="dots">'+INTRO.map(function(x,i){return '<i class="'+(i===s-1?'on':'')+'"></i>'}).join('')+'</div>',s===4?'wave':'happy')+'<button class="btn" data-a="onext">'+(s===4?'Compris ›':'Suivant ›')+'</button><button class="link" data-a="oskip">Passer</button></div>'}
+ if(s===5)return '<div style="padding-top:8px">'+say('<b>Quelques questions ?</b>Pour régler ton heure idéale. 30 secondes, et tu peux passer chaque question.','happy')+'<button class="btn" data-a="onext">Oui, on y va</button><button class="btn s mt" data-a="oquick">Plus tard, je commence</button></div>';
+ if(s===6)return qsteps(0)+say('<b>Comment je t\'appelle ?</b>Ton prénom ou un surnom.','happy')+'<div class="card"><label class="lab">Prénom<input class="inp" id="oname" maxlength="20" value="'+esc(O.name)+'" placeholder="Ex. : Charles"></label><button class="btn" data-a="onext">Suivant ›</button>'+skip+'</div>';
+ if(s===7)return qsteps(1)+say('<b>Tu as quel âge ?</b>Le besoin de sommeil change avec l\'âge.','happy')+'<div class="card"><div class="opts o2">'+[['ado','🎒','13 – 17 ans'],['adulte','🧑','18 ans et +']].map(function(a){return '<button class="opt'+(O.age===a[0]?' on':'')+'" data-a="oage" data-v="'+a[0]+'"><span class="em">'+a[1]+'</span>'+a[2]+'</button>'}).join('')+'</div><button class="btn mt" data-a="onext"'+(O.age?'':' disabled')+'>Suivant ›</button>'+skip+'</div>';
+ if(s===8)return qsteps(2)+say(O.age==='ado'?'<b>Ton besoin de sommeil</b>Entre 13 et 17 ans, le corps a besoin de 8 à 10 h.':'<b>Ton besoin de sommeil</b>La plupart des adultes ont besoin de 7 à 9 h.','happy')+'<div class="card"><div class="opts o4">'+(O.age==='ado'?[8.5,9,9.5,10]:[7,7.5,8,8.5]).map(function(g){return '<button class="opt'+(O.goal===g?' on':'')+'" data-a="ogoal" data-v="'+g+'">'+dur(g*60)+'</button>'}).join('')+'</div><div class="q">Tu te lèves vers…</div><input class="tin" type="time" id="owake" value="'+O.wake+'"><button class="btn mt" data-a="onext">Suivant ›</button>'+skip+'</div>';
+ if(s===9)return qsteps(3)+say('<b>Ton plus gros défi ?</b>On va s\'y attaquer ensemble.','happy')+'<div class="card"><div class="opts">'+[['😵','Je m\'endors difficilement'],['🌗','Je me réveille la nuit'],['🥱','Je suis fatigué le matin'],['🔀','Mes horaires changent tout le temps']].map(function(o,i){return '<button class="opt'+(O.issue===i?' on':'')+'" data-a="oissue" data-v="'+i+'" style="text-align:left;padding:0 14px;display:flex;align-items:center;gap:10px"><span class="em">'+o[0]+'</span>'+o[1]+'</button>'}).join('')+'</div><button class="btn mt" data-a="onext"'+(O.issue===''?' disabled':'')+'>Suivant ›</button>'+skip+'</div>';
+ var b=hm2m(O.wake)-O.goal*60-15,tip=O.issue===''?'Ce soir, essaie le rituel et la respiration 4-7-8.':['Ce soir, essaie le rituel et la respiration 4-7-8 : ils aident à s\'endormir.','La nuit, si tu te réveilles plus de 20 min, lève-toi un moment au calme.','Le matin, la lumière du jour dès le lever te réveille mieux qu\'un café.','Commence par une heure de lever fixe, même le week-end.'][O.issue];
+ return '<div class="card hero">'+skySVG(55)+lumi('proud','xl')+'<h2 style="justify-content:center;font-size:22px">C\'est parti'+(O.name?', '+esc(O.name):'')+' !</h2><p class="muted">Ton heure idéale pour te coucher</p><div class="big">'+m2hm(b)+'</div><p class="muted mt">'+tip+'</p><button class="btn mt" data-a="ofin">🌙 Commencer</button></div>'}
+function grabO(){var n=$('oname');if(n)O.name=n.value.trim().slice(0,20);var w=$('owake');if(w&&w.value)O.wake=w.value}
 /* ============ actions ============ */
 var A={};
 A.tab=function(v){TAB=v;F=null;render();window.scrollTo(0,0)};
-A.onext=function(){var n=$('oname');if(n){O.name=n.value.trim().slice(0,20);if(!O.name){n.focus();return}}var w=$('owake');if(w&&w.value)O.wake=w.value;O.s=Math.min(5,O.s+1);render()};
-A.oage=function(v){O.age=v;O.goal=v==='ado'?9:8;render()};
-A.ogoal=function(v){var w=$('owake');if(w&&w.value)O.wake=w.value;O.goal=+v;render()};
+A.onext=function(){grabO();O.s=Math.min(10,O.s+1);render();window.scrollTo(0,0)};
+A.oskip=function(){O.s=5;render()};
+A.oskipq=function(){grabO();if(O.s===7&&!O.age){O.age='adulte';O.goal=8}O.s=Math.min(10,O.s+1);render()};
+A.oquick=function(){O.age=O.age||'adulte';A.ofin()};
+A.ogoal=function(v){grabO();O.goal=+v;render()};
 A.oissue=function(v){O.issue=+v;render()};
-A.ofin=function(){load();D.prof={name:O.name,goal:O.goal,wake:O.wake,issue:O.issue,age:O.age||'adulte',onb:1,since:today()};gainXP(10);save();toast('🌙 Bienvenue '+O.name+' ! +10 XP');TAB=defTab();render()};
+A.oage=function(v){O.age=v;O.goal=v==='ado'?9:8;render()};
+A.ofin=function(){load();D.prof={name:O.name,goal:O.goal,wake:O.wake,issue:O.issue,age:O.age||'adulte',onb:1,since:today()};gainXP(10);save();toast('🌙 Bienvenue'+(O.name?' '+O.name:'')+' ! +10 XP');TAB=defTab();render()};
+A.theme=function(){var t=D.theme||'auto',n=t==='auto'?'dark':t==='dark'?'light':'auto';D.theme=n;save();render();toast(n==='dark'?'🌙 Mode nuit':n==='light'?'☀️ Mode jour':'🌓 Automatique : nuit après 20 h')};
 A.rit=function(v){var t=today(),r=D.rit[t]=D.rit[t]||{};r[v]=!r[v];ritReward(r);checkQuests();save();render()};
 A.chalok=function(){D.chal[today()]=1;save();toast('🎯 Défi accepté !');render()};
 A.fopt=function(v){grabF();var p=v.split(':');F[p[0]]=+p[1];render()};
@@ -431,6 +528,33 @@ A.imp=function(){sheet('<div class="shh"><h3>⬆️ Restaurer</h3><button class=
 A.impok=function(){try{var x=JSON.parse($('impt').value);if(!x||!x.prof||!Array.isArray(x.nights))throw 0;localStorage.setItem(KEY,JSON.stringify(x));close();toast('⬆️ Sauvegarde restaurée');render()}catch(e){toast('Texte invalide')}};
 A.reset=function(){if(!confirm('Effacer toutes tes nuits, créatures et progrès ?'))return;localStorage.removeItem(KEY);O={s:0,name:'',goal:8,wake:'07:00',issue:'',age:''};render()};
 A.close=function(){close()};
+var LESSONS=[['🧠','Comment marche le sommeil','2 forces qui t\'endorment',['Ton sommeil dépend de 2 forces : la <b>pression de sommeil</b>, qui monte toute la journée, et ton <b>horloge interne</b>, qui suit un rythme d\'environ 24 h.','Plus tu restes éveillé longtemps, plus la pression monte. Une longue sieste en fin de journée la fait retomber : l\'endormissement devient plus dur.','Ton horloge se règle surtout avec la <b>lumière</b> : celle du matin l\'avance, les écrans très tard la retardent.'],['Qu\'est-ce qui règle le plus ton horloge interne ?',['La lumière','Le dîner','La couleur des draps'],0,'La lumière, surtout celle du matin, est le signal n°1 de ton horloge.'],'Prendre 10 min de lumière du jour le matin'],
+ ['⏰','L\'ancre du lever','Même heure, tous les jours',['Le réglage le plus puissant : te <b>lever à la même heure</b> chaque jour, week-end compris.','Même après une mauvaise nuit, garde ton heure de lever. Le soir suivant, la pression de sommeil t\'aidera à t\'endormir.','On ne peut pas forcer le sommeil en se couchant tôt. Le lever, lui, tu le contrôles.'],['Après une mauvaise nuit, le mieux c\'est…',['Garder mon heure de lever','Faire la grasse matinée','Faire une sieste de 2 h'],0,'Garder ton lever protège ton rythme et rend la nuit suivante meilleure.'],'Me lever à la même heure 7 jours de suite'],
+ ['🛏️','Le lit, c\'est pour dormir','La règle des 20 minutes',['Ton cerveau apprend des associations. Des heures éveillé au lit, et il associe le lit à l\'éveil.','Pas sommeil au bout d\'environ <b>20 min</b> ? Lève-toi, lumière douce, activité calme. Reviens quand tes paupières sont lourdes.','Évite le travail, les séries et le scroll au lit. Le lit sert à dormir.'],['Tu ne dors pas après 20 min. Tu…',['Te lèves pour une activité calme','Regardes ton téléphone au lit','Fixes ton réveil'],0,'Se lever un moment casse l\'association « lit = éveil ».'],'Appliquer la règle des 20 min cette semaine'],
+ ['🪟','Ta fenêtre de sommeil','Moins de temps éveillé au lit',['L\'<b>efficacité du sommeil</b> = temps dormi ÷ temps passé au lit. Au-dessus de 85 %, c\'est très bien.','Rester plus longtemps au lit pour « rattraper » rend souvent le sommeil plus léger et morcelé.','@window'],['Une bonne efficacité de sommeil, c\'est au-dessus de…',['85 %','50 %','100 %, obligatoire'],0,'Au-dessus de 85 %, ton temps au lit est bien utilisé. Personne ne fait 100 %.'],'Respecter ma fenêtre de sommeil'],
+ ['💭','Calmer les pensées','Vider sa tête avant le lit',['Les pensées qui tournent sont une grande cause des nuits difficiles. Le lit n\'est pas le bon endroit pour les régler.','En début de soirée, prends 10 min : <b>écris</b> ce qui te tracasse et une petite prochaine étape pour chaque souci. Puis ferme le carnet.','Au lit, si ça tourne encore : imagine un lieu calme en détail, ou répète un mot doux dans ta tête. Ça occupe le cerveau sans l\'exciter.'],['Le meilleur moment pour noter ses soucis…',['En début de soirée','Au lit, dans le noir','À 3 h du matin'],0,'En début de soirée, tu as le temps de vider ta tête avant d\'aller au lit.'],'Écrire mes soucis 10 min chaque soir'],
+ ['🌟','Garder tes progrès','Tes bonnes habitudes pour la vie',['@habits','<b>Sport</b> : excellent pour le sommeil, mais évite l\'effort intense juste avant le lit. <b>Chambre</b> : fraîche, sombre et calme.','Une mauvaise nuit arrive à tout le monde. Ce qui compte, c\'est la tendance. Si les difficultés durent des semaines, parles-en à un professionnel de santé.'],['Ce qui compte vraiment, c\'est…',['La tendance sur plusieurs nuits','Une nuit parfaite chaque soir','Ne jamais se réveiller'],0,'Le sommeil varie d\'une nuit à l\'autre. Regarde la tendance, pas une nuit.'],'Garder mon rituel et mon heure de lever']];
+var LCOL=['var(--lilac)','var(--sun)','var(--sky)','var(--mint)','var(--pink)','var(--peach)'];
+function windowCard(){var s=stats(7);if(isTeen())return 'Pour toi, pas de restriction : vise 8 à 10 h au lit, avec un lever régulier.';if(s.n<5)return 'Note au moins 5 nuits et je calculerai <b>ta fenêtre de sommeil</b> personnelle ici.';if(s.eff>=85)return 'Ton efficacité est de <b>'+s.eff+' %</b> : bravo, garde ton rythme actuel !';var w=Math.max(390,Math.round((s.avg+30)/15)*15);return 'Ton efficacité est de <b>'+s.eff+' %</b>. Essaie : coucher vers <b>'+m2hm(wakeM()-w)+'</b>, lever à <b>'+m2hm(wakeM())+'</b>. Jamais moins de 6 h 30 au lit. Si tu conduis ou as un souci de santé, demande d\'abord conseil à un pro.'}
+function habitsCard(){return isTeen()?'<b>Café et boissons énergisantes</b> : évite-les l\'après-midi. <b>Écrans</b> : pose le téléphone 30 min avant de dormir.':'<b>Café</b> : vise un dernier café environ 8 h avant le coucher. <b>Alcool</b> : il aide à s\'endormir mais fragmente la 2e moitié de la nuit.'}
+function lesCards(i){return LESSONS[i][3].map(function(c){return c==='@window'?windowCard():c==='@habits'?habitsCard():c})}
+function daysSince(k){return Math.round((new Date(today()+'T12:00:00')-new Date(k+'T12:00:00'))/864e5)}
+function lesState(i){var dn=D.coach.done;if(dn[i])return {done:1};if(i===0)return {};if(!dn[i-1])return {lock:1,msg:'Termine d\'abord la leçon '+i};var w=2-daysSince(dn[i-1]);if(w>0)return {lock:1,msg:'Disponible dans '+w+' jour'+(w>1?'s':'')+' · le temps de pratiquer'};return {}}
+var LS=null;
+function lessonSheet(){var i=LS.i,L=LESSONS[i],cards=lesCards(i),c=LS.c,h='<div class="shh"><h3>'+L[0]+' '+L[1]+'</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><div class="lesson card">';
+ if(c<cards.length)h+='<p class="lc">'+cards[c]+'</p><div class="dots">'+cards.concat([0]).map(function(x,k){return '<i class="'+(k===c?'on':'')+'"></i>'}).join('')+'</div></div><button class="btn" data-a="lnext">Suivant ›</button>';
+ else{var q=L[4];h+='<p class="lc" style="min-height:0"><b>Mini-quiz :</b> '+q[0]+'</p><div class="opts">'+q[1].map(function(o,k){var cl=LS.a==null?'':k===q[2]?' on':k===LS.a?' style="opacity:.5"':'';return '<button class="opt'+(cl===' on'?' on':'')+'"'+(cl.indexOf('style')>0?cl:'')+' data-a="lq" data-v="'+k+'">'+o+'</button>'}).join('')+'</div>'+(LS.a!=null?'<p class="muted mt">'+(LS.a===q[2]?'✅ Exact ! ':'💜 Presque. ')+q[3]+'</p><p class="muted mt">🎯 Ta mission : <b>'+L[5]+'</b></p>':'')+'</div>'+(LS.a!=null?'<button class="btn" data-a="lfin">'+(D.coach.done[i]?'Fermer':'Terminer · +30 XP')+'</button>':'')}
+ sheet(h)}
+A.les=function(v){var i=+v,st=lesState(i);if(st.lock){toast('🔒 '+st.msg);return}LS={i:i,c:0,a:null};lessonSheet()};
+A.lnext=function(){LS.c++;lessonSheet()};
+A.lq=function(v){if(LS.a==null){LS.a=+v;lessonSheet()}};
+A.lfin=function(){var i=LS.i;if(!D.coach.done[i]){D.coach.done[i]=today();D.coach.act=LESSONS[i][5];gainXP(30);gainDust(20);save();toast('🎓 Leçon terminée ! +30 XP · +20 ✨');boom()}close();render()};
+PAGES.coach=function(){if(!D.prof.onb)return onbHTML();var n=Object.keys(D.coach.done).length;
+ var h=say('<b>Ton coach sommeil 🎓</b>'+(n<6?'6 leçons de 2 minutes, une à la fois.':'Tu as tout appris ! Relis les leçons quand tu veux.'),n>=6?'proud':'happy');
+ h+='<div class="card"><h2>📚 Ta progression<small>'+n+'/6</small></h2><div class="bar"><u style="width:'+Math.round(n/6*100)+'%"></u></div>'+(D.coach.act?'<p class="muted mt">🎯 Ta mission : <b>'+esc(D.coach.act)+'</b></p>':'')+'</div>';
+ h+=LESSONS.map(function(L,i){var st=lesState(i);return '<button class="tile'+(st.lock?' lock':'')+'" data-a="les" data-v="'+i+'" style="--c1:'+LCOL[i]+'"><span class="ti">'+(st.lock?'🔒':L[0])+'</span><span class="tx"><b>'+(i+1)+'. '+L[1]+'</b><small>'+(st.lock?st.msg:L[2])+'</small></span><em>'+(st.done?'✓':st.lock?'…':'+30 XP')+'</em></button>'}).join('');
+ h+='<p class="disc">Inspiré de la TCC-I, la thérapie de référence contre l\'insomnie. Ce n\'est pas un traitement médical.</p>';return h};
+
 /* ============ utilitaires ============ */
 function sheet(h,noX){var c=$('shc');c.innerHTML=h;$('sh').classList.add('on');c.scrollTop=0;var b=c.querySelector('button');if(b)setTimeout(function(){b.focus()},50)}
 function close(){$('sh').classList.remove('on');clearTimeout(BT)}
@@ -440,9 +564,12 @@ function checkBadges(){var nw=[];BADGES.forEach(function(b){if(!D.badges[b[0]]&&
 document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');if(A[a]){e.preventDefault();A[a](t.getAttribute('data-v'))}});
 $('sh').addEventListener('click',function(e){if(e.target.id==='sh')close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-/* ciel étoilé */
-(function(){var cv=$('stars'),x=cv.getContext('2d'),S=[];function size(){cv.width=innerWidth;cv.height=innerHeight;S=[];for(var i=0;i<90;i++)S.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+0.3,p:Math.random()*6})}size();addEventListener('resize',size);
- var red=matchMedia('(prefers-reduced-motion: reduce)').matches;(function f(t){x.clearRect(0,0,cv.width,cv.height);S.forEach(function(s){x.globalAlpha=red?0.6:0.35+0.35*Math.sin(t/900+s.p);x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});if(!red)requestAnimationFrame(f)})(0)})();
+/* ciel étoilé (mode nuit) */
+(function(){var cv=$('stars'),x=cv.getContext('2d'),S=[],M=null,dpr=Math.min(2,window.devicePixelRatio||1);function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';S=[];var n=Math.round(innerWidth*innerHeight/2600)+120;for(var i=0;i<n;i++)S.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()<.08?1.9:Math.random()*1.2+0.35)*dpr,p:Math.random()*6,s:.5+Math.random()*1.5,c:Math.random()<.12?'#FFE7A0':Math.random()<.15?'#cfc4ff':'#fff'})}size();addEventListener('resize',size);
+ var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function f(t){if(document.documentElement.getAttribute('data-theme')==='dark'){x.clearRect(0,0,cv.width,cv.height);S.forEach(function(s){x.globalAlpha=red?0.7:0.3+0.6*Math.abs(Math.sin(t/1400*s.s+s.p));x.fillStyle=s.c;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
+  if(!red){if(!M&&Math.random()<0.004)M={x:Math.random()*cv.width*.8,y:Math.random()*cv.height*.4,l:0};if(M){M.l+=1;var px=M.x+M.l*9*dpr,py=M.y+M.l*4*dpr,g=x.createLinearGradient(px,py,px-80*dpr,py-36*dpr);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=Math.max(0,1-M.l/45);x.strokeStyle=g;x.lineWidth=2*dpr;x.beginPath();x.moveTo(px,py);x.lineTo(px-80*dpr,py-36*dpr);x.stroke();if(M.l>45)M=null}}}
+  if(!red)requestAnimationFrame(f)})(0)})();
 window.SP={D:function(){load();return D},stats:stats,nightCalc:nightCalc,logNight:function(d,f){load();logNight(d,f);close();render()},insights:insights,islIdx:islIdx,render:render};
 render();
 })();

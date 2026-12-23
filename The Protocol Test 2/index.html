@@ -8375,4 +8375,10 @@ var oCh=ACT.pchemin;ACT.pchemin=function(){oCh.apply(this,arguments);try{var box
  box.insertAdjacentHTML('beforebegin','<div class="flsav"><span>🎓</span><div><b>'+L('Savoir','Knowledge','Tudás')+' · '+learned()+'/'+total()+'</b><small>'+L('Chaque déblocage a sa leçon flash, puis une astuce d\'expert 5 jours après.','Each unlock has its flash lesson, then an expert tip 5 days later.','Minden feloldáshoz lecke jár.')+'</small></div></div>'+howHTML())}catch(e){}};
 window.LEARN={learned:learned,total:total,todo:function(){return todoL().map(function(u){return u[0]})},rev:revOK,state:function(){ld();return LS}};
 })();
-</script></body></html>
+</script><style>/* v27 : niveau en haut à droite, réglages juste en dessous */
+.top{align-items:flex-start}
+.top .logo{margin-top:4px}
+.top .rgt{flex-direction:column!important;align-items:flex-end!important;gap:6px!important}
+.top .rgt>button:not(#lvlbtn){height:34px!important;min-width:34px!important;width:34px;padding:0!important;border-radius:12px}
+.top .rgt>button:not(#lvlbtn) svg{width:18px;height:18px}
+</style></body></html>

@@ -6874,7 +6874,7 @@ var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments);
  h=h.replace('<div class="card d2card">','<div class="card d2card"><button type="button" class="dinfo dinf2" data-a="aringinfo" aria-label="'+L('C\'est quoi ?','What is it?','Mi ez?')+'">i</button>');
  return h};
 ACT.aringinfo=function(){sheet(shx('ⓘ '+L('Les 3 anneaux du jour','The 3 daily rings','A 3 napi gyűrű'))+
- '<div class="rinfo"><p>'+L('Les 3 anneaux du jour t\'aident à avancer chaque jour dans ton développement personnel avec 3 petites actions concrètes.','The 3 daily rings help you move forward in your personal growth every day with 3 small, concrete actions.','A 3 napi gyűrű segít minden nap fejlődni 3 kis, konkrét lépéssel.')+'</p>'+
+ '<div class="rinfo"><p>'+L('3 petites actions par jour. Coche-les pour remplir tes anneaux.','3 small actions a day. Tick them to fill your rings.','A 3 napi gyűrű segít minden nap fejlődni 3 kis, konkrét lépéssel.')+'</p>'+
  '<ul><li>⭕ '+L('Un anneau se remplit quand l\'action est faite.','A ring fills up when the action is done.','A gyűrű megtelik, ha kész a lépés.')+'</li><li>✨ '+L('Chaque action faite te rapporte des points.','Each action done earns you points.','Minden kész lépés pontot ér.')+'</li><li>↻ '+L('Touche ↻ pour changer un anneau.','Tap ↻ to swap a ring.','Koppints a ↻-ra a cseréhez.')+'</li></ul>'+
  '<button type="button" class="rimod" data-a="d2rings">'+PAN+' '+L('Modifier mes anneaux','Edit my rings','Gyűrűk szerkesztése')+'</button></div>')};
 ACT.arings2=function(){ACT.d2rings()};
@@ -7836,7 +7836,7 @@ ACT.psave=function(){if(!PK||PK.sel.length!==3)return;load();var first=PK.first;
 var oTour=ACT.tour;ACT.tour=function(){load();if(!P.onb){PK=null;S.sub=null;if(S.tab!=='dashb')ACT.tab('dashb');pickSheet(true);return}return oTour.apply(this,arguments)};
 /* ---------- chemin de déblocage ---------- */
 function chemin(){var c=count(),n=nextU();
- var h='<div class="pstory">'+lm(c>=U.length?'celebrating':'happy')+'<div class="wbub"><p>'+(c>=U.length?L('Ma couronne ! Merci, tu as tout débloqué 💛','My crown! Thank you, you unlocked everything 💛','A koronám! Köszönöm 💛'):L('Chaque déblocage est un morceau de ma couronne. On la reconstruit ensemble ?','Each unlock is a piece of my crown. Shall we rebuild it together?','Minden feloldás egy darab a koronámból.'))+'</p></div></div>'+
+ var h='<div class="pstory">'+lm(c>=U.length?'celebrating':'happy')+'<div class="wbub"><p>'+(c>=U.length?L('Ma couronne ! Merci, tu as tout débloqué 💛','My crown! Thank you, you unlocked everything 💛','A koronám! Köszönöm 💛'):L('Chaque déblocage = un morceau de ma couronne.','Each unlock = a piece of my crown.','Minden feloldás egy darab a koronámból.'))+'</p></div></div>'+
   '<div class="pcrown"><span>👑</span><div><b>'+L('Couronne de Lumi','Lumi\'s crown','Lumi koronája')+' · '+c+'/'+U.length+'</b><span class="pnb"><u style="width:'+Math.round(c/U.length*100)+'%"></u></span></div><em>'+xp()+' XP</em></div><div class="pch">';
  h+=U.map(function(u){var o=ok(u[0]),isn=n&&n[0]===u[0];return '<div class="pci'+(o?' ok':'')+(isn?' nx':'')+'"><span class="pce">'+(o?u[2]:'🔒')+'</span><div><b>'+esc(nm(u))+'</b><small>'+esc(L(u[6][0],u[6][1]))+'</small></div><em>'+(o?'✓':u[1]+' XP')+'</em></div>'}).join('')+'</div>';
  h+='<p class="pnote">'+L('Les XP viennent de tes actions : tes 3 actions du jour, tes défis, tes outils…','XP comes from your actions: your 3 daily actions, challenges, tools…','Az XP a lépéseidből jön.')+'</p>';
@@ -7976,7 +7976,7 @@ function weekDots(){load();var w=wk(),d0=new Date(w+'T00:00:00'),h='';for(var i=
 var oD=PAGES.dashb;PAGES.dashb=function(){var h=oD.apply(this,arguments);load();var n=F.wk[wk()]|0,got=Object.keys(F.st).length,tot=pool().length;
  var strip='<div class="funstrip"><button type="button" data-a="funweek"><span class="fsl">🎁 '+L('Semaine','Week','Hét')+'</span><span class="fsd">'+weekDots()+'</span><small>'+(n>=4?'✓':Math.min(n,4)+'/4')+'</small></button><button type="button" data-a="album"><span class="fsl">📒 '+L('Album','Album','Album')+'</span><small>'+got+'/'+tot+'</small></button></div>';
  return h.replace(/(<div class="card pnext[^"]*" id="pnext">[\s\S]*?<\/button>)(<\/div>)/,'$1'+strip+'$2')};
-ACT.funweek=function(){load();var n=F.wk[wk()]|0;sheet(shx('🎁 '+L('Coffre de la semaine','Weekly chest','Heti láda'))+'<div class="pstory">'+(function(){try{return lumi('happy')}catch(e){return ''}})()+'<div class="wbub"><p>'+L('Agis au moins 4 jours dans la semaine (pas forcément d\'affilée) et le coffre s\'ouvre. Une semaine ratée ? Aucune pénalité, on repart lundi.','Act on at least 4 days of the week (not necessarily in a row) and the chest opens. Missed a week? No penalty, we restart Monday.','Legalább 4 aktív nap a héten = láda. Nincs büntetés.')+'</p></div></div><div class="fwk">'+weekDots()+'</div><p class="fwn"><b>'+Math.min(n,4)+'/4</b> '+L('jours actifs','active days','aktív nap')+'</p><p class="pnote">🟡 '+L('journée parfaite','perfect day','tökéletes nap')+' · 🟢 '+L('au moins une action','at least one action','legalább egy lépés')+'</p>');var s=document.getElementById('sheet');if(s)s.classList.add('mid')};
+ACT.funweek=function(){load();var n=F.wk[wk()]|0;sheet(shx('🎁 '+L('Coffre de la semaine','Weekly chest','Heti láda'))+'<div class="pstory">'+(function(){try{return lumi('happy')}catch(e){return ''}})()+'<div class="wbub"><p>'+L('4 jours actifs dans la semaine = coffre ouvert. Semaine ratée ? Aucune pénalité.','Act on at least 4 days of the week (not necessarily in a row) and the chest opens. Missed a week? No penalty, we restart Monday.','Legalább 4 aktív nap a héten = láda. Nincs büntetés.')+'</p></div></div><div class="fwk">'+weekDots()+'</div><p class="fwn"><b>'+Math.min(n,4)+'/4</b> '+L('jours actifs','active days','aktív nap')+'</p><p class="pnote">🟡 '+L('journée parfaite','perfect day','tökéletes nap')+' · 🟢 '+L('au moins une action','at least one action','legalább egy lépés')+'</p>');var s=document.getElementById('sheet');if(s)s.classList.add('mid')};
 ACT.album=function(){load();var P0=pool(),sets={};P0.forEach(function(x){(sets[x.set]=sets[x.set]||[]).push(x)});
  var got=Object.keys(F.st).length,gold=Object.keys(F.st).filter(function(k){return F.st[k]===2}).length;
  var h='<div class="pstory">'+(function(){try{return lumi('happy')}catch(e){return ''}})()+'<div class="wbub"><p>'+L('Un autocollant par jour où tu agis. Journée parfaite = il devient brillant ✨. Chaque saison apporte 20 nouveaux autocollants.','One sticker per day you act. Perfect day = it turns shiny ✨. Each season brings 20 new stickers.','Naponta egy matrica.')+'</p></div></div><p class="fwn"><b>'+got+'/'+P0.length+'</b> · ✨ '+gold+' '+L(gold>1?'brillants':'brillant','shiny','csillogó')+'</p>';
@@ -8372,7 +8372,7 @@ var oSh=window.sheet;window.sheet=function(h){if(typeof h==='string'){
  return oSh.apply(this,arguments.length>1?[h].concat([].slice.call(arguments,1)):[h])};
 var oCh=ACT.pchemin;ACT.pchemin=function(){oCh.apply(this,arguments);try{var box=document.querySelector('#sheetin .pch');if(!box)return;ld();
  var it=box.querySelectorAll('.pci');[].forEach.call(it,function(e,i){var u=PROG.U[i];if(!u||!has(u[0])||!PROG.ok(u[0]))return;var d=LS.done[u[0]],b=document.createElement('button');b.type='button';b.className='flchip'+(d?' ok':'');b.setAttribute('data-a',d&&LS.ex[u[0]]?'flash':d&&days(d)>=5?'flx':'flash');b.setAttribute('data-v',u[0]);b.textContent=d?(LS.ex[u[0]]?'🎓✓ 💡✓':'🎓✓'):'🎓 +20';var em=e.querySelector('em');if(em)e.insertBefore(b,em);else e.appendChild(b)});
- box.insertAdjacentHTML('beforebegin','<div class="flsav"><span>🎓</span><div><b>'+L('Savoir','Knowledge','Tudás')+' · '+learned()+'/'+total()+'</b><small>'+L('Chaque déblocage a sa leçon flash, puis une astuce d\'expert 5 jours après.','Each unlock has its flash lesson, then an expert tip 5 days later.','Minden feloldáshoz lecke jár.')+'</small></div></div>'+howHTML())}catch(e){}};
+ box.insertAdjacentHTML('beforebegin','<div class="flsav"><span>🎓</span><div><b>'+L('Savoir','Knowledge','Tudás')+' · '+learned()+'/'+total()+'</b><small>'+L('1 leçon par déblocage, puis 1 astuce.','1 lesson per unlock, then 1 tip.','Minden feloldáshoz lecke jár.')+'</small></div></div>'+howHTML())}catch(e){}};
 window.LEARN={learned:learned,total:total,todo:function(){return todoL().map(function(u){return u[0]})},rev:revOK,state:function(){ld();return LS}};
 })();
 </script><style>/* v27 : niveau en haut à droite, réglages juste en dessous */
@@ -8381,4 +8381,173 @@ window.LEARN={learned:learned,total:total,todo:function(){return todoL().map(fun
 .top .rgt{flex-direction:column!important;align-items:flex-end!important;gap:6px!important}
 .top .rgt>button:not(#lvlbtn){height:34px!important;min-width:34px!important;width:34px;padding:0!important;border-radius:12px}
 .top .rgt>button:not(#lvlbtn) svg{width:18px;height:18px}
-</style></body></html>
+</style><style>/* ===== v28 : page Bienvenue ===== */
+html.wlcopen,html.wlcopen body{overflow:hidden}
+#wlc{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--ink);font-family:var(--font);animation:wlin .35s ease-out}
+#wlc.out{animation:wlout .4s ease-in forwards}
+@keyframes wlin{from{opacity:0}}@keyframes wlout{to{opacity:0;transform:scale(1.03)}}
+#wlc .wtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(var(--bg) 60%,transparent)}
+#wlc .wdots{display:flex;gap:6px}
+#wlc .wdots i{width:9px;height:9px;border-radius:5px;background:var(--trk,#ebe3f5);border:2px solid var(--ol);cursor:pointer;transition:width .25s,background .25s}
+#wlc .wdots i.on{width:26px;background:var(--accent,#ff4fa0)}
+#wlc .wskip{height:40px;padding:0 16px;border-radius:20px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:700 14px var(--font);color:var(--ink)}
+#wlc .wskip.hide,#wlc .wnext.hide{opacity:0;pointer-events:none}
+#wlc .wsc{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none}
+#wlc .wsec{min-height:100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:calc(70px + env(safe-area-inset-top,0px)) 20px calc(96px + env(safe-area-inset-bottom,0px));box-sizing:border-box;position:relative;overflow:clip}
+#wlc .wsec.s5{height:auto;min-height:100dvh;align-items:flex-start}
+#wlc .wsec::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--wb,#ffe1ef) 0,transparent 68%);opacity:.9;pointer-events:none;transition:background .5s}
+#wlc .s1{--wb:#ffd3e4}#wlc .s3{--wb:#fff0b8}#wlc .s4{--wb:#c9f2df}#wlc .s5{--wb:#e7deff}
+#wlc .wgrid{position:relative;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+#wlc .wart{position:relative;display:flex;justify-content:center}
+#wlc .wlm.big{width:clamp(130px,34vw,210px);height:clamp(150px,39vw,242px);display:block}
+#wlc .wlm.big svg{width:100%;height:100%;overflow:visible}
+#wlc .wlm.pop svg{animation:wpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wpop{0%{transform:scale(.7) rotate(-8deg)}100%{transform:none}}
+#wlc .wbadge{position:absolute;right:-6px;bottom:8px;width:52px;height:52px;border-radius:18px;border:2.5px solid var(--ol);background:var(--wb);box-shadow:0 3px 0 var(--ol);display:flex;align-items:center;justify-content:center;font-size:26px}
+#wlc .wkick{margin:8px 0 0;font:700 12.5px var(--font);letter-spacing:1.4px;text-transform:uppercase;color:var(--wc,#7C59D1)}
+#wlc h1{margin:2px 0;font:700 clamp(34px,8vw,52px)/1.05 var(--font)}
+#wlc h2{margin:2px 0;font:700 clamp(25px,6vw,36px)/1.12 var(--font);text-wrap:balance}
+#wlc .wlead{margin:6px 0 0;font:500 clamp(16.5px,4.2vw,20px)/1.45 var(--font);color:var(--ink);max-width:30em}
+#wlc .wsmall{margin:10px 0 0;font:600 14px/1.4 var(--font);color:var(--soft,#6b6590)}
+#wlc .whint{margin:26px 0 0;font:700 14px var(--font);color:var(--soft,#6b6590);display:flex;flex-direction:column;align-items:center;gap:2px}
+#wlc .whint span{font-size:20px;animation:wbounce 1.6s ease-in-out infinite}
+@keyframes wbounce{50%{transform:translateY(6px)}}
+#wlc .wworlds{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+#wlc .wworlds button{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:21px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:700 14px var(--font);color:var(--ink);transition:transform .2s}
+#wlc .wworlds button.on{background:var(--wb);transform:translateY(-3px);box-shadow:0 5px 0 var(--ol)}
+#wlc .wworlds button span{font-size:18px}
+#wlc .wsteps3{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;width:100%}
+#wlc .wsteps3 div{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:20px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 4px 0 var(--ol)}
+#wlc .wsteps3 div span{font-size:30px}#wlc .wsteps3 div b{font:700 14px/1.2 var(--font)}
+#wlc .wsteps3 i{font-style:normal;font:700 22px var(--font);color:var(--soft,#6b6590)}
+#wlc .wdemo{width:100%;max-width:420px;margin-top:12px;display:flex;flex-direction:column;gap:8px;text-align:left}
+#wlc .wdemo button{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:18px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:600 16px var(--font);color:var(--ink);text-align:left}
+#wlc .wdemo button.on{background:var(--mint,#c9f2df)}
+#wlc .wdemo .wck{width:28px;height:28px;flex:0 0 auto;border-radius:9px;border:2.5px solid var(--ol);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;color:#19163D}
+#wlc .wdemo button.on .wck{background:#4fd18b}
+#wlc .wdemo .we{font-size:22px}
+#wlc .wdemo em{margin-left:auto;font-style:normal;font:700 13px var(--font);background:var(--gold,#FFDA43);color:#19163D;border:2px solid var(--ol);border-radius:10px;padding:2px 8px;animation:wpop .45s cubic-bezier(.3,1.6,.5,1)}
+#wlc .wxp{display:flex;align-items:center;gap:8px;font:700 13px var(--font);margin-top:4px}
+#wlc .wbar{flex:1;height:14px;border:2.5px solid var(--ol);border-radius:9px;background:var(--trk,#ebe3f5);overflow:hidden}
+#wlc .wbar u{display:block;height:100%;background:linear-gradient(90deg,#ff7ebd,#ffb100);transition:width .5s}
+#wlc .wpick{position:relative;width:100%;max-width:640px;text-align:center}
+#wlc .wcount{display:inline-block;vertical-align:middle;font:700 14px var(--font);background:var(--gold,#FFDA43);color:#19163D;border:2px solid var(--ol);border-radius:12px;padding:2px 9px}
+#wlc .wacts{display:flex;flex-direction:column;gap:12px;margin-top:14px;text-align:left}
+#wlc .wgrp>b{display:flex;align-items:center;gap:6px;font:700 13px var(--font);letter-spacing:.4px;text-transform:uppercase;color:var(--wc);margin:0 0 6px 2px}
+#wlc .wgrp>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#wlc .wgrp button{position:relative;display:flex;align-items:center;gap:7px;min-height:52px;padding:6px 30px 6px 9px;font-size:14px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:600 14.5px/1.2 var(--font);color:var(--ink);text-align:left}
+#wlc .wgrp button span{font-size:21px;flex:0 0 auto}
+#wlc .wgrp button.on{background:var(--wb);transform:translateY(-2px);box-shadow:0 5px 0 var(--ol)}
+#wlc .wgrp button i{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:8px;background:#4fd18b;border:2px solid var(--ol);font-style:normal;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;color:#19163D}
+#wlc .wfoot{position:sticky;bottom:0;margin:16px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%);display:flex;flex-direction:column;align-items:center;gap:4px}
+#wlc .wgo{width:100%;max-width:420px;min-height:56px;border-radius:18px;border:2.5px solid var(--ol);background:var(--gold,#FFDA43);color:#19163D;box-shadow:0 4px 0 var(--ol);font:700 17px var(--font);margin-top:16px}
+#wlc .wfoot .wgo{margin-top:0}
+#wlc .wgo:disabled{opacity:.55;box-shadow:0 2px 0 var(--ol)}
+#wlc .wgo:active:not(:disabled),#wlc .wworlds button:active,#wlc .wdemo button:active,#wlc .wgrp button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+#wlc .wlater{background:none;border:0;padding:10px;font:700 14px var(--font);color:var(--soft,#6b6590);text-decoration:underline;text-underline-offset:3px}
+#wlc .wnext{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ol);background:var(--gold,#FFDA43);color:#19163D;box-shadow:0 4px 0 var(--ol);font:700 24px var(--font);transition:opacity .25s}
+@media (min-width:860px) and (min-height:560px){
+ #wlc .wsec:not(.s5) .wgrid{max-width:980px;flex-direction:row;text-align:left;align-items:center;gap:48px}
+ #wlc .wsec:not(.s5) .wtx{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+ #wlc .wsec:not(.s5) .wart{flex:0 0 auto}
+ #wlc .wlm.big{width:250px;height:288px}
+ #wlc .wworlds,#wlc .wsteps3{justify-content:flex-start}
+ #wlc .whint{align-items:flex-start}
+}
+@media (max-height:640px){#wlc .wlm.big{width:110px;height:126px}#wlc .wsteps3 div{padding:8px 4px}}
+@media (prefers-reduced-motion:reduce){#wlc,#wlc *{animation:none!important;transition:none!important}}
+/* réglages : découvrir l'app */
+.wset{margin-top:14px}.wset>b{display:block;font:700 14px var(--font);margin-bottom:8px}
+.wset>div{display:flex;flex-direction:column;gap:8px}
+.wset button{min-height:48px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:600 15px var(--font);color:var(--ink);text-align:left;padding:0 14px}
+/* barre du bas : Start et Intro rangés dans les réglages */
+html.wlcdone #bnav [data-v="start"],html.wlcdone #bnav [data-v="intro"]{display:none!important}
+
+/* Mon chemin : on ne détaille que le prochain déblocage */
+#sheetin .pch .pci:not(.ok):not(.nx) small{display:none}
+</style><script>(function(){
+/* ===== New Test0 v28 : une seule page « Bienvenue » qu'on fait défiler (Bienvenue · 5 mondes · quelques minutes · essai · 3 actions) ===== */
+if(!window.PROG||!window.ACT)return;
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var K='#1c1640';
+/* ---------- Lumi équipée pour chaque monde (une seule Lumi, elle change d'équipement) ---------- */
+function gearSVG(w,id){var st={perf:'focused',sleep:'sleeping',food:'happy',mind:'calm',rout:'encouraging'}[w]||'happy',m;try{m=lumiSVG(st,id)}catch(e){return ''}
+ var add='';
+ if(w==='sleep')add='<path d="M15 22 Q32 10 47 21 L59 6 Q44 10 15 22z" fill="#6b7cff" stroke="'+K+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 23 Q32 15 48 22" stroke="'+K+'" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M14 23 Q32 15 48 22" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="59" cy="6" r="3.4" fill="#fff" stroke="'+K+'" stroke-width="1.6"/>';
+ if(w==='food')add='<g transform="translate(52 56)"><path d="M0 -5 C-7 -9 -10 0 -6 5 C-4 8 -1 7 0 6 C1 7 4 8 6 5 C10 0 7 -9 0 -5z" fill="#ff5c6c" stroke="'+K+'" stroke-width="1.6"/><path d="M0 -5 Q0 -9 2 -11" stroke="'+K+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M2 -9 Q7 -12 8 -7 Q4 -6 2 -9z" fill="#4fd18b" stroke="'+K+'" stroke-width="1.2"/></g>';
+ if(w==='rout')add='<g transform="translate(10 57)"><circle r="6.5" fill="#FFDA43" stroke="'+K+'" stroke-width="1.8"/><path d="M0 -3.5V0L2.5 1.6" stroke="'+K+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-6 -6 L-3.5 -7.5M6 -6 L3.5 -7.5" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/></g>';
+ if(w==='mind')add='<g opacity=".9"><circle cx="32" cy="40" r="30" fill="none" stroke="#c9b2ff" stroke-width="1.4" stroke-dasharray="2 4"/></g>';
+ if(w==='sleep')m=m.replace(/<g class="mcrown">/,'<g class="mcrown" style="display:none">');
+ return m.replace('</svg>',add+'</svg>')}
+var WD=[['perf','⚡','#3a7bff','#d9ecff',['Performance','Performance','Teljesítmény'],['Bouge et gagne en énergie.','Move and gain energy.','Mozogj, legyen energiád.']],
+ ['sleep','🌙','#6b7cff','#e7deff',['Sommeil','Sleep','Alvás'],['Dors mieux, récupère.','Sleep better, recover.','Aludj jobban.']],
+ ['food','🍎','#ff5c6c','#ffe1d3',['Nutrition','Nutrition','Táplálkozás'],['Mange mieux, sans régime.','Eat better, no diet.','Egyél jobban, diéta nélkül.']],
+ ['mind','🧘','#8458e0','#efe8ff',['Mental','Mind','Mentális'],['Calme ton esprit.','Calm your mind.','Nyugtasd meg az elméd.']],
+ ['rout','⏰','#e0a400','#fff0b8',['Routine','Routine','Rutin'],['Organise tes journées.','Organise your days.','Szervezd a napjaidat.']]];
+var CAT={move:'perf',sleep:'sleep',food:'food',mind:'mind',rout:'rout'};
+/* ---------- état ---------- */
+var WK='protocol_welc_v1',W;function ldW(){try{W=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){W=null}if(!W||typeof W!=='object')W={}}function svW(){try{localStorage.setItem(WK,JSON.stringify(W))}catch(e){}}ldW();
+function introSeen(){try{var I=JSON.parse(localStorage.getItem('protocol_intro_v1')||'null');return !!(I&&I.seen)}catch(e){return false}}
+function onb(){try{return !!PROG.state().onb}catch(e){return false}}
+function done(){return !!W.done||onb()||introSeen()}
+function ACTS(){var P=PROG.state();return window.__ACTS||[]}
+var A=[['💧','Boire 1,5 L d\'eau','Drink 1.5 L of water','food'],['🚶','Marcher 10 minutes','Walk 10 minutes','move'],['🫁','Respirer 2 minutes','Breathe for 2 minutes','mind'],['📖','Lire 10 pages','Read 10 pages','mind'],['🛏️','Me coucher à heure fixe','Go to bed on time','sleep'],['📵','30 min sans écran le soir','30 min screen-free at night','sleep'],['🍎','Un fruit et un légume','A fruit and a vegetable','food'],['🤸','5 minutes de mouvement','5 minutes of movement','move'],['🙏','Écrire 1 gratitude','Write 1 gratitude','mind'],['✅','Faire ma tâche la plus importante','Do my most important task','rout'],['🧹','Ranger 5 minutes','Tidy up 5 minutes','rout'],['☀️','Prendre la lumière du matin','Get morning light','sleep']];
+var ST={w:0,demo:[0,0,0],sel:[],replay:false,timer:null};
+/* ---------- page ---------- */
+function lm(m,cls){try{return '<span class="lm wlm '+(cls||'')+'" aria-hidden="true">'+lumiSVG(m,'wl'+Math.random().toString(36).slice(2,7))+'</span>'}catch(e){return ''}}
+function secs(){var w=WD[ST.w],h='';
+ h+='<section class="wsec s1" data-i="0"><div class="wgrid"><div class="wart">'+lm('celebrating','big')+'</div><div class="wtx"><p class="wkick">THE PROTOCOL</p><h1>'+L('Bienvenue','Welcome','Üdv')+' 👋</h1><p class="wlead">'+L('Moi c\'est <b>Lumi</b>. Je t\'aide à aller mieux, un petit pas par jour.','I\'m <b>Lumi</b>. I help you feel better, one small step a day.','<b>Lumi</b> vagyok. Napi egy kis lépéssel segítek.')+'</p><p class="whint">'+L('Fais défiler','Scroll down','Görgess')+' <span>↓</span></p></div></div></section>';
+ h+='<section class="wsec s2" data-i="1" style="--wc:'+w[2]+';--wb:'+w[3]+'"><div class="wgrid"><div class="wart"><span class="lm wlm big" id="wgear" aria-hidden="true">'+gearSVG(w[0],'wg')+'</span><span class="wbadge" id="wbadge">'+w[1]+'</span></div><div class="wtx"><p class="wkick">'+L('5 mondes à découvrir','5 worlds to discover','5 világ')+'</p><h2 id="wwn">'+L(w[4][0],w[4][1],w[4][2])+'</h2><p class="wlead" id="wwd">'+L(w[5][0],w[5][1],w[5][2])+'</p>'+
+  '<div class="wworlds" role="tablist">'+WD.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===ST.w)+'" class="'+(i===ST.w?'on':'')+'" style="--wc:'+x[2]+';--wb:'+x[3]+'" data-a="wlw" data-v="'+i+'"><span>'+x[1]+'</span>'+L(x[4][0],x[4][1],x[4][2])+'</button>'}).join('')+'</div><p class="wsmall">'+L('À chaque monde, Lumi change d\'équipement.','In each world, Lumi changes gear.','Minden világban Lumi új felszerelést kap.')+'</p></div></div></section>';
+ h+='<section class="wsec s3" data-i="2"><div class="wgrid"><div class="wart">'+lm('encouraging','big')+'</div><div class="wtx"><p class="wkick">'+L('Comment ça marche','How it works','Hogyan működik')+'</p><h2>'+L('Quelques minutes par jour','A few minutes a day','Napi pár perc')+'</h2><div class="wsteps3">'+
+  [['✅',L('3 petites actions','3 small actions','3 kis lépés')],['⭐',L('Tu gagnes de l\'XP','You earn XP','XP-t kapsz')],['🔓',L('Tu débloques la suite','You unlock what\'s next','Feloldod a többit')]].map(function(x,i){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'+(i<2?'<i aria-hidden="true">›</i>':'')}).join('')+'</div><p class="wsmall">'+L('Outils, mondes, pouvoirs : tout s\'ouvre au fil de tes actions.','Tools, worlds, powers: everything opens as you act.','Eszközök, világok, erők: minden a lépéseiddel nyílik.')+'</p></div></div></section>';
+ var dn=ST.demo.filter(Boolean).length;
+ h+='<section class="wsec s4" data-i="3"><div class="wgrid"><div class="wart">'+lm(dn>=3?'celebrating':'happy','big')+'</div><div class="wtx"><p class="wkick">'+L('Essaie !','Try it!','Próbáld ki!')+'</p><h2>'+(dn>=3?L('Bravo, tu as joué ! 🎉','Well done, you played! 🎉','Szuper, játszottál! 🎉'):L('Touche les 3 actions','Tap the 3 actions','Koppints a 3 lépésre'))+'</h2>'+
+  '<div class="wdemo" id="wdemo">'+[['💧',L('Un verre d\'eau','A glass of water','Egy pohár víz')],['🚶',L('2 min de marche','2-min walk','2 perc séta')],['🫁',L('3 grandes respirations','3 deep breaths','3 mély levegő')]].map(function(x,i){return '<button type="button" class="'+(ST.demo[i]?'on':'')+'" data-a="wld" data-v="'+i+'"><span class="wck">'+(ST.demo[i]?'✓':'')+'</span><span class="we">'+x[0]+'</span>'+x[1]+(ST.demo[i]?'<em>+10 XP</em>':'')+'</button>'}).join('')+
+  '<div class="wxp"><span>'+L('Niveau 1','Level 1','1. szint')+'</span><span class="wbar"><u style="width:'+Math.round(dn/3*100)+'%"></u></span><span>'+(dn*10)+'/30 XP</span></div></div><p class="wsmall">'+(dn>=3?L('C\'est tout le principe. Les vrais points commencent juste après.','That\'s the whole idea. Real points start right after.','Ez a lényeg. Az igazi pontok most jönnek.'):L('C\'est un essai, pour voir.','Just a test run.','Csak próba.'))+'</p></div></div></section>';
+ if(ST.replay){h+='<section class="wsec s5" data-i="4"><div class="wgrid"><div class="wart">'+lm('celebrating','big')+'</div><div class="wtx"><p class="wkick">'+L('C\'est reparti','Here we go again','Újra')+'</p><h2>'+L('À toi de jouer !','Your turn!','Te jössz!')+'</h2><button type="button" class="wgo" data-a="wlend">'+L('Retour à l\'accueil','Back home','Vissza')+' ›</button></div></div></section>';return h}
+ var n=ST.sel.length;
+ h+='<section class="wsec s5" data-i="4"><div class="wpick"><p class="wkick">'+L('C\'est parti !','Let\'s go!','Indulás!')+'</p><h2>'+L('Choisis tes 3 actions','Pick your 3 actions','Válaszd ki a 3 lépésed')+' <span class="wcount" id="wcount">'+n+'/3</span></h2><p class="wsmall">'+L('Tu les feras chaque jour. Tu pourras les changer.','You\'ll do them every day. You can change them.','Naponta megcsinálod. Később módosíthatod.')+'</p>'+
+  '<div class="wacts">'+WD.map(function(w){var it=A.map(function(a,i){return [a,i]}).filter(function(x){return CAT[x[0][3]]===w[0]});if(!it.length)return '';return '<div class="wgrp" style="--wc:'+w[2]+';--wb:'+w[3]+'"><b>'+w[1]+' '+L(w[4][0],w[4][1],w[4][2])+'</b><div>'+it.map(function(x){var t=L(x[0][1],x[0][2]),on=ST.sel.indexOf(x[1])>=0;return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-a="wlp" data-v="'+x[1]+'"><span>'+x[0][0]+'</span>'+esc(t)+(on?'<i>✓</i>':'')+'</button>'}).join('')+'</div></div>'}).join('')+'</div>'+
+  '<div class="wfoot"><button type="button" class="wgo" data-a="wlend"'+(n===3?'':' disabled')+'>'+(n===3?L('Commencer l\'aventure','Start the adventure','Kaland indul')+' ✨':L('Encore ','Pick ','Még ')+(3-n))+'</button><button type="button" class="wlater" data-a="wlquick">'+L('Choisir plus tard','Choose later','Később')+'</button></div></div></section>';
+ return h}
+function shell(){var el=document.getElementById('wlc');if(!el){el=document.createElement('div');el.id='wlc';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',L('Bienvenue dans THE Protocol','Welcome to THE Protocol','Üdv a THE Protocolban'));document.body.appendChild(el)}
+ el.innerHTML='<div class="wtop"><span class="wdots" id="wdots">'+[0,1,2,3,4].map(function(i){return '<i data-a="wlgo" data-v="'+i+'"></i>'}).join('')+'</span><button type="button" class="wskip" data-a="wlgo" data-v="4">'+L('Passer','Skip','Kihagy')+'</button></div><div class="wsc" id="wsc">'+secs()+'</div><button type="button" class="wnext" id="wnext" data-a="wlnext" aria-label="'+L('Suivant','Next','Tovább')+'">↓</button>';
+ var sc=document.getElementById('wsc');sc.addEventListener('scroll',onScroll,{passive:true});onScroll();return el}
+function cur(){var sc=document.getElementById('wsc');if(!sc)return 0;return Math.round(sc.scrollTop/Math.max(1,sc.clientHeight))}
+function onScroll(){var i=cur();[].forEach.call(document.querySelectorAll('#wdots i'),function(e,j){e.classList.toggle('on',j===i)});var nx=document.getElementById('wnext'),sk=document.querySelector('#wlc .wskip');if(nx)nx.classList.toggle('hide',i>=4);if(sk)sk.classList.toggle('hide',i>=4||ST.replay);
+ if(i===1&&!ST.timer)ST.timer=setInterval(function(){if(cur()!==1||!document.getElementById('wlc')){clearInterval(ST.timer);ST.timer=null;return}setW((ST.w+1)%5,true)},2600)}
+function go(i){var sc=document.getElementById('wsc');if(sc)sc.scrollTo({top:i*sc.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function setW(i,auto){ST.w=i;var w=WD[i],g=document.getElementById('wgear'),s2=document.querySelector('#wlc .s2');if(!g)return;g.classList.remove('pop');void g.offsetWidth;g.innerHTML=gearSVG(w[0],'wg'+i);g.classList.add('pop');
+ document.getElementById('wbadge').textContent=w[1];document.getElementById('wwn').textContent=L(w[4][0],w[4][1],w[4][2]);document.getElementById('wwd').textContent=L(w[5][0],w[5][1],w[5][2]);s2.style.setProperty('--wc',w[2]);s2.style.setProperty('--wb',w[3]);
+ [].forEach.call(document.querySelectorAll('#wlc .wworlds button'),function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});if(!auto&&ST.timer){clearInterval(ST.timer);ST.timer=null}}
+function rerender(keep){var sc=document.getElementById('wsc'),t=sc?sc.scrollTop:0;var i=cur();document.getElementById('wsc').innerHTML=secs();sc.scrollTop=keep?t:i*sc.clientHeight;onScroll()}
+function open(replay){ldW();ST.replay=!!replay;ST.demo=[0,0,0];ST.w=0;ST.sel=[];document.documentElement.classList.add('wlcopen');shell();setTimeout(function(){var b=document.querySelector('#wlc .wskip');try{(b||document.getElementById('wsc')).focus({preventScroll:true})}catch(e){}},50)}
+function close(){var el=document.getElementById('wlc');if(ST.timer){clearInterval(ST.timer);ST.timer=null}if(el){el.classList.add('out');setTimeout(function(){el.remove()},420)}document.documentElement.classList.remove('wlcopen')}
+ACT.wlnext=function(){go(Math.min(4,cur()+1))};
+ACT.wlgo=function(v){go(+v)};
+ACT.wlw=function(v){setW(+v,false)};
+ACT.wld=function(v){var i=+v;if(ST.demo[i])return;ST.demo[i]=1;try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}rerender(true);if(ST.demo.every(Boolean)){try{window.confetti&&window.confetti()}catch(e){}}};
+ACT.wlp=function(v){var i=+v,k=ST.sel.indexOf(i);if(k>=0)ST.sel.splice(k,1);else if(ST.sel.length<3)ST.sel.push(i);else{try{toast(L('3 actions maximum','3 actions max','Max 3'))}catch(e){}return}rerender(true)};
+function finish(sel){var P=PROG.state();P.acts=sel.map(function(i){var a=A[i];return [a[0],L(a[1],a[2])]});P.onb=true;try{localStorage.setItem('protocol_prog_v1',JSON.stringify(P))}catch(e){}
+ var D2=PROTO.DASH2;if(D2){D2.rings=['a1','a2','a3'];try{localStorage.setItem('protocol_dash2_v1',JSON.stringify(D2))}catch(e){}}
+ try{var I=JSON.parse(localStorage.getItem('protocol_intro_v1')||'null')||{};I.seen=true;localStorage.setItem('protocol_intro_v1',JSON.stringify(I))}catch(e){}
+ try{var D=PROTO.DASH;if(D&&!D.wel){D.wel=true;D.ws=0;PROTO.DASHX&&PROTO.DASHX.save&&PROTO.DASHX.save()}}catch(e){}
+ W.done=Date.now();svW();document.documentElement.classList.add('wlcdone');close();S.sub=null;ACT.tab('dashb');
+ setTimeout(function(){try{toast('🚀 '+L('C\'est parti ! Coche ta 1re action.','Let\'s go! Tick your first action.','Indulás! Pipáld ki az első lépést.'))}catch(e){}},500)}
+ACT.wlend=function(){if(ST.replay){close();S.sub=null;ACT.tab('dashb');return}if(ST.sel.length!==3)return;finish(ST.sel.slice())};
+ACT.wlquick=function(){finish([0,1,2])};
+ACT.wlopen=function(){try{shClose()}catch(e){}open(true)};
+document.addEventListener('keydown',function(e){if(!document.getElementById('wlc'))return;if(e.key==='Escape'&&ST.replay)close()});
+/* ---------- barre du bas allégée : Start et Intro passent dans les réglages ---------- */
+if(done())document.documentElement.classList.add('wlcdone');
+var oAset=ACT.aset;if(oAset)ACT.aset=function(){var r=oAset.apply(this,arguments);try{var box=document.getElementById('sheetin');if(box&&!box.querySelector('.wset'))box.insertAdjacentHTML('beforeend','<div class="wset"><b>'+L('Découvrir l\'app','Discover the app','Az app')+'</b><div><button type="button" data-a="wlopen">👋 '+L('Revoir la présentation','Replay the welcome','Bemutató újra')+'</button><button type="button" data-a="wlstart">🌱 '+L('L\'Éveil de Lumi','Lumi\'s Awakening','Lumi ébredése')+'</button><button type="button" data-a="wlintro">📖 '+L('Histoires et guide','Stories and guide','Történetek')+'</button></div></div>')}catch(e){}return r};
+ACT.wlstart=function(){try{shClose()}catch(e){}ACT.tab('start')};
+ACT.wlintro=function(){try{shClose()}catch(e){}ACT.tab('intro')};
+/* ---------- 1er lancement ---------- */
+function boot(){if(done())return;open(false)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,60)});else setTimeout(boot,60);
+window.WELC={open:open,done:done,state:function(){return ST},A:A};
+})();
+</script></body></html>

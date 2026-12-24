@@ -1,0 +1,30 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        pg = await b.new_page(viewport={'width':390,'height':844}, has_touch=True)
+        errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(__import__('pathlib').Path(__file__).resolve().parents[2].joinpath('index.html').as_uri() + ''); await pg.wait_for_timeout(400)
+        await pg.click('text=Nouvelle aventure'); await pg.click("text=C'est parti"); await pg.wait_for_timeout(300); await pg.click('#skip'); await pg.wait_for_timeout(200)
+        await pg.evaluate("UI.queue=[];UI.closeModal();S.inv.wood=60;S.inv.stone=40;")
+        await pg.click('#nav [data-p=build]'); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=str(__import__('pathlib').Path(__file__).parent)+'/shots/m_build.png')
+        await pg.click('text=Établi'); await pg.wait_for_timeout(200)
+        pos = await pg.evaluate('(()=>{const p=LP.Render.w2css(13.5,13.5);return [p.x,p.y]})()')
+        await pg.mouse.move(pos[0],pos[1]); await pg.wait_for_timeout(200)
+        await pg.screenshot(path=str(__import__('pathlib').Path(__file__).parent)+'/shots/m_ghost.png')
+        await pg.mouse.click(pos[0],pos[1]); await pg.wait_for_timeout(400)
+        print('built', await pg.evaluate("S.builds.map(b=>b.t)"))
+        await pg.mouse.click(pos[0],pos[1]-20); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=str(__import__('pathlib').Path(__file__).parent)+'/shots/m_ctx.png')
+        await pg.evaluate("UI.closeCtx();S.coins=999;FURNITURE.forEach(f=>S.furniture.push(f.id));place('house',15,12);UI.queue=[];UI.closeModal();UI.open('home')"); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=str(__import__('pathlib').Path(__file__).parent)+'/shots/m_home.png')
+        await pg.evaluate("UI.open('craft')"); await pg.wait_for_timeout(200); await pg.screenshot(path=str(__import__('pathlib').Path(__file__).parent)+'/shots/m_craft.png')
+        # reload -> continue
+        await pg.evaluate("UI.save(true)"); await pg.reload(); await pg.wait_for_timeout(400)
+        await pg.click('text=Continuer'); await pg.wait_for_timeout(500)
+        print('after reload builds', await pg.evaluate("S.builds.map(b=>b.t)"))
+        print(errs)
+        await b.close()
+asyncio.run(main())

@@ -8550,4 +8550,188 @@ function boot(){if(done())return;open(false)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,60)});else setTimeout(boot,60);
 window.WELC={open:open,done:done,state:function(){return ST},A:A};
 })();
+</script><style>/* ===== v29 ===== */
+/* Top 10 écoute */
+.mdbox .mdrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mdbox .mdrow::-webkit-scrollbar{display:none}
+.mdc{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;background:none;border:0;padding:0;font-family:var(--font);color:var(--ink);cursor:pointer}
+.mdc .mcv{position:relative;width:72px;height:72px;border-radius:22px;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);background:linear-gradient(145deg,var(--c1),color-mix(in srgb,var(--c2) 45%,var(--c1)));display:flex;align-items:center;justify-content:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.mdc .mcv i{font-style:normal;font-size:32px}
+.mdc .mcv u{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#4fd18b;border:2px solid var(--ol);text-decoration:none;font:700 12px/18px var(--font);color:#19163D;text-align:center}
+.mdc b{font:700 11.5px/1.15 var(--font);text-align:center;max-width:84px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mdc:active .mcv{transform:scale(.92)}
+.mdc.big{width:auto;flex-direction:row;align-items:center;text-align:left;gap:12px;padding:10px;border:2.5px solid var(--ol);border-radius:20px;background:linear-gradient(110deg,var(--c1),var(--card) 70%);box-shadow:0 3px 0 var(--ol);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto}
+.mdc.big .mcv{grid-row:1/4;width:58px;height:58px;border-radius:18px}
+.mdc.big .mcv i{font-size:27px}
+.mdc.big b{font-size:15px;text-align:left;max-width:none}
+.mdc.big small{font:600 12.5px/1.25 var(--font);color:var(--soft)}
+.mdc.big .mtg{display:flex;gap:5px}.mdc.big .mtg em{font-style:normal;font:700 10.5px var(--font);border:1.5px solid var(--ol);border-radius:8px;padding:1px 6px;background:var(--card)}
+.mdc.big.seen{opacity:.85}
+.mdf{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;flex:0 0 auto;min-height:50px}.mdf::-webkit-scrollbar{display:none}
+.mdf button{flex:0 0 auto;height:38px;padding:0 12px;border-radius:19px;border:2.5px solid var(--ol);background:var(--card);font:700 13px var(--font);color:var(--ink);box-shadow:0 2px 0 var(--ol)}
+.mdf button.on{background:var(--gold,#FFDA43);color:#19163D}
+.mdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mdnote{margin:12px 0 0;font:600 12.5px var(--font);color:var(--soft);text-align:center}
+/* Lumi s'adapte */
+.adbox{background:linear-gradient(120deg,var(--lilac),var(--card))!important;animation:adin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes adin{from{transform:scale(.94);opacity:0}}
+.adbox .adq{display:flex;align-items:center;gap:8px}.adbox .adq .lm{width:46px;height:52px;flex:0 0 auto}
+.adbox .adq b{display:block;font:700 16.5px var(--font)}.adbox .adq small{font:600 12.5px var(--font);color:var(--soft)}
+.adbox .ada{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.adbox .ada button{min-height:64px;border-radius:18px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:700 13px var(--font);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.adbox .ada button span{font-size:24px}
+.adbox .ada button:active{transform:translateY(3px);box-shadow:0 0 0 var(--ol)}
+/* boîte à idées */
+#idlink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:var(--font);color:var(--ink);background:linear-gradient(120deg,var(--sun),var(--card));cursor:pointer}
+#idlink .ti{width:44px;height:44px;border-radius:14px;border:2.5px solid var(--ol);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+#idlink .tx{flex:1;display:flex;flex-direction:column}#idlink b{font-size:15.5px}#idlink small{font:600 12.5px var(--font);color:var(--soft)}#idlink em{font-style:normal;font-weight:700}
+.idtype{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idtype button{min-height:44px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);font:700 14px var(--font);color:var(--ink);box-shadow:0 2px 0 var(--ol)}
+.idtype button.on{background:var(--gold,#FFDA43);color:#19163D}
+.idin{display:flex;gap:8px;margin-top:10px}.idin input{flex:1;min-width:0}.idin .pbtn{flex:0 0 auto;width:54px;padding:0}
+.idl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.idi{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);animation:adin .35s ease-out}
+.idi.st{background:var(--sun)}.idi>span{font-size:18px}.idi b{flex:1;font:600 14.5px/1.3 var(--font)}
+.idi button{width:34px;height:34px;flex:0 0 auto;border-radius:11px;border:2px solid var(--ol);background:var(--card);font-size:15px;padding:0}
+.idempty{display:flex;align-items:center;gap:10px;font:600 14px var(--font);color:var(--soft);margin:14px 0 0}.idempty .lm{width:46px;height:52px;flex:0 0 auto}
+/* routines : modèles + flèches */
+.rttpl{margin:10px 0 4px}.rttpl>b{display:block;font:700 14px var(--font);margin-bottom:6px}
+.rttpl>div{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.rttpl>div::-webkit-scrollbar{display:none}
+.rttpl>div button{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:122px;padding:8px 10px;border-radius:16px;border:2.5px solid var(--ol);background:var(--c1);box-shadow:0 3px 0 var(--ol);font:700 13.5px var(--font);color:#19163D;text-align:left}
+.rttpl>div button span{font-size:20px}.rttpl>div button small{font:600 11px var(--font);opacity:.75}
+.rttpl>div button.oth{opacity:.6}
+.rttpl .rtundo{margin-top:2px;background:none;border:0;font:700 13px var(--font);color:var(--soft);text-decoration:underline;padding:4px 0}
+.rtarr{display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+.rtarr button{width:26px;height:20px;border-radius:7px;border:2px solid var(--ol);background:var(--card);font-size:9px;line-height:1;padding:0;color:var(--ink)}
+.rtarr button:disabled{opacity:.3}
+/* fenêtres plus compactes sur iPhone */
+#sheetin{animation:shup .38s cubic-bezier(.25,1.35,.45,1)}
+@keyframes shup{from{transform:translateY(36px);opacity:.3}}
+#sheetin>.wbtn:last-child,#sheetin>.wbtns:last-child,#sheetin>.dnav:last-child{position:sticky;bottom:-2px;z-index:2;box-shadow:0 -10px 14px -6px var(--bg)}
+#sheetin .pch{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+#sheetin .pch .pci{padding:6px 8px!important;min-height:0!important;gap:6px!important;font-size:13px!important;line-height:1.2}
+#sheetin .pch .pci.nx{grid-column:1/-1;padding:10px!important;font-size:14.5px!important}
+#sheetin .pch .pci .pce{font-size:17px!important;width:auto!important;height:auto!important}
+#sheetin .pch .pci.ok small,#sheetin .pch .pci em{display:none}
+#sheetin .pch .pci.nx em{display:inline}
+#sheetin .pch .flchip{height:24px;padding:0 6px;font-size:10.5px;margin-right:0}
+#sheetin .flhow{padding:8px 10px}#sheetin .flhow div{padding:2px 0;font-size:13px}
+.wset>div{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.wset button{min-height:44px!important;font-size:13.5px!important;padding:0 10px!important}
+/* cartes : arrivée douce au changement d'onglet */
+html.tabin #main .view>*{animation:cardin .42s cubic-bezier(.25,1.2,.5,1) both}
+html.tabin #main .view>*:nth-child(2){animation-delay:.03s}html.tabin #main .view>*:nth-child(3){animation-delay:.06s}html.tabin #main .view>*:nth-child(4){animation-delay:.09s}html.tabin #main .view>*:nth-child(5){animation-delay:.12s}html.tabin #main .view>*:nth-child(6){animation-delay:.15s}html.tabin #main .view>*:nth-child(n+7){animation-delay:.18s}
+@keyframes cardin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){#sheetin,html.tabin #main .view>*,.adbox,.idi{animation:none!important}}
+
+.mdgrid,.idwrap{flex:0 0 auto}
+
+html.ucq #ucel{display:none!important}
+</style><script>(function(){
+/* ===== New Test0 v29 : Top 10 écoute · routines+ · boîte à idées · Lumi s'adapte · fenêtres compactes ===== */
+if(!window.ACT||!window.PROTO)return;
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function dk(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function wk(){var d=new Date(),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dk(d)}
+function ld(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:def}catch(e){return def}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function gr(kind,ref){document.documentElement.classList.add('ucq');clearTimeout(window.__ucq);window.__ucq=setTimeout(function(){document.documentElement.classList.remove('ucq')},3500);try{var g=UNI.grant(kind,ref,'mind');return g&&!g.dup?(g.xp||0):0}catch(e){return 0}}
+function lm(m){try{return lumi(m||'happy')}catch(e){return ''}}
+function mid(){var s=document.getElementById('sheet');if(s)s.classList.add('mid')}
+var WC={perf:['⚡','#3a7bff','#d9ecff'],sleep:['🌙','#6b7cff','#e7deff'],food:['🍎','#ff5c6c','#ffe1d3'],mind:['🧘','#8458e0','#efe8ff'],rout:['⏰','#e0a400','#fff0b8']};
+function wn(w){return {perf:L('Performance','Performance','Teljesítmény'),sleep:L('Sommeil','Sleep','Alvás'),food:L('Nutrition','Nutrition','Táplálkozás'),mind:L('Mental','Mind','Mentális'),rout:L('Routine','Routine','Rutin')}[w]}
+/* ---------- 1. Top 10 écoute : liens officiels vérifiés (classements 2025-2026) ---------- */
+var MD=[
+ ['doac','rout','🚀','The Diary of a CEO','Steven Bartlett','EN','pv','https://www.youtube.com/@TheDiaryOfACEO',1,['N°1 des podcasts en 2026','#1 podcast in 2026']],
+ ['mel','mind','💬','The Mel Robbins Podcast','Mel Robbins','EN','p','https://podcasts.apple.com/podcast/id1646101002',1,['Le plus suivi au monde','Most followed in the world']],
+ ['hub','perf','🧠','Huberman Lab','Andrew Huberman','EN','pv','https://www.youtube.com/@hubermanlab',1,['Science du corps et du cerveau','Body and brain science']],
+ ['cmv','rout','🌱','Change ma vie','Clotilde Dusoulier','FR','p','https://changemavie.com',1,['N°1 du dev perso en français','#1 French self-growth show']],
+ ['zoe','food','🥗','ZOE Science & Nutrition','Jonathan Wolf','EN','p','https://podcasts.apple.com/podcast/id1611216298',1,['Manger mieux, avec la science','Eat better, with science']],
+ ['meta','mind','🦋','Métamorphose','Anne Ghesquière','FR','p','https://www.metamorphosepodcast.com',1,['Bien-être et santé mentale','Wellbeing and mental health']],
+ ['fblm','sleep','😴','Feel Better, Live More','Dr Rangan Chatterjee','EN','p','https://podcasts.apple.com/podcast/id1333552422',1,['Sommeil, stress, énergie','Sleep, stress, energy']],
+ ['jn','perf','💪','Jeff Nippard','Jeff Nippard','EN','v','https://www.youtube.com/@JeffNippard',1,['Muscu basée sur la science','Science-based training']],
+ ['mw','sleep','🌙','The Matt Walker Podcast','Matthew Walker','EN','p','https://podcasts.apple.com/us/podcast/the-matt-walker-podcast/id1578319619',1,['Le spécialiste du sommeil','The sleep expert']],
+ ['att','perf','❤️','The Drive','Peter Attia','EN','p','https://peterattiamd.com/podcast/archive/',1,['Vivre longtemps et en forme','Live long and well']],
+ ['proof','food','🌿','The Proof','Simon Hill','EN','p','https://theproof.com/podcast/',0,['Nutrition simple et claire','Simple, clear nutrition']],
+ ['sig','food','📊','Sigma Nutrition','Danny Lennon','EN','p','https://sigmanutrition.com/',0,['Démêle le vrai du faux','Myth vs evidence']],
+ ['sd','sleep','🛏️','The Sleep Doctor','Dr Michael Breus','EN','p','https://sleepdoctor.com/pages/podcast',0,['Astuces sommeil concrètes','Practical sleep tips']],
+ ['hl','mind','😊','The Happiness Lab','Dr Laurie Santos','EN','p','https://www.drlauriesantos.com/happiness-lab-with-dr-laurie-santos-podcast',0,['La science du bonheur','The science of happiness']],
+ ['hb','mind','🔍','Hidden Brain','Shankar Vedantam','EN','p','https://podcasts.apple.com/us/podcast/hidden-brain/id1028908750',0,['Comprendre ton cerveau','Understand your brain']],
+ ['ali','rout','📚','Ali Abdaal','Ali Abdaal','EN','v','https://www.youtube.com/@aliabdaal',0,['Productivité sans pression','Stress-free productivity']]];
+var MK='protocol_media_v1',MS=ld(MK,{seen:{},f:'top'});MS.seen=MS.seen||{};
+function mtype(t){return t==='v'?'▶️ YouTube':t==='pv'?'🎙️▶️':'🎙️ Podcast'}
+function mcard(m,big){var c=WC[m[1]],seen=MS.seen[m[0]];return '<button type="button" class="mdc'+(big?' big':'')+(seen?' seen':'')+'" data-a="mdopen" data-v="'+m[0]+'" style="--c1:'+c[2]+';--c2:'+c[1]+'"><span class="mcv"><i>'+m[2]+'</i>'+(seen?'<u>✓</u>':'')+'</span><b>'+esc(m[3])+'</b>'+(big?'<small>'+esc(L(m[9][0],m[9][1]))+'</small><span class="mtg"><em>'+mtype(m[6])+'</em><em>'+m[5]+'</em></span>':'')+'</button>'}
+function mdCard(){var top=MD.filter(function(m){return m[8]});return '<div class="card mdbox" id="mdbox"><div class="dh"><b>🎧 '+L('Top 10 à écouter','Top 10 to listen','Top 10')+'</b><button type="button" class="link" data-a="mdall" style="padding:0">'+L('Tout voir','See all','Mind')+' ›</button></div><div class="mdrow">'+top.map(function(m){return mcard(m,false)}).join('')+'</div></div>'}
+function mdSheet(){var f=MS.f||'top',L0=f==='top'?MD.filter(function(m){return m[8]}):MD.filter(function(m){return m[1]===f});
+ sheet(shx('🎧 '+L('À écouter','To listen','Hallgasd'))+'<div class="mdf">'+[['top','🔥 Top 10']].concat(Object.keys(WC).map(function(w){return [w,WC[w][0]+' '+wn(w)]})).map(function(x){return '<button type="button" class="'+(f===x[0]?'on':'')+'" data-a="mdf" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="mdgrid">'+L0.map(function(m){return mcard(m,true)}).join('')+'</div><p class="mdnote">'+L('Liens officiels · toujours le dernier épisode','Official links · always the latest episode','Hivatalos linkek')+'</p>');mid()}
+ACT.mdall=function(){mdSheet()};
+ACT.mdf=function(v){MS.f=v;sv(MK,MS);mdSheet()};
+ACT.mdopen=function(id){var m=MD.filter(function(x){return x[0]===id})[0];if(!m)return;var first=!MS.seen[id];MS.seen[id]=dk();sv(MK,MS);
+ try{window.open(m[7],'_blank','noopener')}catch(e){}var gx=first?gr('lesson','md:'+id):0;if(gx)setTimeout(function(){try{toast('🎧 '+L('Découverte','Discovery','Felfedezés')+' +'+gx+' XP')}catch(e){}},300);
+ if(document.querySelector('#sheet.on .mdgrid'))mdSheet();else render()};
+/* ---------- 2. Routines+ : modèles en 1 touche, réordonner ---------- */
+var TPL=[
+ ['m','perf',['Matin énergie','Energy morning'],[['💧','Grand verre d\'eau','Big glass of water'],['☀️','Lumière du jour 5 min','5 min of daylight'],['🤸','Étirements 3 min','3-min stretch'],['🎯','Ma tâche n°1','My #1 task']]],
+ ['m','mind',['Matin calme','Calm morning'],[['🫁','Respirer 2 min','Breathe 2 min'],['🙏','1 gratitude','1 gratitude'],['🍵','Boisson chaude sans écran','Warm drink, no screen']]],
+ ['n','food',['Midi recharge','Midday recharge'],[['🥗','Assiette avec légumes','Plate with veggies'],['🚶','Marcher 10 min','Walk 10 min'],['😌','Pause 5 min','5-min break']]],
+ ['e','sleep',['Soir sommeil','Sleep evening'],[['📵','Écrans off','Screens off'],['🧹','Ranger 5 min','Tidy 5 min'],['📖','Lire 10 min','Read 10 min'],['🛏️','Au lit à heure fixe','Bed on time']]],
+ ['e','rout',['Soir organisé','Organised evening'],[['📝','Bilan en 3 mots','Day in 3 words'],['🎯','Choisir ma tâche de demain','Pick tomorrow\'s task'],['🎒','Préparer mes affaires','Pack my things']]]];
+var UNDO=null;
+function D2(){return PROTO.DASH2}
+function saveD2(){try{localStorage.setItem('protocol_dash2_v1',JSON.stringify(D2()))}catch(e){}}
+function clearDone(p){var d=D2();if(!d||!d.rd)return;Object.keys(d.rd).forEach(function(k){if(d.rd[k]&&d.rd[k][p])d.rd[k][p]=[]})}
+function edP(){var b=document.querySelector('#sheetin .d2tabs button.on');var v=b&&b.getAttribute('data-v');return v||'m'}
+function reopen(p){try{shClose()}catch(e){}render();ACT.d2rted();if(ACT.d2edtab)ACT.d2edtab(p)}
+ACT.rttpl=function(i){var t=TPL[+i],d=D2();if(!t||!d||!d.rt)return;var p=edP();UNDO={p:p,L:JSON.parse(JSON.stringify(d.rt[p]||[]))};d.rt[p]=t[3].map(function(s){return {t:L(s[1],s[2]),e:s[0],time:''}});clearDone(p);saveD2();reopen(p);try{toast('✨ '+L('Modèle appliqué','Template applied','Sablon kész'))}catch(e){}};
+ACT.rtundo=function(){var d=D2();if(!UNDO||!d)return;d.rt[UNDO.p]=UNDO.L;var p=UNDO.p;UNDO=null;clearDone(p);saveD2();reopen(p)};
+ACT.rtmv=function(v){var a=String(v).split(':'),i=+a[0],dir=+a[1],d=D2(),p=edP(),Lr=d&&d.rt&&d.rt[p];if(!Lr)return;var j=i+dir;if(j<0||j>=Lr.length)return;var t=Lr[i];Lr[i]=Lr[j];Lr[j]=t;clearDone(p);saveD2();reopen(p)};
+function enhanceEditor(){var box=document.getElementById('sheetin');if(!box||box.querySelector('.rttpl'))return;var p=edP();
+ var rows=box.querySelectorAll('.d2st');[].forEach.call(rows,function(r,i){if(r.querySelector('.rtarr'))return;var a=document.createElement('span');a.className='rtarr';a.innerHTML='<button type="button" data-a="rtmv" data-v="'+i+':-1"'+(i===0?' disabled':'')+' aria-label="↑">▲</button><button type="button" data-a="rtmv" data-v="'+i+':1"'+(i===rows.length-1?' disabled':'')+' aria-label="↓">▼</button>';r.insertBefore(a,r.firstChild)});
+ var tabs=box.querySelector('.d2tabs');var h='<div class="rttpl"><b>✨ '+L('Modèles en 1 touche','1-tap templates','Sablonok')+'</b><div>'+TPL.map(function(t,i){return [t,i]}).sort(function(x,y){return (y[0][0]===p)-(x[0][0]===p)}).map(function(z){var t=z[0],i=z[1],c=WC[t[1]];return '<button type="button" data-a="rttpl" data-v="'+i+'" style="--c1:'+c[2]+'"'+(t[0]===p?'':' class="oth"')+'><span>'+c[0]+'</span>'+esc(L(t[2][0],t[2][1]))+'<small>'+t[3].length+' '+L('étapes','steps','lépés')+'</small></button>'}).join('')+'</div>'+(UNDO&&UNDO.p===p?'<button type="button" class="rtundo" data-a="rtundo">↩️ '+L('Annuler le modèle','Undo template','Visszavonás')+'</button>':'')+'</div>';
+ if(tabs)tabs.insertAdjacentHTML('afterend',h)}
+/* ---------- 3. Boîte à idées ---------- */
+var IK='protocol_ideas_v1',ID=ld(IK,{l:[]});ID.l=ID.l||[];var IT='life';
+function ideaSheet(){var Ls=ID.l.slice().sort(function(a,b){return (b.star|0)-(a.star|0)||b.t-a.t});
+ sheet(shx('💡 '+L('Boîte à idées','Idea box','Ötletláda'))+'<div class="idwrap"><div class="idtype">'+[['life','🌱 '+L('Pour ma vie','For my life','Az életemhez')],['app','🛠️ '+L('Pour l\'app','For the app','Az apphoz')]].map(function(x){return '<button type="button" class="'+(IT===x[0]?'on':'')+'" data-a="idtype" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="idin"><input id="idtx" class="wfld" maxlength="140" autocomplete="off" placeholder="'+esc(IT==='app'?L('Une idée pour améliorer l\'app…','An idea to improve the app…','Ötlet az apphoz…'):L('Une idée, une envie…','An idea, a wish…','Egy ötlet…'))+'"><button type="button" class="pbtn" data-a="idadd" aria-label="'+L('Ajouter','Add','Hozzáad')+'">＋</button></div>'+
+  (Ls.length?'<div class="idl">'+Ls.map(function(x){return '<div class="idi'+(x.star?' st':'')+'"><span>'+(x.k==='app'?'🛠️':'🌱')+'</span><b>'+esc(x.x)+'</b><button type="button" data-a="idstar" data-v="'+x.t+'" aria-label="⭐">'+(x.star?'⭐':'☆')+'</button>'+(x.k==='app'?'<button type="button" data-a="idshare" data-v="'+x.t+'" aria-label="'+L('Partager','Share','Megosztás')+'">📤</button>':'<button type="button" data-a="idtodo" data-v="'+x.t+'" aria-label="'+L('En faire une action','Make it an action','Feladat')+'">✅</button>')+'<button type="button" data-a="iddel" data-v="'+x.t+'" aria-label="✕">✕</button></div>'}).join('')+'</div>':'<p class="idempty">'+lm('thinking').replace('class="lm"','class="lm sm"')+L('Note tout ce qui te passe par la tête.','Write down anything that comes to mind.','Írj le bármit.')+'</p>')+
+  '<p class="mdnote">'+L('✅ = en faire une to-do · 📤 = envoyer l\'idée','✅ = make it a to-do · 📤 = send the idea','✅ teendő · 📤 küldés')+'</p></div>');mid();setTimeout(function(){var e=document.getElementById('idtx');if(e)e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();ACT.idadd()}})},30)}
+ACT.ideas=function(){try{shClose()}catch(e){}ideaSheet()};
+ACT.idtype=function(v){IT=v;ideaSheet()};
+ACT.idadd=function(){var e=document.getElementById('idtx'),v=e?e.value.trim().slice(0,140):'';if(!v)return;ID.l.unshift({t:Date.now(),x:v,k:IT,star:0});if(ID.l.length>100)ID.l.length=100;sv(IK,ID);var gx=ID.l.length===1?gr('lesson','idea1'):0;ideaSheet();try{toast('💡 '+L('Idée gardée','Idea saved','Mentve')+(gx?' +'+gx+' XP':''))}catch(er){}};
+function idf(t){return ID.l.filter(function(x){return String(x.t)===String(t)})[0]}
+ACT.idstar=function(t){var x=idf(t);if(x){x.star=x.star?0:1;sv(IK,ID);ideaSheet()}};
+ACT.iddel=function(t){ID.l=ID.l.filter(function(x){return String(x.t)!==String(t)});sv(IK,ID);ideaSheet()};
+ACT.idtodo=function(t){var x=idf(t);if(!x)return;try{shClose()}catch(e){}if(ACT.d2tadd)ACT.d2tadd(x.x)};
+ACT.idshare=function(t){var x=idf(t);if(!x)return;var txt='💡 THE Protocol · '+x.x;try{if(navigator.share){navigator.share({text:txt}).catch(function(){});return}}catch(e){}try{navigator.clipboard.writeText(txt).then(function(){toast('📋 '+L('Copié','Copied','Másolva'))},function(){toast(txt)})}catch(e){toast(txt)}};
+/* ---------- 4. Lumi s'adapte : une question par semaine sur tes 3 actions ---------- */
+var AK='protocol_adapt_v1',AD=ld(AK,{a:{},since:null});AD.a=AD.a||{};if(!AD.since){AD.since=dk();sv(AK,AD)}
+function adaptDue(){var P=window.PROG&&PROG.state();if(!P||!P.onb)return false;if(AD.a[wk()])return false;var d0=new Date(AD.since+'T12:00:00');return (Date.now()-d0.getTime())/864e5>=4}
+function adaptCard(){return '<div class="card adbox" id="adbox"><div class="adq">'+lm('thinking')+'<div><b>'+L('Tes 3 actions, c\'est…','Your 3 actions are…','A 3 lépésed…')+'</b><small>'+L('1 touche · Lumi s\'adapte','1 tap · Lumi adapts','1 koppintás')+'</small></div></div><div class="ada">'+[['easy','😴',L('Trop facile','Too easy','Túl könnyű')],['ok','👌',L('Parfait','Perfect','Tökéletes')],['hard','😅',L('Trop dur','Too hard','Túl nehéz')]].map(function(x){return '<button type="button" data-a="adans" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div></div>'}
+ACT.adans=function(v){AD.a[wk()]=v;sv(AK,AD);render();
+ if(v==='ok'){try{toast('💪 '+L('Super, on garde le rythme !','Great, keep it up!','Szuper!'))}catch(e){}return}
+ try{toast(v==='easy'?'🚀 '+L('Choisis une action un peu plus grande','Pick a slightly bigger action','Válassz nagyobbat'):'🌱 '+L('Prends une action plus petite','Pick a smaller action','Válassz kisebbet'))}catch(e){}
+ setTimeout(function(){try{ACT.d2rings()}catch(e){}},500)};
+/* ---------- placement sur l'accueil (après chaque rendu) ---------- */
+function place(){['mdbox','adbox','idlink'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});if(S.tab!=='dashb'||S.sub)return;var v=document.querySelector('#main .view');if(!v)return;
+ if(adaptDue()){var rc=v.querySelector('.d2card');if(rc)rc.insertAdjacentHTML('afterend',adaptCard())}
+ var lc=document.getElementById('lcx')||document.getElementById('d2_state');var mh=mdCard();if(lc&&lc.parentNode===v)lc.insertAdjacentHTML('afterend',mh);else v.insertAdjacentHTML('beforeend',mh);
+ var sec=[].filter.call(v.querySelectorAll('.sec'),function(e){return /Raccourcis|Shortcuts|Parancs/i.test(e.textContent)})[0];var il='<button type="button" class="card dlink" id="idlink" data-a="ideas"><span class="ti">💡</span><span class="tx"><b>'+L('Boîte à idées','Idea box','Ötletláda')+'</b><small>'+L('Note-la, transforme-la en action','Write it, turn it into action','Írd le, csináld meg')+'</small></span><em>›</em></button>';
+ if(sec)sec.insertAdjacentHTML('afterend',il);else v.insertAdjacentHTML('beforeend',il)}
+var oR=render;render=function(){var r=oR.apply(this,arguments);try{place()}catch(e){}return r};
+/* fenêtres : améliorations au moment où elles s'ouvrent */
+var oSh=window.sheet;window.sheet=function(){var r=oSh.apply(this,arguments);try{var uc=document.getElementById('ucel');if(uc&&uc.classList.contains('on')){document.documentElement.classList.add('ucq');clearTimeout(window.__ucq);window.__ucq=setTimeout(function(){document.documentElement.classList.remove('ucq')},2600)}}catch(e){}try{var box=document.getElementById('sheetin');if(box&&box.querySelector('[data-a="d2edtab"]'))enhanceEditor();
+  }catch(e){}return r};
+var oAs=ACT.aset;if(oAs)ACT.aset=function(){var r=oAs.apply(this,arguments);try{var box=document.getElementById('sheetin'),w=box&&box.querySelector('.wset>div');if(w&&!w.querySelector('[data-a="ideas"]'))w.insertAdjacentHTML('beforeend','<button type="button" data-a="ideas">💡 '+L('Boîte à idées','Idea box','Ötletláda')+'</button>')}catch(e){}return r};
+/* petites animations : les cartes arrivent en douceur quand on change d'onglet */
+var oT=ACT.tab;ACT.tab=function(){document.documentElement.classList.add('tabin');clearTimeout(window.__tabin);window.__tabin=setTimeout(function(){document.documentElement.classList.remove('tabin')},700);return oT.apply(this,arguments)};
+/* gains d'XP pendant qu'une fenêtre est ouverte : petit toast au lieu d'un grand pop-up par-dessus */
+(function(){var last='',lt=0;setInterval(function(){var u=document.getElementById('ucel');if(!u||!u.classList.contains('on')||!document.querySelector('#sheet.on'))return;document.documentElement.classList.add('ucq');clearTimeout(window.__ucq);window.__ucq=setTimeout(function(){document.documentElement.classList.remove('ucq')},2600);
+ var t=(u.innerText||'').split('\n').filter(Boolean)[0]||'';t=t.trim();if(t&&(t!==last||Date.now()-lt>4000)){last=t;lt=Date.now();try{toast('✨ '+t)}catch(e){}}},150)})();
+window.V29={MD:MD,TPL:TPL,ideas:function(){return ID},adapt:function(){return AD},adaptDue:adaptDue,media:function(){return MS}};
+try{render()}catch(e){}
+})();
 </script></body></html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>THE Protocol Sleep</title>
+<meta name="claude:search" content="Application de sommeil en forme de jeu, en français, avec la mascotte Lumi. Présentation guidée, questions, protocole de 31 jours, journal des nuits, rituel du soir, respiration, sons, histoires et créatures à collectionner. Fond étoilé, style dessin coloré.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
@@ -23,7 +24,7 @@ input,textarea,select{font-family:inherit}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
 :root[data-theme="dark"] #stars{opacity:1}
 :root[data-theme="dark"] body{background:radial-gradient(1100px 700px at 50% -250px,#2b2366 0,transparent 70%),#120f24}
-.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:10px 16px 120px}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 120px}
 /* en-tête THE Protocol */
 .top{display:flex;align-items:center;gap:6px;margin-bottom:12px}
 .logo{display:flex;align-items:center;gap:7px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}
@@ -176,12 +177,44 @@ textarea.tx{width:100%;min-height:74px;border-radius:16px;border:2.5px solid var
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .bub{text-align:left}
+:root[data-theme="dark"] .logo small{color:var(--lav)}
+/* ===== version simple ===== */
+nav.bn [data-v=auj]{--nm:#c9b2ff;--ns:#efe8ff}nav.bn [data-v=prog]{--nm:#ffd45e;--ns:#fff4c8}nav.bn [data-v=outils]{--nm:#9fe5df;--ns:#dcf7f4}nav.bn [data-v=moi]{--nm:#ffa9bd;--ns:#ffe1e8}
+nav.bn button{font-size:12px}
+.lm.xxl{width:min(46vw,190px);height:min(53vw,218px);margin:0 auto}
+.hero h1.hi{font:700 26px/1.1 var(--font);margin:8px 0 4px}.lead{font:500 17px/1.45 var(--font);margin:0 0 14px}
+.chk small{display:block;font:500 13px var(--font);color:var(--soft)}.chk.nx{background:var(--sun)}.chk.on .grow{opacity:.75}
+.tile .bar{margin-top:5px}
+.gt{font:700 18px var(--font);margin:20px 0 10px}.gt:first-of-type{margin-top:4px}
+.tool small{font-size:13px}
+.back{margin-bottom:12px}
+.tipl{font:500 15px/1.45 var(--font);color:var(--soft);margin:0 2px 14px}
+.mis{background:var(--sun)}.mis small{display:block;font:700 13px var(--font);margin-bottom:4px}.mis b{font:700 18px/1.3 var(--font)}
+.shh h3 small{font:600 15px var(--font);color:var(--soft)}
+.rv>div:not(.bar){display:flex;justify-content:space-between;font:600 14.5px var(--font);margin:12px 0 6px}.rv>div:first-child{margin-top:0!important}
+.nds{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.nd{aspect-ratio:1;min-width:0;padding:0;border-radius:50%;border:2.5px solid var(--ol);background:var(--card);color:var(--soft);font:700 15px var(--font);display:flex;align-items:center;justify-content:center}
+.nd.ok{background:#4fd18b;color:#19163D}.nd.cu{background:var(--gold);color:#19163D;font-size:20px;box-shadow:0 3px 0 var(--ol);animation:cu 1.8s ease-in-out infinite}
+@keyframes cu{50%{transform:translateY(-4px)}}
+.ob{text-align:center;padding-top:6px}.ob h1{font:700 32px/1.1 var(--font);margin:4px 0 8px;text-wrap:balance}
+.kick{margin:12px 0 0;font:700 14px var(--font);color:var(--lav)}
+.ob .lead{max-width:22em;margin:0 auto 18px}
+.obt{display:flex;align-items:center;gap:12px;margin-bottom:16px}.obt .bar{flex:1}.obt .link{margin:0}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.st3 div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px;border-radius:20px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 4px 0 var(--ol)}
+.st3 span{font-size:32px}.st3 b{font:700 15px var(--font)}.st3 small{font:500 13px/1.25 var(--font);color:var(--soft)}
+.wl{display:flex;flex-direction:column;gap:7px}.wl div{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:16px;border:2.5px solid var(--ol);background:linear-gradient(120deg,var(--c),var(--card))}
+.wl span{font-size:22px}.wl b{flex:1;text-align:left;font:700 15.5px var(--font)}.wl small{font:600 13px var(--font);color:var(--soft)}
+.egg{display:block;margin:0 auto 14px;width:132px;height:132px;border-radius:50%;border:2.5px solid var(--ol);background:var(--lilac);box-shadow:0 5px 0 var(--ol);font-size:72px;line-height:1;animation:bob 2.2s ease-in-out infinite}.egg.op{background:var(--gold);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.opt.ln{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 14px;font-size:15.5px}.o2 .opt.ln{padding:6px 10px;font-size:14px}
+.pl,.pl2{text-align:left}.pl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pl2{display:grid;gap:12px}
+.pl>div,.pl2>div{display:flex;align-items:center;gap:10px}.pl span,.pl2 span{font-size:28px}.pl p,.pl2 p{margin:0}.pl small,.pl2 small{display:block;font:600 13px var(--font);color:var(--soft)}.pl b{font:700 26px var(--font)}.pl2 b{font:700 16px/1.25 var(--font)}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="app">
- <header class="top"><button class="logo" type="button" data-a="tab" data-v="soir" aria-label="THE PROTOCOL Sleep"><i aria-hidden="true"></i><span><b>THE PROTOCOL</b><small>Sleep</small></span></button><span id="tpills" style="display:flex;gap:6px"><button class="pill" data-a="tab" data-v="adv" aria-label="Poussière de rêve">✨ <span id="dust">0</span></button><button class="pill" data-a="tab" data-v="prof" aria-label="Mon profil"><span class="rg"><span>🌙</span></span><span id="lvl">1</span></button><button class="pill" data-a="theme" id="thm" aria-label="Thème jour ou nuit">🌓</button></span></header>
+ <header class="top"><button class="logo" type="button" data-a="tab" data-v="auj" aria-label="THE Protocol Sleep, accueil"><i aria-hidden="true"></i><span><b>THE PROTOCOL</b><small>Sleep</small></span></button><span id="tpills" style="display:flex;gap:6px"><button class="pill" data-a="tab" data-v="adv" aria-label="Poussière de rêve">✨ <span id="dust">0</span></button><button class="pill" data-a="tab" data-v="prof" aria-label="Mon profil"><span class="rg"><span>🌙</span></span><span id="lvl">1</span></button><button class="pill" data-a="theme" id="thm" aria-label="Thème jour ou nuit">🌓</button></span></header>
  <main id="main"></main>
 </div>
 <nav class="bn" id="bn"></nav>
@@ -191,16 +224,17 @@ textarea.tx{width:100%;min-height:74px;border-radius:16px;border:2.5px solid var
 (function(){
 'use strict';
 /* ============ données ============ */
-var KEY='sleep_protocol_v1',D;
-function load(){try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null}
+var KEY='sleep_protocol_v1',D,MEM=null;
+function rd(){try{return localStorage.getItem(KEY)||MEM}catch(e){return MEM}}
+function load(){try{D=JSON.parse(rd()||'null')}catch(e){D=null}
  if(!D||typeof D!=='object')D={};D.prof=D.prof||{};D.nights=D.nights||[];D.xp=D.xp|0;D.dust=D.dust|0;D.dustTot=D.dustTot|0;D.rit=D.rit||{};D.ritItems=D.ritItems||null;D.crea=D.crea||{};D.chest=D.chest||{};D.chal=D.chal||{};D.daily=D.daily||{};D.badges=D.badges||{};D.seenIsl=D.seenIsl|0;D.quest=D.quest||{};D.coach=D.coach||{done:{},act:''};D.coach.done=D.coach.done||{};D.gold=D.gold||{};D.tab=D.tab||''}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function save(){MEM=JSON.stringify(D);try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 load();
 var $=function(id){return document.getElementById(id)};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pad(n){return ('0'+n).slice(-2)}
 function dk(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-function today(){return dk()}
+function today(){var d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);return dk(d)}
 function addDays(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dk(d)}
 function hm2m(t){var p=String(t||'0:0').split(':');return (+p[0]||0)*60+(+p[1]||0)}
 function m2hm(m){m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
@@ -252,8 +286,9 @@ function lumiSVG(st,id){var m;if(st==='calm')return mascotZen(id);m=mascot(id);
     m=m.replace('</svg>','<circle class="lth" cx="53" cy="22" r="1.9" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle class="lth b" cx="57.5" cy="15" r="2.6" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle class="lth c" cx="61" cy="7" r="3.4" fill="#fff" stroke="'+K+'" stroke-width="1.2"/></svg>')}
   return m}
 
+function lumiCap(id){var c='<path d="M13 29Q15 7 38 7Q56 8 59 24Q53 17 49 20Q51 24 51 29Q32 19 13 29z" fill="#6b7cff" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.500 30Q32 20 51.500 30" stroke="'+K+'" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M12.500 30Q32 20 51.500 30" stroke="#fff" stroke-width="4.200" fill="none" stroke-linecap="round"/><circle cx="59" cy="26" r="4" fill="#fff" stroke="'+K+'" stroke-width="1.800"/><path d="M29 12l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z" fill="#ffd23d"/>';return lumiSVG('happy',id).replace('<g class="mcrown">','<g class="mcrown" style="display:none">').replace('</svg>',c+'</svg>')}
 var LMOOD={sleep:'sleeping',proud:'celebrating',happy:'happy',calm:'calm',wave:'encouraging'};
-function lumi(m,cls){return '<span class="lm '+(cls||'')+'" aria-hidden="true">'+lumiSVG(LMOOD[m]||m||'happy','l'+Math.random().toString(36).slice(2,7))+'</span>'}
+function lumi(m,cls){return '<span class="lm '+(cls||'')+'" aria-hidden="true">'+(m==='cap'?lumiCap:function(i){return lumiSVG(LMOOD[m]||m||'happy',i)})('l'+Math.random().toString(36).slice(2,7))+'</span>'}
 function say(txt,m){return '<div class="say">'+lumi(m||'happy')+'<div class="bub">'+txt+'</div></div>'}
 /* ============ contenu ============ */
 var RITUAL=[['📵','Écrans éteints'],['💡','Lumières tamisées'],['🫖','Tisane ou eau'],['📖','10 min de lecture'],['🫁','Respiration 4-7-8']];
@@ -278,13 +313,13 @@ var STORIES=[['🌙','Le bateau de nuages','Il était une fois un petit bateau f
  ['🏔️','Le refuge dans la montagne','En haut de la Montagne des Songes, il y a un petit refuge en bois. Dedans, un feu crépite doucement.|Tu enlèves tes chaussures. Le plancher est chaud. Une couverture épaisse t\'attend près du feu.|Dehors, la neige tombe sans bruit. Chaque flocon descend, lentement, et se pose sans se presser.|Tu t\'enroules dans la couverture. Tes pieds se réchauffent. Tes mains aussi. Puis tes épaules.|Le feu murmure. La neige tombe. Et le refuge garde toute sa chaleur, rien que pour toi…'],
  ['🍄','Les champignons lumineux','Dans le Jardin des Rêveries, des champignons s\'allument quand quelqu\'un respire lentement.|Tu t\'assois au milieu du jardin. Tu inspires… un champignon bleu s\'allume. Tu souffles… un rose s\'allume à côté.|Peu à peu, tout le jardin brille de couleurs douces. Bleu, rose, lavande, comme des petites veilleuses.|Plus tu respires lentement, plus la lumière devient tendre et calme.|Bientôt, tout le jardin brille autour de toi, et tu n\'as plus qu\'à fermer les yeux dans cette lumière douce…'],
  ['🏮','La Lanterne des Rêves','Au bout du voyage, il y a le phare de la Lanterne des Rêves. Sa lumière n\'éblouit pas : elle réchauffe.|Lumi monte l\'escalier en colimaçon, une marche après l\'autre. Cent marches, très lentement.|En haut, la Lanterne brille de toutes les nuits que tu as offertes à ton sommeil. Chaque bonne nuit y est une petite flamme.|Lumi s\'installe sur un coussin, tout près de la lumière. Elle bâille. La mer en bas chante tout doucement.|Tu peux te reposer toi aussi. Tout le chemin est déjà fait. Il ne reste plus qu\'à dormir…']];
-var QPOOL=[['n4','📓','Noter 4 nuits',4],['r3','🕯️','Faire 3 rituels complets',3],['d1','💭','Noter 1 rêve',1],['c2','🎯','Réussir 2 défis de la nuit',2],['t3','⏰','Se coucher 3 fois à l\'heure (±30 min)',3],['b2','🫁','Respirer en 4-7-8 deux soirs',2],['g2','🌟','2 nuits calmes ou parfaites',2]];
+var QPOOL=[['n4','📓','Noter 4 nuits',4],['r3','🕯️','Faire 3 rituels complets',3],['d1','💭','Noter 1 rêve',1],['p4','📅','Faire 4 jours du protocole',4],['t3','⏰','Se coucher 3 fois à l\'heure (±30 min)',3],['b2','🫁','Respirer en 4-7-8 deux soirs',2],['g2','🌟','2 nuits calmes ou parfaites',2]];
 function weekQuests(w){var h=hash('q'+w),a=QPOOL.slice(),out=[];while(out.length<3){var i=h%a.length;out.push(a.splice(i,1)[0]);h=Math.floor(h/7)+13}return out}
 function qCount(id,w){var N=D.nights.filter(function(n){return wk(n.d)===w});
  if(id==='n4')return N.length;if(id==='d1')return N.filter(function(n){return n.dream}).length;if(id==='g2')return N.filter(function(n){return n.st>=1}).length;
  if(id==='t3')return N.filter(function(n){return Math.abs(rel(hm2m(n.bed))-rel(bedM()))<=30}).length;
  if(id==='r3')return Object.keys(D.rit).filter(function(k){return wk(k)===w&&D.rit[k].done}).length;
- if(id==='c2')return Object.keys(D.chal).filter(function(k){return wk(k)===w&&D.chal[k]===2}).length;
+ if(id==='p4')return Object.keys(pg().done).filter(function(k){return wk(pg().done[k])===w}).length;
  if(id==='b2')return Object.keys(D.daily).filter(function(k){return k.slice(0,2)==='br'&&wk(k.slice(2))===w}).length;return 0}
 function checkQuests(dRef,quiet){var w=wk(dRef||today()),got=[];weekQuests(w).forEach(function(q){var k=w+':'+q[0];if(!D.quest[k]&&qCount(q[0],w)>=q[3]){D.quest[k]=dRef||today();gainDust(15);gainXP(10);got.push(q)}});if(got.length){if(!quiet)setTimeout(function(){toast(got[0][1]+' Quête réussie : '+got[0][2]+' · +15 ✨')},600);save()}return got}
 var LANT0=4400,LSTEP=500;
@@ -304,7 +339,7 @@ function ritReward(r,quiet){var items=D.ritItems||RITUAL,n=items.filter(function
 function ritDone(d){var r=D.rit[d]=D.rit[d]||{};(D.ritItems||RITUAL).forEach(function(x,i){r[i]=1});ritReward(r,true)}
 function chalFor(d){var L=CHAL.filter(function(c){return !(isTeen()&&/alcool|café/.test(c[1]))});return L[hash(d)%L.length]}
 var LEVELS=['Petit rêveur','Dormeur curieux','Explorateur de nuit','Gardien des songes','Chasseur d\'étoiles','Maître des rêves','Légende de la Lanterne'];
-var BADGES=[['first','🌱','1re nuit notée',function(){return D.nights.length>=1}],['n7','📓','7 nuits notées',function(){return D.nights.length>=7}],['n30','📚','30 nuits notées',function(){return D.nights.length>=30}],['perfect','🌟','Nuit parfaite',function(){return D.nights.some(function(n){return n.st===2})}],['reg','⏰','Régularité 80+',function(){return stats(7).reg>=80}],['rit7','🕯️','7 rituels du soir',function(){return Object.keys(D.rit).filter(function(k){return D.rit[k].done}).length>=7}],['moon','🌕','Pleine lune',function(){return Object.keys(D.chest).length>=1}],['dex12','🦉','12 créatures',function(){return Object.keys(D.crea).length>=12}],['isl4','🏔️','4 îles atteintes',function(){return islIdx()>=3}],['dream','💭','Rêve noté',function(){return D.nights.some(function(n){return n.dream})}],['debt0','💸','Dette remboursée',function(){return D.nights.length>=5&&stats(14).debt<30}],['lantern','🏮','La Lanterne',function(){return islIdx()>=7}],['quest','🗒️','1re quête',function(){return Object.keys(D.quest).length>=1}],['quest10','📜','10 quêtes',function(){return Object.keys(D.quest).length>=10}],['coach1','📖','1re leçon',function(){return Object.keys(D.coach.done).length>=1}],['coach6','🎓','Diplômé du sommeil',function(){return Object.keys(D.coach.done).length>=6}],['gold','👑','Rêvelin doré',function(){return Object.keys(D.gold).length>=1}],['rhythm','🎵','Nuit lovée au rythme',function(){return D.nights.some(function(n){return n.st===2&&n.rh>=2&&styleOf(n)<2})}]];
+var BADGES=[['first','🌱','1re nuit notée',function(){return D.nights.length>=1}],['n7','📓','7 nuits notées',function(){return D.nights.length>=7}],['n30','📚','30 nuits notées',function(){return D.nights.length>=30}],['perfect','🌟','Nuit parfaite',function(){return D.nights.some(function(n){return n.st===2})}],['reg','⏰','Régularité 80+',function(){return stats(7).reg>=80}],['rit7','🕯️','7 rituels du soir',function(){return Object.keys(D.rit).filter(function(k){return D.rit[k].done}).length>=7}],['moon','🌕','Pleine lune',function(){return Object.keys(D.chest).length>=1}],['dex12','🦉','12 créatures',function(){return Object.keys(D.crea).length>=12}],['isl4','🏔️','4 îles atteintes',function(){return islIdx()>=3}],['dream','💭','Rêve noté',function(){return D.nights.some(function(n){return n.dream})}],['debt0','💸','Dette remboursée',function(){return D.nights.length>=5&&stats(14).debt<30}],['lantern','🏮','La Lanterne',function(){return islIdx()>=7}],['quest','🗒️','1re quête',function(){return Object.keys(D.quest).length>=1}],['quest10','📜','10 quêtes',function(){return Object.keys(D.quest).length>=10}],['p7','📅','Semaine 1 finie',function(){return pgN()>=7}],['p31','🏆','31 jours',function(){return pgN()>=31}],['coach1','📖','1re leçon',function(){return Object.keys(D.coach.done).length>=1}],['coach6','🎓','Diplômé du sommeil',function(){return Object.keys(D.coach.done).length>=6}],['gold','👑','Rêvelin doré',function(){return Object.keys(D.gold).length>=1}],['rhythm','🎵','Nuit lovée au rythme',function(){return D.nights.some(function(n){return n.st===2&&n.rh>=2&&styleOf(n)<2})}]];
 /* ============ calculs sommeil ============ */
 function goalM(){return Math.round((+D.prof.goal||8)*60)}
 function wakeM(){return hm2m(D.prof.wake||'07:00')}
@@ -327,48 +362,36 @@ function islIdx(){var i=0;ISL.forEach(function(s,k){if(D.dustTot>=s[3])i=k});ret
 function gainXP(n){D.xp+=n}
 function gainDust(n){D.dust+=n;D.dustTot+=n}
 /* ============ UI ============ */
-var TABS=[['soir','🌙','Ce soir'],['matin','☀️','Réveil'],['jour','📓','Journal'],['adv','🗺️','Aventure'],['coach','🎓','Coach']];
-function defTab(){var h=new Date().getHours();return h>=4&&h<12?'matin':h>=12&&h<17?'jour':'soir'}
-var TAB=defTab();
-function nav(){$('bn').innerHTML=TABS.map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-a="tab" data-v="'+t[0]+'"'+(TAB===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
-function isDark(){var t=D.theme||'auto',h=new Date().getHours();return t==='dark'||(t==='auto'&&(h>=20||h<7))}
+var TABS=[['auj','🌙','Aujourd\'hui'],['prog','📅','31 jours'],['outils','🧰','Outils'],['moi','⭐','Moi']],SUB={matin:'auj',jour:'moi',adv:'moi',prof:'moi',coach:'outils'};
+var TAB='auj';
+function nav(){$('bn').innerHTML=TABS.map(function(t){var on=(SUB[TAB]||TAB)===t[0];return '<button class="'+(on?'on':'')+'" data-a="tab" data-v="'+t[0]+'"'+(on?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
+function isDark(){if(!obOK())return true;var t=D.theme||'auto',h=new Date().getHours();return t==='dark'||(t==='auto'&&(h>=20||h<7))}
 function applyTheme(){document.documentElement.setAttribute('data-theme',isDark()?'dark':'light')}
 function head(){var L=lvlOf(D.xp),t=D.theme||'auto';$('lvl').textContent=L.l;$('dust').textContent=D.dust;$('thm').textContent=t==='dark'?'🌙':t==='light'?'☀️':'🌓'}
 function skySVG(n){var s='<svg class="hsky" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';for(var i=0;i<n;i++){var x=hash('sx'+i)%320,y=hash('sy'+i)%200,r=0.6+(hash('sr'+i)%14)/10;s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(i%9===0?'#FFDA43':'#fff')+'" style="animation-delay:-'+(hash('sd'+i)%30)/10+'s"/>'}return s+'<path d="M236 30a16 16 0 1 0 16 22a13 13 0 1 1-16-22z" fill="#FFDA43" stroke="#0c0926" stroke-width="2"/></svg>'}
-function render(){load();var onb=!!D.prof.onb;applyTheme();$('bn').style.display=onb?'':'none';$('tpills').style.visibility=onb?'':'hidden';nav();head();var P=onb?(PAGES[TAB]||PAGES.soir):onbHTML;$('main').innerHTML=P();if(onb){checkQuests();checkGold()}checkBadges()}
+function render(){load();var onb=obOK();applyTheme();$('bn').style.display=onb?'':'none';$('tpills').style.visibility=onb?'':'hidden';nav();head();var P=onb?(PAGES[TAB]||PAGES.auj):onbHTML;$('main').innerHTML=(onb&&SUB[TAB]?'<button class="pill back" data-a="tab" data-v="'+SUB[TAB]+'">‹ Retour</button>':'')+P();if(onb){checkQuests();checkGold()}checkBadges()}
 var PAGES={};
-/* ---------- CE SOIR ---------- */
-PAGES.soir=function(){var b=bedM(),now=nowM(),diff=((rel(b)-rel(now))+1440)%1440,t=today(),r=D.rit[t]||{},items=D.ritItems||RITUAL,ch=chalToday(),cd=D.chal[t];
- if(diff>1200)diff=diff-1440;
- var when=diff>0?'dans '+dur(diff):diff>-60?'c\'est le moment 🌙':'il est tard, pas de panique';
- var h='<div class="card hero">'+skySVG(70)+lumi('sleep','xl')+(r.done?'<div class="chip" style="margin-bottom:6px">🕯️ Rituel fait · bonne nuit 💜</div>':'')+'<p class="muted">Ton heure idéale pour te coucher</p><div class="big">'+m2hm(b)+'</div><div class="chip">⏳ '+when+'</div><div class="chips"><span class="chip">🌙 Fenêtre : '+m2hm(b-30)+' – '+m2hm(b+30)+'</span><span class="chip">⏰ Réveil '+m2hm(wakeM())+'</span><span class="chip">☕ Dernier café '+m2hm(b-480)+'</span></div></div>';
- var nl=Object.keys(D.coach.done).length;if(nl<6){var ni=0;while(D.coach.done[ni])ni++;var ls=lesState(ni);if(!ls.lock)h+='<button class="tile" data-a="les" data-v="'+ni+'" style="--c1:'+LCOL[ni]+'"><span class="ti">'+LESSONS[ni][0]+'</span><span class="tx"><b>Leçon '+(ni+1)+' : '+LESSONS[ni][1]+'</b><small>2 min avec ton coach</small></span><em>+30 XP</em></button>'}
- if(D.coach.act)h+='<div class="card" style="background:var(--pink)"><h2>🎓 Ta mission coach</h2><p class="muted" style="color:var(--ink)">'+esc(D.coach.act)+'</p></div>';
- h+='<div class="card"><h2>🎯 Défi de la nuit<small>+10 XP · +5 ✨</small></h2><div class="row"><span style="font-size:30px">'+ch[0]+'</span><b class="grow" style="font-size:16px">'+esc(ch[1])+'</b></div>'+(cd?'<p class="muted mt">'+(cd===2?'✅ Réussi ! Bravo.':cd===3?'💜 Pas cette fois. Demain est un autre jour.':'🤞 Accepté. Tu diras demain matin si c\'est réussi.')+'</p>':'<button class="btn l mt" data-a="chalok">Je relève le défi</button>')+'</div>';
- var n=items.filter(function(x,i){return r[i]}).length;
- h+='<div class="card"><h2>🕯️ Mon rituel du soir<small>'+n+'/'+items.length+(r.done?' · ✓':' · jusqu\'à +15 XP')+'</small></h2>'+items.map(function(x,i){return '<button class="chk'+(r[i]?' on':'')+'" data-a="rit" data-v="'+i+'"><i>'+(r[i]?'✓':'')+'</i><span class="e">'+x[0]+'</span><span class="grow">'+esc(x[1])+'</span></button>'}).join('')+'</div>';
- h+='<div class="card"><h2>🧰 Pour t\'endormir</h2><div class="tools"><button class="tool" data-a="breath"><span>🫁</span><b>Respiration 4-7-8</b><small>4 cycles · 1 min</small></button><button class="tool" data-a="sounds"><span>🌧️</span><b>Sons doux</b><small>Pluie, vagues, bruit brun…</small></button><button class="tool" data-a="story"><span>📖</span><b>Histoire du soir</b><small>'+Math.min(STORIES.length,3+islIdx())+'/'+STORIES.length+' histoires</small></button><button class="tool" data-a="cycles"><span>🔄</span><b>Calcul des cycles</b><small>Cycles de 90 min</small></button></div></div>';
- h+='<div class="card"><h2>💡 Le conseil de Lumi</h2><p class="muted">'+tipOfDay()+'</p></div>';
- return h};
 var TIPS=['Même heure de lever chaque jour, week-end compris : c\'est le réglage n°1 de ton horloge interne.','Pas sommeil au bout de 20 min ? Lève-toi, fais une activité calme à lumière douce, et reviens quand le sommeil arrive.','Le lit, c\'est pour dormir : évite d\'y travailler ou d\'y scroller.','La lumière du jour le matin aide à t\'endormir plus facilement le soir.','Une chambre fraîche, sombre et calme aide le corps à plonger dans le sommeil.','La caféine reste longtemps dans le corps : vise un dernier café 8 h avant le coucher.','Une nuit moyenne, ce n\'est pas grave. Ce qui compte, c\'est la tendance sur plusieurs nuits.','Le sport aide à mieux dormir, mais évite l\'effort intense juste avant le coucher.','L\'alcool aide parfois à s\'endormir mais fragmente la seconde moitié de la nuit.','Écrire ce qui te trotte dans la tête avant de dormir peut calmer les pensées.'];
 function tipOfDay(){var d=new Date(),T=TIPS.filter(function(t){return !(isTeen()&&/alcool/i.test(t))});return T[(d.getDate()+d.getMonth())%T.length]}
 function chalToday(){return chalFor(today())}
 /* ---------- RÉVEIL ---------- */
 var F=null;
 function logged(){return D.nights.filter(function(n){return n.d===today()})[0]}
-PAGES.matin=function(){if(!D.prof.onb)return onbHTML();var n=logged();if(n&&!F)return morningDone(n);
- if(!F){var b=bedM();F={chal:null,bed:m2hm(Math.round(b/5)*5),up:m2hm(Math.round(Math.min(nowM(),wakeM()+120)/5)*5),lat:null,wk:null,q:null,mood:null,tags:[],dream:'',edit:!!n};if(n){F={bed:n.bed,up:n.up,lat:n.lat,wk:n.wk,q:n.q,mood:n.mood,tags:(n.tags||[]).slice(),dream:n.dream||'',edit:true}}}
+PAGES.matin=function(){var n=logged();if(n&&!F)return morningDone(n);
+ if(!F){var b=bedM();F={chal:null,bed:m2hm(Math.round(b/5)*5),up:m2hm(Math.round((nowM()<240||nowM()>wakeM()+120?wakeM():nowM())/5)*5),lat:null,wk:null,q:null,mood:null,tags:[],dream:'',edit:!!n};if(n){F={bed:n.bed,up:n.up,lat:n.lat,wk:n.wk,q:n.q,mood:n.mood,tags:(n.tags||[]).slice(),dream:n.dream||'',edit:true}}}
  var ok=F.lat!=null&&F.wk!=null&&F.q!=null;
  var lastD=sorted().map(function(x){return x.d}).filter(function(x){return x<today()}).pop(),gap=lastD?Math.round((new Date(today()+'T12:00:00')-new Date(lastD+'T12:00:00'))/864e5):0,yd=addDays(today(),-1),cy=D.chal[yd];
- var h=say(gap>=4?'<b>Content de te revoir'+(D.prof.name?' '+esc(D.prof.name):'')+' 💜</b>Rien n\'est perdu : ton aventure t\'attendait. Raconte-moi ta nuit.':'<b>Bonjour'+(D.prof.name?' '+esc(D.prof.name):'')+' ☀️</b>Raconte-moi ta nuit : je vais voir quelle créature est venue dormir près de toi.','happy');
+ var h=say(gap>=4?'<b>Content de te revoir'+(D.prof.name?' '+esc(D.prof.name):'')+' 💜</b>Rien n\'est perdu : ton aventure t\'attendait. Raconte-moi ta nuit.':'<b>Bonjour'+(D.prof.name?' '+esc(D.prof.name):'')+' ☀️</b>Comment s\'est passée ta nuit ?','happy');
  h+='<div class="card"><div class="row"><label class="grow lab" style="margin:0">🛏️ Couché à<input class="tin" type="time" id="fbed" value="'+F.bed+'"></label><label class="grow lab" style="margin:0">⏰ Levé à<input class="tin" type="time" id="fup" value="'+F.up+'"></label></div>';
  h+='<div class="q">Endormi en…</div><div class="opts o4">'+['< 15 min','15-30 min','30-60 min','+ 1 h'].map(function(t,i){return opt('lat',i,t)}).join('')+'</div>';
  h+='<div class="q">Réveils pendant la nuit</div><div class="opts o4">'+['0','1','2','3 +'].map(function(t,i){return opt('wk',i,t)}).join('')+'</div>';
  h+='<div class="q">Comment as-tu dormi ?</div><div class="opts o5">'+[['😫','Mal'],['😕','Bof'],['😐','Moyen'],['🙂','Bien'],['😴','Super']].map(function(t,i){return opt('q',i+1,'<span class="em">'+t[0]+'</span>'+t[1])}).join('')+'</div>';
+ if(!F.more)h+='<button class="link" data-a="fmore">+ Ajouter des détails (forme, habitudes, rêve)</button>';else{
  h+='<div class="q">Au réveil, tu te sens…</div><div class="opts o4">'+[['🥱','KO'],['😶','Lent'],['🙂','Ok'],['⚡','En forme']].map(function(t,i){return opt('mood',i+1,'<span class="em">'+t[0]+'</span>'+t[1])}).join('')+'</div>';
  h+='<div class="q">Hier, il y a eu… <small class="muted" style="display:inline">(facultatif)</small></div><div class="tags">'+tagsList().map(function(i){var t=TAGS[i];return '<button class="tag'+(F.tags.indexOf(i)>=0?' on':'')+'" data-a="ftag" data-v="'+i+'">'+t[0]+' '+t[1]+'</button>'}).join('')+'</div>';
- if(cy===1&&!F.edit){var cc=chalFor(yd);h+='<div class="q">🎯 Défi d\'hier : '+esc(cc[1])+'</div><div class="opts o2">'+opt('chal',1,'✅ Réussi')+opt('chal',0,'💜 Pas cette fois')+'</div>'}
  h+='<div class="q">💭 Un rêve ? <small class="muted" style="display:inline">(+5 ✨)</small></div><textarea class="tx" id="fdream" maxlength="300" placeholder="Je volais au-dessus d\'un lac…">'+esc(F.dream)+'</textarea>';
+ }
+ if(cy===1&&!F.edit){var cc=chalFor(yd);h+='<div class="q">🎯 Défi d\'hier : '+esc(cc[1])+'</div><div class="opts o2">'+opt('chal',1,'✅ Réussi')+opt('chal',0,'💜 Pas cette fois')+'</div>'}
  h+='<button class="btn mt" data-a="flog"'+(ok?'':' disabled')+'>✨ '+(F.edit?'Mettre à jour ma nuit':'Récolter ma nuit')+'</button></div>';
  return h};
 function opt(k,v,t){return '<button class="opt'+(F[k]===v?' on':'')+'" data-a="fopt" data-v="'+k+':'+v+'">'+t+'</button>'}
@@ -384,8 +407,8 @@ function energyCard(n){var w=hm2m(n.up),b=bedM();while(b<=w+360)b+=1440;while(b>
  var x=0;seg.forEach(function(s,i){var a=Math.max(x,s[0]),e=Math.max(a,Math.min(span,s[1]));if(i===2&&a>x)h+='<i style="width:'+((a-x)/span*100)+'%;background:#FFE08A"></i>';h+='<i style="width:'+((e-a)/span*100)+'%;background:'+s[2]+'"></i>';x=e});
  h+='</div><div class="enl">'+seg.map(function(s){return '<div><u style="background:'+s[2]+'"></u>'+m2hm(w+s[0])+' · '+s[3]+'</div>'}).join('')+'</div><p class="muted mt">Place tes tâches importantes pendant les pics. Pendant le coup de barre : marche, lumière, ou une sieste de moins de 20 min.</p></div>';return h}
 /* ---------- JOURNAL ---------- */
-PAGES.jour=function(){if(!D.prof.onb)return onbHTML();var s7=stats(7),s14=stats(14);
- var h=say(D.nights.length?'<b>Ton journal de sommeil</b>Ce qui compte, c\'est la tendance, pas une seule nuit.':'<b>Ton journal est vide</b>Note ta première nuit demain matin dans l\'onglet Réveil ☀️','happy');
+PAGES.jour=function(){var s7=stats(7),s14=stats(14);
+ var h=say(D.nights.length?'<b>Ton journal de sommeil</b>Ce qui compte, c\'est la tendance, pas une seule nuit.':'<b>Ton journal est vide</b>Note ta première nuit depuis l\'accueil ☀️','happy');
  if(!D.nights.length)return h+'<button class="btn" data-a="addpast">➕ Ajouter une nuit passée</button>';
  h+='<div class="card"><h2>📊 7 dernières nuits</h2><div class="kpi"><div><b>'+dur(s7.avg)+'</b><small>moyenne</small></div><div><b>'+(s7.n>=3?s7.reg:'—')+'</b><small>régularité /100</small></div><div><b>'+s7.eff+'%</b><small>efficacité</small></div></div>'+chart()+'</div>';
  var ins=insights();if(ins.length)h+='<div class="card"><h2>🔍 Ce que Lumi remarque</h2>'+ins.map(function(i){return '<div class="ins"><span>'+i[0]+'</span><div>'+i[1]+'</div></div>'}).join('')+'</div>';
@@ -410,7 +433,7 @@ function insights(){var out=[],N=D.nights;if(N.length<5)return out;
  var s=stats(7);if(s.n>=5&&s.eff<85)out.push(['🛏️','Ton efficacité est de <b>'+s.eff+'%</b> : tu passes du temps éveillé au lit. Astuce : ne va au lit que quand tu as sommeil, et lève-toi si tu ne dors pas en 20 min.']);
  return out}
 /* ---------- AVENTURE ---------- */
-PAGES.adv=function(){if(!D.prof.onb)return onbHTML();var ii=islIdx(),nx=ISL[ii+1],I=ISL[ii];
+PAGES.adv=function(){var ii=islIdx(),nx=ISL[ii+1],I=ISL[ii];
  var h=say('<b>'+I[0]+' '+I[1]+'</b>'+I[4],ii>=7?'proud':'happy');
  h+='<div class="card"><h2>✨ Poussière de rêve<small>total '+D.dustTot+'</small></h2>'+(nx?'<p class="muted">Prochaine île : <b>'+nx[0]+' '+nx[1]+'</b> à '+nx[3]+' ✨</p><div class="bar mt"><u style="width:'+Math.round((D.dustTot-I[3])/(nx[3]-I[3])*100)+'%"></u></div>':'<p class="muted">Tu as atteint la Lanterne des Rêves 🏮</p>')+'</div>';
  h+='<div class="card"><h2>🗺️ La carte des rêves</h2><div class="map">'+ISL.map(function(s,k){var lk=k>ii;return '<button class="isl'+(lk?' lock':'')+(k===ii?' cur':'')+'" data-a="isl" data-v="'+k+'"><span class="ie" style="background:'+s[2]+'">'+(lk?'🔒':s[0])+'</span><span><b>'+s[1]+'</b><small>'+(lk?s[3]+' ✨ pour y aller':k===ii?'Tu es ici · Lumi explore':'Explorée ✓')+'</small></span></button>'}).join('')+'</div></div>';
@@ -430,9 +453,9 @@ function skyCard(){var stars=D.nights.filter(function(n){return n.st>=1}).length
  P.forEach(function(p,i){s+=i<inC?'<path d="M'+p[0]+' '+(p[1]-9)+'l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FFE08A" stroke="#0C0926" stroke-width="1.5"/>':'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="none" stroke="#C9C1EE" stroke-dasharray="2 2"/>'});
  return '<div class="card"><h2>⭐ Ton ciel<small>'+ci+' constellation'+(ci>1?'s':'')+'</small></h2><p class="muted">Chaque nuit calme ou parfaite allume une étoile. 7 étoiles = une constellation.</p>'+s+'</svg><p class="muted mt">En cours : <b>'+names[ci%names.length]+'</b> · '+inC+'/7</p></div>'}
 /* ---------- MOI ---------- */
-PAGES.prof=function(){if(!D.prof.onb)return onbHTML();var L=lvlOf(D.xp),p=D.prof;
+PAGES.prof=function(){var L=lvlOf(D.xp),p=D.prof;
  var h=say('<b>'+(p.name?esc(p.name):'Mon profil')+'</b>'+LEVELS[Math.min(LEVELS.length-1,Math.floor((L.l-1)/3))]+' · niveau '+L.l,'proud');
- h+='<div class="card"><h2>🌙 Niveau '+L.l+'<small>'+L.cur+'/'+L.need+' XP</small></h2><div class="bar"><u style="width:'+Math.round(L.cur/L.need*100)+'%"></u></div><p class="muted mt">XP : nuit notée +20 · rituel jusqu\'à +15 · défi +10 · quête +10 · respiration +5</p></div>';
+ h+='<div class="card"><h2>🌙 Niveau '+L.l+'<small>'+L.cur+'/'+L.need+' XP</small></h2><div class="bar"><u style="width:'+Math.round(L.cur/L.need*100)+'%"></u></div><p class="muted mt">XP : nuit +20 · jour du protocole +15 · rituel +15 · quête +10 · respiration +5</p></div>';
  h+='<div class="card"><h2>⚙️ Mes réglages</h2><label class="lab">Prénom<input class="inp" id="pname" maxlength="20" value="'+esc(p.name)+'"></label><label class="lab">Objectif de sommeil<select class="inp" id="pgoal">'+(isTeen()?[8,8.5,9,9.5,10]:[6.5,7,7.5,8,8.5,9,9.5]).map(function(g){return '<option value="'+g+'"'+(+p.goal===g?' selected':'')+'>'+dur(g*60)+'</option>'}).join('')+'</select></label><label class="lab">Heure de lever habituelle<input class="inp" type="time" id="pwake" value="'+esc(p.wake||'07:00')+'"></label><button class="btn" data-a="psave">Enregistrer</button></div>';
  h+='<div class="card"><h2>🕯️ Mon rituel</h2><p class="muted">Personnalise les 5 étapes de ton rituel du soir.</p>'+(D.ritItems||RITUAL).map(function(x,i){return '<label class="lab" style="margin-top:8px">Étape '+(i+1)+'<input class="inp" id="ri'+i+'" maxlength="40" value="'+esc(x[0]+' '+x[1])+'"></label>'}).join('')+'<button class="btn s" data-a="ritsave">Enregistrer mon rituel</button></div>';
  h+='<div class="card"><h2>🌓 Ambiance</h2><p class="muted">Automatique : mode nuit étoilé après 20 h, crème le jour.</p><button class="btn s mt" data-a="theme">Changer · '+({auto:'Automatique',dark:'Nuit',light:'Jour'})[D.theme||'auto']+'</button></div>';
@@ -440,35 +463,12 @@ PAGES.prof=function(){if(!D.prof.onb)return onbHTML();var L=lvlOf(D.xp),p=D.prof
  h+='<div class="card"><h2>⚠️ Recommencer</h2><button class="btn s" data-a="reset">Tout effacer</button></div>';
  h+='<p class="disc">The Sleep Protocol est un compagnon de bien-être, pas un dispositif médical. Si tu as des difficultés de sommeil persistantes (plus de 3 nuits par semaine pendant des semaines), parles-en à un professionnel de santé.</p>';
  return h};
-/* ---------- accueil / onboarding ---------- */
-var O={s:0,name:'',goal:8,wake:'07:00',issue:'',age:''};
-var INTRO=[['🌙','Le soir','Je te donne ton heure idéale pour dormir, et un petit rituel pour t\'endormir en douceur.'],['☀️','Le matin','Tu notes ta nuit en 30 secondes. Une créature des rêves t\'attend à chaque réveil.'],['🗺️','L\'aventure','Chaque nuit notée m\'aide à traverser 8 îles pour retrouver la Lanterne des Rêves.'],['🎓','Le coach','6 leçons de 2 minutes, inspirées de la méthode qui marche le mieux contre l\'insomnie.']];
-function qsteps(n){return '<div class="steps">'+[0,1,2,3].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>'}).join('')+'</div>'}
-function onbHTML(){var s=O.s,h='',skip='<button class="link" data-a="oskipq">Passer</button>';
- if(s===0)return '<div class="welcome">'+lumi('sleep','xl')+'<h1>Bienvenue dans The Sleep Protocol</h1><p>Ton coach sommeil, version jeu.<br>Mieux dormir, une nuit après l\'autre.</p><button class="btn" data-a="onext">Découvrir ›</button><button class="link" data-a="oskip">Passer l\'intro</button></div>';
- if(s>=1&&s<=4){var it=INTRO[s-1];return '<div style="padding-top:8px">'+say('<b>'+it[0]+' '+it[1]+'</b>'+it[2]+'<div class="dots">'+INTRO.map(function(x,i){return '<i class="'+(i===s-1?'on':'')+'"></i>'}).join('')+'</div>',s===4?'wave':'happy')+'<button class="btn" data-a="onext">'+(s===4?'Compris ›':'Suivant ›')+'</button><button class="link" data-a="oskip">Passer</button></div>'}
- if(s===5)return '<div style="padding-top:8px">'+say('<b>Quelques questions ?</b>Pour régler ton heure idéale. 30 secondes, et tu peux passer chaque question.','happy')+'<button class="btn" data-a="onext">Oui, on y va</button><button class="btn s mt" data-a="oquick">Plus tard, je commence</button></div>';
- if(s===6)return qsteps(0)+say('<b>Comment je t\'appelle ?</b>Ton prénom ou un surnom.','happy')+'<div class="card"><label class="lab">Prénom<input class="inp" id="oname" maxlength="20" value="'+esc(O.name)+'" placeholder="Ex. : Charles"></label><button class="btn" data-a="onext">Suivant ›</button>'+skip+'</div>';
- if(s===7)return qsteps(1)+say('<b>Tu as quel âge ?</b>Le besoin de sommeil change avec l\'âge.','happy')+'<div class="card"><div class="opts o2">'+[['ado','🎒','13 – 17 ans'],['adulte','🧑','18 ans et +']].map(function(a){return '<button class="opt'+(O.age===a[0]?' on':'')+'" data-a="oage" data-v="'+a[0]+'"><span class="em">'+a[1]+'</span>'+a[2]+'</button>'}).join('')+'</div><button class="btn mt" data-a="onext"'+(O.age?'':' disabled')+'>Suivant ›</button>'+skip+'</div>';
- if(s===8)return qsteps(2)+say(O.age==='ado'?'<b>Ton besoin de sommeil</b>Entre 13 et 17 ans, le corps a besoin de 8 à 10 h.':'<b>Ton besoin de sommeil</b>La plupart des adultes ont besoin de 7 à 9 h.','happy')+'<div class="card"><div class="opts o4">'+(O.age==='ado'?[8.5,9,9.5,10]:[7,7.5,8,8.5]).map(function(g){return '<button class="opt'+(O.goal===g?' on':'')+'" data-a="ogoal" data-v="'+g+'">'+dur(g*60)+'</button>'}).join('')+'</div><div class="q">Tu te lèves vers…</div><input class="tin" type="time" id="owake" value="'+O.wake+'"><button class="btn mt" data-a="onext">Suivant ›</button>'+skip+'</div>';
- if(s===9)return qsteps(3)+say('<b>Ton plus gros défi ?</b>On va s\'y attaquer ensemble.','happy')+'<div class="card"><div class="opts">'+[['😵','Je m\'endors difficilement'],['🌗','Je me réveille la nuit'],['🥱','Je suis fatigué le matin'],['🔀','Mes horaires changent tout le temps']].map(function(o,i){return '<button class="opt'+(O.issue===i?' on':'')+'" data-a="oissue" data-v="'+i+'" style="text-align:left;padding:0 14px;display:flex;align-items:center;gap:10px"><span class="em">'+o[0]+'</span>'+o[1]+'</button>'}).join('')+'</div><button class="btn mt" data-a="onext"'+(O.issue===''?' disabled':'')+'>Suivant ›</button>'+skip+'</div>';
- var b=hm2m(O.wake)-O.goal*60-15,tip=O.issue===''?'Ce soir, essaie le rituel et la respiration 4-7-8.':['Ce soir, essaie le rituel et la respiration 4-7-8 : ils aident à s\'endormir.','La nuit, si tu te réveilles plus de 20 min, lève-toi un moment au calme.','Le matin, la lumière du jour dès le lever te réveille mieux qu\'un café.','Commence par une heure de lever fixe, même le week-end.'][O.issue];
- return '<div class="card hero">'+skySVG(55)+lumi('proud','xl')+'<h2 style="justify-content:center;font-size:22px">C\'est parti'+(O.name?', '+esc(O.name):'')+' !</h2><p class="muted">Ton heure idéale pour te coucher</p><div class="big">'+m2hm(b)+'</div><p class="muted mt">'+tip+'</p><button class="btn mt" data-a="ofin">🌙 Commencer</button></div>'}
-function grabO(){var n=$('oname');if(n)O.name=n.value.trim().slice(0,20);var w=$('owake');if(w&&w.value)O.wake=w.value}
+var ARM='',AT;function sure(k,t){if(ARM===k){ARM='';return true}ARM=k;clearTimeout(AT);AT=setTimeout(function(){ARM=''},4000);toast(t);return false}
 /* ============ actions ============ */
 var A={};
-A.tab=function(v){TAB=v;F=null;render();window.scrollTo(0,0)};
-A.onext=function(){grabO();O.s=Math.min(10,O.s+1);render();window.scrollTo(0,0)};
-A.oskip=function(){O.s=5;render()};
-A.oskipq=function(){grabO();if(O.s===7&&!O.age){O.age='adulte';O.goal=8}O.s=Math.min(10,O.s+1);render()};
-A.oquick=function(){O.age=O.age||'adulte';A.ofin()};
-A.ogoal=function(v){grabO();O.goal=+v;render()};
-A.oissue=function(v){O.issue=+v;render()};
-A.oage=function(v){O.age=v;O.goal=v==='ado'?9:8;render()};
-A.ofin=function(){load();D.prof={name:O.name,goal:O.goal,wake:O.wake,issue:O.issue,age:O.age||'adulte',onb:1,since:today()};gainXP(10);save();toast('🌙 Bienvenue'+(O.name?' '+O.name:'')+' ! +10 XP');TAB=defTab();render()};
+A.tab=function(v){close();TAB=v;F=null;render();window.scrollTo(0,0)};
 A.theme=function(){var t=D.theme||'auto',n=t==='auto'?'dark':t==='dark'?'light':'auto';D.theme=n;save();render();toast(n==='dark'?'🌙 Mode nuit':n==='light'?'☀️ Mode jour':'🌓 Automatique : nuit après 20 h')};
-A.rit=function(v){var t=today(),r=D.rit[t]=D.rit[t]||{};r[v]=!r[v];ritReward(r);checkQuests();save();render()};
-A.chalok=function(){D.chal[today()]=1;save();toast('🎯 Défi accepté !');render()};
+A.fmore=function(){grabF();F.more=1;render()};
 A.fopt=function(v){grabF();var p=v.split(':');F[p[0]]=+p[1];render()};
 A.ftag=function(v){grabF();var i=+v,k=F.tags.indexOf(i);if(k>=0)F.tags.splice(k,1);else F.tags.push(i);render()};
 A.fedit=function(){F=null;var n=logged();F={bed:n.bed,up:n.up,lat:n.lat,wk:n.wk,q:n.q,mood:n.mood,tags:(n.tags||[]).slice(),dream:n.dream||'',edit:true};render()};
@@ -483,13 +483,13 @@ function logNight(d,f,quiet){var old=D.nights.filter(function(n){return n.d===d}
  if(n.dream)dust+=5;n.dust=dust;D.nights.push(n);gainDust(dust);gainXP(20);
  var key=n.isl+'-'+n.ci+'-'+n.st,isNew=!D.crea[key];if(isNew)D.crea[key]=d;
  var w=wk(d),cnt=D.nights.filter(function(x){return wk(x.d)===w}).length,moon=false;if(cnt>=5&&!D.chest[w]){D.chest[w]=d;gainDust(40);moon=true}
- var qs=checkQuests(d,true),gold=checkGold(),ni=islIdx(),newIsl=ni>ii;save();if(quiet)return;
+ var qs=checkQuests(d,true),gold=checkGold(),ni=islIdx(),newIsl=ni>ii;save();if(quiet)return;setTimeout(allDone,50);
  var cr=CRE[n.isl][n.ci];
- sheet('<div class="harv"><p class="muted">Pendant ta nuit…</p><div class="cr">'+cr[0]+'</div><h3 style="margin:6px 0;font:700 22px var(--font)">'+cr[1]+'</h3><span class="chip">'+STY[n.st][0]+' · '+STY[n.st][1]+(isNew?' · NOUVEAU':'')+'</span>'+(n.rh>=1&&styleOf(n)<n.st?'<p class="muted mt">🎵 Ton rythme régulier a rendu ta nuit plus douce.</p>':'')+'<div class="gain"><span>+'+dust+' ✨</span><span>+'+(20+(chal?10:0))+' XP</span>'+(n.st>=1?'<span>+1 ⭐</span>':'')+(moon?'<span>🌕 +40 ✨</span>':'')+'</div>'+(chal?'<p class="muted">🎯 Défi d\'hier réussi !</p>':'')+qs.map(function(q){return '<p class="muted">'+q[1]+' Quête réussie : <b>'+q[2]+'</b> · +15 ✨</p>'}).join('')+(newIsl?'<p class="muted">🗺️ Nouvelle île : <b>'+ISL[ni][0]+' '+ISL[ni][1]+'</b></p>'+(ni+3<=STORIES.length?'<p class="muted">📖 Nouvelle histoire du soir débloquée</p>':''):'')+gold.map(function(id){var p=id.split('-'),g=CRE[+p[0]][+p[1]];return '<p class="muted">👑 La Lanterne a doré <b>'+g[0]+' '+g[1]+'</b> !</p>'}).join('')+'<button class="btn mt" data-a="close">Super !</button></div>',1);
+ sheet('<div class="harv"><p class="muted">Pendant ta nuit…</p><div class="cr">'+cr[0]+'</div><h3 style="margin:6px 0;font:700 22px var(--font)">'+cr[1]+'</h3><span class="chip">'+STY[n.st][0]+' · '+STY[n.st][1]+(isNew?' · NOUVEAU':'')+'</span>'+(n.rh>=1&&styleOf(n)<n.st?'<p class="muted mt">🎵 Ton rythme régulier a rendu ta nuit plus douce.</p>':'')+'<div class="gain"><span>+'+dust+' ✨</span><span>+'+(20+(chal?10:0))+' XP</span>'+(n.st>=1?'<span>+1 ⭐</span>':'')+(moon?'<span>🌕 +40 ✨</span>':'')+'</div>'+(chal?'<p class="muted">🎯 Défi d\'hier réussi !</p>':'')+qs.map(function(q){return '<p class="muted">'+q[1]+' Quête réussie : <b>'+q[2]+'</b> · +15 ✨</p>'}).join('')+(newIsl?'<p class="muted">🗺️ Nouvelle île : <b>'+ISL[ni][0]+' '+ISL[ni][1]+'</b></p>'+(ni+3<=STORIES.length?'<p class="muted">📖 Nouvelle histoire du soir débloquée</p>':''):'')+gold.map(function(id){var p=id.split('-'),g=CRE[+p[0]][+p[1]];return '<p class="muted">👑 La Lanterne a doré <b>'+g[0]+' '+g[1]+'</b> !</p>'}).join('')+'<button class="btn mt" data-a="tab" data-v="auj">Super !</button></div>',1);
  boom()}
 A.nopen=function(d){var n=D.nights.filter(function(x){return x.d===d})[0];if(!n)return;var c=nightCalc(n),cr=CRE[n.isl][n.ci];
  sheet('<div class="shh"><h3>🌙 Nuit du '+new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><div class="kpi"><div><b>'+dur(c.tst)+'</b><small>dormi</small></div><div><b>'+dur(c.tib)+'</b><small>au lit</small></div><div><b>'+c.eff+'%</b><small>efficacité</small></div></div><p class="muted mt">'+n.bed+' → '+n.up+' · '+cr[0]+' '+cr[1]+' ('+STY[n.st][0].toLowerCase()+')</p>'+((n.tags||[]).length?'<p class="muted">'+n.tags.map(function(i){return TAGS[i][0]+' '+TAGS[i][1]}).join(' · ')+'</p>':'')+(n.dream?'<div class="ins mt"><span>💭</span><div>'+esc(n.dream)+'</div></div>':'')+'<button class="btn s mt" data-a="ndel" data-v="'+d+'">🗑️ Supprimer cette nuit</button>')};
-A.ndel=function(d){if(!confirm('Supprimer cette nuit ?'))return;D.nights=D.nights.filter(function(x){return x.d!==d});save();close();render()};
+A.ndel=function(d){if(!sure('n'+d,'🗑️ Touche encore une fois pour supprimer'))return;D.nights=D.nights.filter(function(x){return x.d!==d});save();close();render()};
 A.addpast=function(){var opts=[1,2,3,4,5,6].map(function(i){return addDays(today(),-i)}).filter(function(d){return !D.nights.some(function(n){return n.d===d})});
  if(!opts.length){toast('Toutes les nuits récentes sont notées 👍');return}
  sheet('<div class="shh"><h3>➕ Nuit oubliée</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><div class="q">Quelle nuit ?</div><select class="inp" id="pd" style="width:100%">'+opts.map(function(d){return '<option value="'+d+'">'+new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</option>'}).join('')+'</select><div class="row mt"><label class="grow lab">Couché<input class="tin" type="time" id="pb" value="'+m2hm(bedM())+'"></label><label class="grow lab">Levé<input class="tin" type="time" id="pu" value="'+m2hm(wakeM())+'"></label></div><div class="q">Qualité</div><select class="inp" id="pq" style="width:100%"><option value="5">😴 Super</option><option value="4" selected>🙂 Bien</option><option value="3">😐 Moyen</option><option value="2">😕 Bof</option><option value="1">😫 Mal</option></select><button class="btn mt" data-a="pastok">Ajouter</button><p class="disc">Les nuits passées comptent pour tes statistiques, avec une récolte réduite.</p>')};
@@ -525,8 +525,8 @@ A.ritsave=function(){var it=[];for(var i=0;i<5;i++){var v=($('ri'+i).value||'').
 A.exp=function(){sheet('<div class="shh"><h3>⬇️ Ma sauvegarde</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><p class="muted">Copie ce texte et garde-le (notes, e-mail…).</p><textarea class="tx mt" id="expt" readonly style="min-height:160px;font-size:12px">'+esc(JSON.stringify(D))+'</textarea><button class="btn mt" data-a="expcp">📋 Copier</button>')};
 A.expcp=function(){var t=$('expt');t.select();try{navigator.clipboard.writeText(t.value).then(function(){toast('📋 Copié !')},function(){document.execCommand('copy');toast('📋 Copié !')})}catch(e){document.execCommand('copy');toast('📋 Copié !')}};
 A.imp=function(){sheet('<div class="shh"><h3>⬆️ Restaurer</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><p class="muted">Colle ici le texte de ta sauvegarde.</p><textarea class="tx mt" id="impt" style="min-height:160px;font-size:12px"></textarea><button class="btn mt" data-a="impok">Restaurer</button>')};
-A.impok=function(){try{var x=JSON.parse($('impt').value);if(!x||!x.prof||!Array.isArray(x.nights))throw 0;localStorage.setItem(KEY,JSON.stringify(x));close();toast('⬆️ Sauvegarde restaurée');render()}catch(e){toast('Texte invalide')}};
-A.reset=function(){if(!confirm('Effacer toutes tes nuits, créatures et progrès ?'))return;localStorage.removeItem(KEY);O={s:0,name:'',goal:8,wake:'07:00',issue:'',age:''};render()};
+A.impok=function(){try{var x=JSON.parse($('impt').value);if(!x||!x.prof||!Array.isArray(x.nights))throw 0;MEM=JSON.stringify(x);try{localStorage.setItem(KEY,MEM)}catch(e){}load();oInit();close();toast('⬆️ Sauvegarde restaurée');render()}catch(e){toast('Texte invalide')}};
+A.reset=function(){if(!sure('reset','⚠️ Touche encore une fois pour tout effacer'))return;MEM=null;try{localStorage.removeItem(KEY)}catch(e){}load();oInit();TAB='auj';render()};
 A.close=function(){close()};
 var LESSONS=[['🧠','Comment marche le sommeil','2 forces qui t\'endorment',['Ton sommeil dépend de 2 forces : la <b>pression de sommeil</b>, qui monte toute la journée, et ton <b>horloge interne</b>, qui suit un rythme d\'environ 24 h.','Plus tu restes éveillé longtemps, plus la pression monte. Une longue sieste en fin de journée la fait retomber : l\'endormissement devient plus dur.','Ton horloge se règle surtout avec la <b>lumière</b> : celle du matin l\'avance, les écrans très tard la retardent.'],['Qu\'est-ce qui règle le plus ton horloge interne ?',['La lumière','Le dîner','La couleur des draps'],0,'La lumière, surtout celle du matin, est le signal n°1 de ton horloge.'],'Prendre 10 min de lumière du jour le matin'],
  ['⏰','L\'ancre du lever','Même heure, tous les jours',['Le réglage le plus puissant : te <b>lever à la même heure</b> chaque jour, week-end compris.','Même après une mauvaise nuit, garde ton heure de lever. Le soir suivant, la pression de sommeil t\'aidera à t\'endormir.','On ne peut pas forcer le sommeil en se couchant tôt. Le lever, lui, tu le contrôles.'],['Après une mauvaise nuit, le mieux c\'est…',['Garder mon heure de lever','Faire la grasse matinée','Faire une sieste de 2 h'],0,'Garder ton lever protège ton rythme et rend la nuit suivante meilleure.'],'Me lever à la même heure 7 jours de suite'],
@@ -549,18 +549,134 @@ A.les=function(v){var i=+v,st=lesState(i);if(st.lock){toast('🔒 '+st.msg);retu
 A.lnext=function(){LS.c++;lessonSheet()};
 A.lq=function(v){if(LS.a==null){LS.a=+v;lessonSheet()}};
 A.lfin=function(){var i=LS.i;if(!D.coach.done[i]){D.coach.done[i]=today();D.coach.act=LESSONS[i][5];gainXP(30);gainDust(20);save();toast('🎓 Leçon terminée ! +30 XP · +20 ✨');boom()}close();render()};
-PAGES.coach=function(){if(!D.prof.onb)return onbHTML();var n=Object.keys(D.coach.done).length;
+PAGES.coach=function(){var n=Object.keys(D.coach.done).length;
  var h=say('<b>Ton coach sommeil 🎓</b>'+(n<6?'6 leçons de 2 minutes, une à la fois.':'Tu as tout appris ! Relis les leçons quand tu veux.'),n>=6?'proud':'happy');
  h+='<div class="card"><h2>📚 Ta progression<small>'+n+'/6</small></h2><div class="bar"><u style="width:'+Math.round(n/6*100)+'%"></u></div>'+(D.coach.act?'<p class="muted mt">🎯 Ta mission : <b>'+esc(D.coach.act)+'</b></p>':'')+'</div>';
  h+=LESSONS.map(function(L,i){var st=lesState(i);return '<button class="tile'+(st.lock?' lock':'')+'" data-a="les" data-v="'+i+'" style="--c1:'+LCOL[i]+'"><span class="ti">'+(st.lock?'🔒':L[0])+'</span><span class="tx"><b>'+(i+1)+'. '+L[1]+'</b><small>'+(st.lock?st.msg:L[2])+'</small></span><em>'+(st.done?'✓':st.lock?'…':'+30 XP')+'</em></button>'}).join('');
  h+='<p class="disc">Inspiré de la TCC-I, la thérapie de référence contre l\'insomnie. Ce n\'est pas un traitement médical.</p>';return h};
+
+/* ============ PROTOCOLE 31 JOURS ============ */
+/* [icône, titre, pourquoi, mission, astuce, action de l'outil, valeur, texte du bouton] */
+var WEEKS=[['⏰','Ton rythme','On commence par une heure de lever régulière.','var(--sun)',1,7],['🌙','Tes soirées','On prépare ton corps à dormir.','var(--lilac)',8,14],['🧠','Ta tête et ton lit','On calme les pensées et les réveils.','var(--mint)',15,21],['☀️','Tes journées','Une bonne nuit se prépare le jour.','var(--peach)',22,28],['🏆','Ta méthode','Tu gardes ce qui marche pour toi.','var(--pink)',29,31]];
+function dayD(n){var T=isTeen(),cafe=m2hm(bedM()-480);return [
+['📓','Fais le point','Pour mieux dormir, on regarde d\'abord comment tu dors.','Demain matin, note ta nuit ici.','Une heure approximative suffit.'],
+['⏰','Ton heure de lever','C\'est le réglage le plus fort de ton horloge interne.','Choisis une heure et garde-la 7 jours, week-end compris.','Garde-la même après une mauvaise nuit.','tab','prof','Régler mon heure'],
+['☀️','La lumière du matin','Elle dit à ton corps : la journée commence.','Sors 10 minutes dans l\'heure après ton réveil.','Ça marche aussi quand il y a des nuages.'],
+T?['🥤','Sans boisson énergisante','La caféine reste des heures dans le corps.','Aujourd\'hui, choisis de l\'eau ou une boisson sans caféine.','Le cola et le thé glacé en contiennent souvent.']:['☕','Ton dernier café','La caféine reste des heures dans le corps.','Pas de caféine après '+cafe+'.','Le thé, le cola et les boissons énergisantes comptent aussi.'],
+['🛏️','Ta chambre','Fraîche, sombre et calme : c\'est l\'idéal.','Améliore un seul détail ce soir.','Commence par la lumière : volet, rideau ou masque.'],
+['🕯️','Ton rituel du soir','Les mêmes gestes chaque soir préparent ton cerveau.','Fais au moins 3 étapes de ton rituel.','Tu peux changer les étapes dans les réglages.','rits','','Voir mon rituel'],
+['📊','Bilan de la semaine 1','Regarde la tendance, pas une seule nuit.','Lis ton bilan et choisis une chose à garder.','Lever régulier ? C\'est déjà énorme.','R'],
+['📵','Écrans en veille','Les écrans gardent la tête occupée.','Pose ton téléphone 30 minutes avant le lit.','Charge-le loin de ton lit.'],
+['💡','Lumière douce','Trop de lumière le soir retarde le sommeil.','Baisse les lumières 1 heure avant le lit.','Une petite lampe suffit.'],
+['🫁','Respire lentement','Un souffle long aide le corps à se détendre.','Fais la respiration 4-7-8 ce soir.','Si retenir ton souffle te gêne, souffle juste plus longtemps.','breath','','Respirer avec Lumi'],
+['🍽️','Le bon moment pour dîner','Digérer un gros repas au lit, c\'est moins confortable.','Finis ton dîner 2 à 3 heures avant le lit.','Une petite faim le soir ? Une collation, c\'est très bien.'],
+['🛁','Une douche tiède','Ton corps se refroidit ensuite, et ça aide à dormir.','Prends une douche 1 à 2 heures avant le lit.','Un bain de pieds marche aussi.'],
+['🌧️','Un son ou une histoire','Ça occupe la tête en douceur.','Choisis un son ou une histoire ce soir.','Règle l\'arrêt automatique.','sounds','','Écouter un son'],
+['📊','Bilan de la semaine 2','Tu as 2 semaines derrière toi !','Compare avec la semaine dernière.','Une semaine moyenne, ça arrive à tout le monde.','R'],
+['🛌','Le lit, c\'est pour dormir','Ton cerveau doit associer le lit au sommeil.','Aujourd\'hui : pas de travail, de série ou de scroll au lit.','Installe un coin calme ailleurs, même une chaise.'],
+['⏳','La règle des 20 minutes','Rester au lit éveillé apprend au cerveau à y rester éveillé.','Pas endormi après environ 20 min ? Lève-toi, au calme.','Reviens au lit quand tes yeux se ferment.','nuit','','Que faire la nuit ?'],
+['📝','Vider sa tête','Un souci écrit tourne moins dans la tête.','En début de soirée, écris tes soucis et une petite étape.','Fais-le loin du lit.','vider','','Vider ma tête'],
+['🧘','Le scan du corps','Détendre chaque partie calme tout le reste.','Fais le scan du corps au lit.','Tu t\'endors avant la fin ? Parfait.','scan','','Lancer le scan'],
+['🌗','Réveillé la nuit ?','Se réveiller un peu la nuit, c\'est normal.','Cette nuit, ne regarde pas l\'heure.','Tourne ton réveil contre le mur.','nuit','','Que faire la nuit ?'],
+['💜','Une nuit ratée','Ton corps sait récupérer. Inutile de forcer.','Garde ton heure de lever, quoi qu\'il arrive.','Très fatigué ? Ne conduis pas, repose-toi d\'abord.'],
+['📊','Bilan de la semaine 3','Tu connais maintenant ton sommeil.','Regarde ce qui t\'aide le plus.','Ton journal compare tes habitudes pour toi.','R'],
+['🚶','Bouge un peu','Bouger le jour aide à mieux dormir la nuit.','Marche 20 minutes aujourd\'hui.','Évite juste le sport intense avant le lit.'],
+['😴','La sieste maligne','Trop longue ou trop tard, elle vole ta nuit.','Si tu fais une sieste : 20 min, avant 15 h.','Pas fatigué ? Pas besoin de sieste.'],
+['📅','Le week-end aussi','Un grand décalage rend le lundi plus dur.','Ne décale pas ton lever de plus d\'une heure.','Besoin de dormir plus ? Couche-toi plus tôt.'],
+T?['🎮','Jeux et séries','Un épisode de plus, c\'est du sommeil en moins.','Choisis ton heure de fin avant de commencer.','Mets une alarme « stop ».']:['🍷','Une soirée sans alcool','L\'alcool endort, mais il coupe la nuit en morceaux.','Passe la soirée sans alcool, puis compare ta nuit.','Tu n\'en bois pas ? Journée gagnée d\'avance.'],
+['💭','Note un rêve','Un joli moyen de te réveiller en douceur.','Demain, note un rêve, même un petit bout.','Écris-le avant de prendre ton téléphone.'],
+['🎯','Ton vrai besoin',T?'Entre 13 et 18 ans, il faut 8 à 10 heures.':'Il faut au moins 7 heures à la plupart des adultes.','Ajuste ton objectif si tu te réveilles fatigué.','Change de 15 à 30 minutes à la fois.','tab','prof','Voir mon objectif'],
+['📊','Bilan de la semaine 4','Presque un mois. Regarde le chemin !','Compare ta semaine 1 et ta semaine 4.','Ça ne s\'améliore pas ? Parles-en à un médecin.','R'],
+['🧩','Ton rituel idéal','Le meilleur rituel, c\'est celui que tu fais vraiment.','Garde tes 3 à 5 étapes préférées.','Court et simple, c\'est mieux.','tab','prof','Changer mon rituel'],
+['🔑','Tes 2 habitudes','Deux habitudes tenues valent mieux que dix oubliées.','Choisis les 2 que tu gardes pour la suite.','L\'heure de lever régulière est un très bon choix.'],
+['🏆','Bravo !','31 jours. Tu sais maintenant prendre soin de ton sommeil.','Regarde ton parcours, puis continue à noter tes nuits.','Tu peux relire chaque jour quand tu veux.','tab','jour','Voir mon journal']][n-1]}
+function pg(){D.pg=D.pg||{done:{}};D.pg.done=D.pg.done||{};return D.pg}
+function pgN(){return Object.keys(pg().done).length}
+function pgToday(){var d=pg().done;for(var k in d)if(d[k]===today())return +k;return 0}
+function pgCur(){return pgToday()||Math.min(31,pgN()+1)}
+function weekOf(n){for(var i=0;i<WEEKS.length;i++)if(n<=WEEKS[i][5])return i;return 4}
+function bar(a,b,l){return '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+b+'" aria-valuenow="'+a+'" aria-label="'+(l||'Progression')+'"><u style="width:'+Math.round(Math.min(1,a/b)*100)+'%"></u></div>'}
+function review(){var s=stats(7);if(!s.n)return '<div class="card"><p class="muted">Note quelques nuits et ton bilan s\'affichera ici.</p></div>';
+ return '<div class="card rv"><div><span>😴 Durée moyenne</span><b>'+dur(s.avg)+'</b></div>'+bar(Math.round(s.avg),goalM(),'Durée')+'<div><span>⏰ Régularité</span><b>'+(s.n>=3?s.reg+'/100':'3 nuits min.')+'</b></div>'+bar(s.reg,100,'Régularité')+'<div><span>🛏️ Temps dormi au lit</span><b>'+s.eff+' %</b></div>'+bar(s.eff,100,'Efficacité')+'</div>'}
+A.day=function(v){var n=+v,x=dayD(n),dn=pg().done[n],cur=pgCur();
+ if(!dn&&n!==cur){toast(n===cur+1&&pgToday()?'🌙 Le jour '+n+' s\'ouvre demain':'🔒 Jour '+n+' : '+x[1]);return}
+ var h='<div class="shh"><h3>Jour '+n+'<small> / 31</small></h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div>'+say('<b>'+x[0]+' '+x[1]+'</b>'+x[2],n===31?'proud':'happy');
+ if(x[5]==='R')h+=review();
+ h+='<div class="card mis"><small>🎯 Ta mission</small><b>'+x[3]+'</b></div><p class="tipl">💡 '+x[4]+'</p>';
+ if(x[5]&&x[5]!=='R')h+='<button class="btn s" data-a="'+x[5]+'"'+(x[6]?' data-v="'+x[6]+'"':'')+'>'+x[7]+'</button>';
+ h+=dn?'<p class="tipl" style="text-align:center">✅ Déjà fait</p>':'<button class="btn mt" data-a="dayok" data-v="'+n+'">C\'est noté, je le fais ! · +15 XP</button>';sheet(h)};
+A.dayok=function(v){var n=+v;if(pg().done[n]||pgToday()||n!==pgCur())return;pg().done[n]=today();gainXP(15);gainDust(10);checkQuests();save();close();toast('📅 Jour '+n+' validé · +15 XP · +10 ✨');if(n%7===0||n===31)boom();allDone();render()};
+/* ============ ACCUEIL ============ */
+function ritCount(){var r=D.rit[today()]||{};return (D.ritItems||RITUAL).filter(function(x,i){return r[i]}).length}
+function tasks(){var n=pgCur(),it=(D.ritItems||RITUAL).length,all=pgN()>=31&&!pgToday();
+ var T=[{e:'☀️',t:'Note ta nuit',s:'30 secondes',ok:!!logged(),a:'tab',v:'matin',m:'On commence par ta nuit ?'}];
+ if(!all)T.push({e:dayD(n)[0],t:'Jour '+n+' : '+dayD(n)[1],s:'Une petite action',ok:!!pgToday(),a:'day',v:n,m:'Ta petite action du jour est prête.'});
+ T.push({e:'🕯️',t:'Ton rituel du soir',s:ritCount()+'/'+it+' étapes',ok:!!(D.rit[today()]||{}).done,a:'rits',v:'',m:'Ce soir, on fait ton rituel ensemble.'});return T}
+function allDone(){var k='all'+today();if(D.daily[k]||!tasks().every(function(t){return t.ok}))return;D.daily[k]=1;gainDust(10);save();boom();setTimeout(function(){toast('🎉 Journée complète ! +10 ✨')},700)}
+PAGES.auj=function(){var T=tasks(),ok=T.filter(function(t){return t.ok}).length,nx=T.filter(function(t){return !t.ok})[0],wi=weekOf(pgCur()),W=WEEKS[wi],wd=0;for(var i=W[4];i<=W[5];i++)if(pg().done[i])wd++;
+ var h='<div class="card hero">'+skySVG(60)+lumi(nx?'cap':'proud','xl')+'<h1 class="hi">'+(D.prof.name?'Salut '+esc(D.prof.name)+' !':'Salut !')+'</h1><p class="lead">'+(nx?nx.m:'Tout est fait. Dors bien cette nuit 💜')+'</p><span class="chip">🌙 Au lit vers '+m2hm(bedM())+'</span></div>';
+ h+='<div class="card"><h2>Aujourd\'hui<small>'+ok+'/'+T.length+'</small></h2>'+bar(ok,T.length,'Aujourd\'hui')+'<div class="mt">'+T.map(function(t){return '<button class="chk'+(t.ok?' on':'')+(t===nx?' nx':'')+'" data-a="'+t.a+'" data-v="'+t.v+'"><span class="e">'+t.e+'</span><span class="grow">'+t.t+'<small>'+t.s+'</small></span><i>'+(t.ok?'✓':'›')+'</i></button>'}).join('')+'</div></div>';
+ h+='<button class="tile" data-a="tab" data-v="prog" style="--c1:'+W[3]+'"><span class="ti">'+W[0]+'</span><span class="tx"><small>'+(wi<4?'Semaine '+(wi+1):'Les 3 derniers jours')+'</small><b>'+W[1]+'</b>'+bar(wd,W[5]-W[4]+1,W[1])+'</span></button>';return h};
+/* rituel dans une feuille */
+function ritSheet(){var r=D.rit[today()]||{},it=D.ritItems||RITUAL;sheet('<div class="shh"><h3>🕯️ Ton rituel</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><p class="tipl">Coche au fur et à mesure. Dans l\'ordre que tu veux.</p>'+bar(ritCount(),it.length,'Rituel')+'<div class="mt">'+it.map(function(x,i){return '<button class="chk'+(r[i]?' on':'')+'" data-a="rit" data-v="'+i+'"><span class="e">'+x[0]+'</span><span class="grow">'+esc(x[1])+'</span><i>'+(r[i]?'✓':'')+'</i></button>'}).join('')+'</div>'+(r.done?'<p class="tipl" style="text-align:center">Bonne nuit 💜</p>':''))}
+A.rits=function(){ritSheet()};
+A.rit=function(v){var t=today(),r=D.rit[t]=D.rit[t]||{};r[v]=!r[v];ritReward(r);checkQuests();save();allDone();render();ritSheet()};
+/* ============ PARCOURS ============ */
+PAGES.prog=function(){var c=pgCur(),t=pgToday(),n=pgN(),h=say('<b>Ton protocole en 31 jours</b>Une petite action par jour. Tu rates un jour ? On reprend où tu en étais.','happy');
+ h+='<div class="card"><h2>Ton parcours<small>'+n+'/31</small></h2>'+bar(n,31,'Protocole')+(n<31||t?'<button class="btn mt" data-a="day" data-v="'+c+'">'+(t?'Revoir le jour '+c:'Ouvrir le jour '+c)+' ›</button>':'')+'</div>';
+ h+=WEEKS.map(function(W,i){var s='',d=0;for(var k=W[4];k<=W[5];k++){var x=dayD(k),dn=pg().done[k],cu=k===c&&!dn;if(dn)d++;s+='<button class="nd'+(dn?' ok':cu?' cu':'')+'" data-a="day" data-v="'+k+'" aria-label="Jour '+k+' : '+x[1]+(dn?', fait':cu?', aujourd\'hui':', à venir')+'"><span>'+(dn?'✓':cu?x[0]:k)+'</span></button>'}
+  return '<div class="card" style="background:linear-gradient(130deg,'+W[3]+',var(--card) 75%)"><h2>'+W[0]+' '+(i<4?'Semaine '+(i+1)+' : ':'')+W[1]+'<small>'+d+'/'+(W[5]-W[4]+1)+'</small></h2><p class="muted">'+W[2]+'</p><div class="nds">'+s+'</div></div>'}).join('');return h};
+/* ============ OUTILS ============ */
+var TOOLS=[['Pour t\'endormir',[['breath','🫁','Respirer','1 min 20 avec Lumi'],['sounds','🌧️','Sons doux','Pluie, vagues, vent'],['story','📖','Histoire','Une histoire calme'],['scan','🧘','Scan du corps','Se détendre au lit']]],['Pour ta tête',[['vider','📝','Vider ma tête','Poser ses soucis'],['nuit','🌗','Réveillé la nuit','Quoi faire, pas à pas']]],['Pour ton rythme',[['rits','🕯️','Mon rituel','Tes étapes du soir'],['cycles','🔄','Mes cycles','À quelle heure dormir']]]];
+PAGES.outils=function(){return say('<b>Tes outils</b>Choisis-en un, je t\'explique au fur et à mesure.','happy')+TOOLS.map(function(g){return '<h2 class="gt">'+g[0]+'</h2><div class="tools">'+g[1].map(function(t){return '<button class="tool" data-a="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></button>'}).join('')+'</div>'}).join('')+'<h2 class="gt">Pour comprendre</h2><button class="tile" data-a="tab" data-v="coach"><span class="ti">🎓</span><span class="tx"><b>6 mini-leçons</b><small>2 minutes chacune, avec un quiz</small></span><em>'+Object.keys(D.coach.done).length+'/6</em></button>'};
+A.vider=function(){sheet('<div class="shh"><h3>📝 Vider ma tête</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div>'+say('Écris ce qui tourne. Puis une petite étape pour demain.','happy')+'<label class="lab">Ce qui me tracasse<textarea class="tx" id="vd1" maxlength="600">'+esc((D.vider||{}).a)+'</textarea></label><label class="lab">Ma petite étape demain<textarea class="tx" id="vd2" maxlength="300">'+esc((D.vider||{}).b)+'</textarea></label><button class="btn" data-a="viderok">Je pose tout ça ici</button><p class="disc">Ça reste sur ton appareil. Si un souci devient trop lourd, parles-en à quelqu\'un de confiance.</p>')};
+A.viderok=function(){D.vider={a:$('vd1').value.trim(),b:$('vd2').value.trim(),d:today()};save();close();toast('💜 C\'est posé. On verra demain.')};
+A.nuit=function(){sheet('<div class="shh"><h3>🌗 Réveillé la nuit</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div>'+say('Pas de panique, ça arrive à tout le monde.','calm')+['Ne regarde pas l\'heure.','Respire doucement, souffle longuement.','Toujours éveillé après environ 20 min ? Lève-toi.','Lumière douce, activité calme : lire, écouter un son.','Retourne au lit quand tes yeux se ferment.'].map(function(t,i){return '<div class="chk" style="cursor:default"><i>'+(i+1)+'</i><span class="grow">'+t+'</span></div>'}).join('')+'<button class="btn l mt" data-a="breath">🫁 Respirer maintenant</button>')};
+var SCAN=[['Installe-toi','Allonge-toi. Ferme les yeux si tu veux.'],['Les pieds','Sens tes pieds. Laisse-les devenir lourds.'],['Les jambes','Relâche tes mollets, puis tes cuisses.'],['Le ventre','Ton ventre monte et descend, tout seul.'],['Les mains','Ouvre tes mains. Relâche tes bras.'],['Les épaules','Laisse-les descendre loin des oreilles.'],['Le visage','Desserre la mâchoire. Le front devient lisse.'],['Tout le corps','Tout est lourd et calme. Bonne nuit 💜']];
+A.scan=function(){sheet('<div class="shh"><h3>🧘 Scan du corps</h3><button class="x" data-a="close" aria-label="Fermer">✕</button></div><div class="br">'+lumi('calm','xl')+'<h3 id="sct" style="margin:0;font:700 22px var(--font)">2 minutes 40</h3><p id="scp" style="min-height:3em;margin:0;text-align:center;font:500 17px/1.45 var(--font)">On détend ton corps, des pieds à la tête.</p></div><div id="scb">'+bar(0,8,'Scan')+'</div><button class="btn l mt" id="scg" data-a="scango">Commencer</button>')};
+A.scango=function(){var i=0;$('scg').style.display='none';clearTimeout(BT);(function f(){if(!$('sct'))return;if(i>=SCAN.length)return;$('sct').textContent=SCAN[i][0];$('scp').textContent=SCAN[i][1];i++;$('scb').innerHTML=bar(i,8,'Scan');BT=setTimeout(f,20000)})()};
+/* ============ MOI ============ */
+PAGES.moi=function(){var L=lvlOf(D.xp),I=ISL[islIdx()];function t(v,e,a,b,c){return '<button class="tile" data-a="tab" data-v="'+v+'" style="--c1:'+c+'"><span class="ti">'+e+'</span><span class="tx"><b>'+a+'</b><small>'+b+'</small></span><em>›</em></button>'}
+ return say('<b>'+(D.prof.name?esc(D.prof.name):'Toi')+' · niveau '+L.l+'</b>'+LEVELS[Math.min(LEVELS.length-1,Math.floor((L.l-1)/3))],'happy')+'<div class="card"><h2>⭐ Niveau '+L.l+'<small>'+L.cur+'/'+L.need+' XP</small></h2>'+bar(L.cur,L.need,'Niveau')+'</div>'+t('jour','📓','Mon journal',D.nights.length+' nuit'+(D.nights.length>1?'s':'')+' notée'+(D.nights.length>1?'s':''),'var(--sky)')+t('adv','🗺️','Mon aventure',I[0]+' '+I[1],'var(--peach)')+t('prof','⚙️','Mes réglages','Prénom, horaires, rituel, sauvegarde','var(--lilac)')+'<button class="link" data-a="intro">👋 Revoir l\'intro de Lumi</button>'};
+/* ============ BIENVENUE ============ */
+var O={s:0,re:0,egg:0};function oInit(){var p=D.prof;O={s:0,re:p.ob2?1:0,egg:0,name:p.name||'',age:p.age||'',goal:+p.goal||8,wake:p.wake||'07:00',cur:p.cur==null?'':p.cur,issue:p.issue==null?'':p.issue,hab:(p.hab||[]).slice()}}
+oInit();
+function obOK(){return !!(D.prof.onb&&D.prof.ob2)&&!O.play}
+var OQ=5,ISS=[['😵','J\'ai du mal à m\'endormir','la respiration 4-7-8','breath'],['🌗','Je me réveille la nuit','le guide « Réveillé la nuit »','nuit'],['🥱','Je suis fatigué le matin','la lumière du matin, au jour 3','day'],['🔀','Mes horaires changent','ton heure de lever, au jour 2','day'],['🌱','Je veux juste mieux dormir','ton rituel du soir','rits']];
+var HAB=[['📱','Écran au lit'],['☕','Café ou thé tard'],['🍽️','Dîner tard'],['💭','Je pense trop'],['💼','Je travaille tard'],['✨','Rien de tout ça']];
+function big(m,k,t,p){return '<div class="ob">'+lumi(m,'xxl')+'<p class="kick">'+k+'</p><h1>'+t+'</h1><p class="lead">'+p+'</p>'}
+function onbHTML(){var s=O.s,h='',nx=function(t,dis){return '<button class="btn mt" data-a="onext"'+(dis?' disabled':'')+'>'+(t||'Suivant')+' ›</button>'};
+ if(s>0&&s<11)h='<div class="obt"><button class="x" data-a="oback" aria-label="Retour">‹</button>'+(s<5?bar(s,4,'Présentation'):bar(s-OQ+1,6,'Questions'))+(s<4?'<button class="link" data-a="ojump">Passer</button>':s>=OQ?'<button class="link" data-a="onext">Passer</button>':'<span style="width:40px"></span>')+'</div>';
+ if(s===0)return big('cap','THE Protocol Sleep','Bienvenue !','Moi, c\'est <b>Lumi</b>. Je t\'aide à mieux dormir, un petit pas par jour.')+'<button class="btn" data-a="onext">Comment ça marche ? ›</button><button class="link" data-a="ojump">'+(O.re?'Fermer':'Passer l\'intro')+'</button></div>';
+ if(s===1)return h+big('happy','Chaque jour','3 petits moments','C\'est tout. Quelques minutes par jour.')+'<div class="st3">'+[['☀️','Le matin','Tu notes ta nuit'],['🎯','La journée','Une petite action'],['🕯️','Le soir','Ton rituel calme']].map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div>'+nx()+'</div>';
+ if(s===2)return h+big('wave','Ton protocole','31 jours ensemble','Un conseil et une mission par jour.')+'<div class="wl">'+WEEKS.map(function(w,i){return '<div style="--c:'+w[3]+'"><span>'+w[0]+'</span><b>'+w[1]+'</b><small>'+(i<4?'Semaine '+(i+1):'Jours 29 à 31')+'</small></div>'}).join('')+'</div>'+nx()+'</div>';
+ if(s===3)return h+big(O.egg?'proud':'happy','Le jeu',O.egg?'Un Moutonuage !':'Qui dort dans ce nuage ?',O.egg?'Chaque nuit notée t\'amène une créature et de la poussière ✨ pour voyager d\'île en île.':'Touche le nuage pour voir.')+'<button class="egg'+(O.egg?' op':'')+'" data-a="oegg" aria-label="'+(O.egg?'Moutonuage':'Toucher le nuage')+'">'+(O.egg?'🐑':'☁️')+'</button>'+nx()+'</div>';
+ if(s===4){if(O.re)return h+big('proud','C\'est tout !','À toi de jouer','Tu connais le principe maintenant.')+'<button class="btn" data-a="ojump">Retour à l\'app ›</button></div>';return h+big('wave','On y va ?','Faisons connaissance','6 petites questions pour régler ton protocole. Tu peux tout passer.')+'<button class="btn" data-a="onext">Je suis prêt ›</button><button class="link" data-a="oquick">Plus tard</button></div>'}
+ if(s===5)return h+say('<b>Comment tu t\'appelles ?</b>Ton prénom ou un surnom.','happy')+'<div class="card"><label class="lab">Prénom<input class="inp" id="oname" maxlength="20" autocomplete="given-name" value="'+esc(O.name)+'"></label>'+nx()+'</div>';
+ function op(k,v,e,t){var on=k==='hab'?O.hab.indexOf(v)>=0:O[k]===v;return '<button class="opt ln'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="oset" data-v="'+k+':'+v+'"><span class="em">'+e+'</span>'+t+'</button>'}
+ if(s===6)return h+say('<b>Tu as quel âge ?</b>Le besoin de sommeil change avec l\'âge.','happy')+'<div class="card"><div class="opts">'+op('age','ado','🎒','13 à 17 ans')+op('age','adulte','🧑','18 à 64 ans')+op('age','senior','🌿','65 ans et plus')+'</div>'+nx('',!O.age)+'</div>';
+ if(s===7)return h+say('<b>Tu te lèves à quelle heure ?</b>Je calcule ton heure de coucher à partir de là.','happy')+'<div class="card"><label class="lab">Les jours normaux<input class="tin" type="time" id="owake" value="'+O.wake+'"></label>'+nx()+'</div>';
+ if(s===8)return h+say('<b>Tu dors combien en ce moment ?</b>Environ. Ça me donne ton point de départ.','happy')+'<div class="card"><div class="opts">'+op('cur',5,'😵','Moins de 6 h')+op('cur',6.5,'🥱','6 à 7 h')+op('cur',7.5,'🙂','7 à 8 h')+op('cur',8.5,'😴','Plus de 8 h')+'</div>'+nx('',O.cur==='')+'</div>';
+ if(s===9)return h+say('<b>Qu\'est-ce qui t\'embête le plus ?</b>Je te montrerai le bon outil.','happy')+'<div class="card"><div class="opts">'+ISS.map(function(x,i){return op('issue',i,x[0],x[1])}).join('')+'</div>'+nx('',O.issue==='')+'</div>';
+ if(s===10)return h+say('<b>Et le soir, en général ?</b>Tu peux en choisir plusieurs.','happy')+'<div class="card"><div class="opts o2">'+HAB.map(function(x,i){return op('hab',i,x[0],x[1])}).join('')+'</div>'+nx('Voir mon plan')+'</div>';
+ var b=hm2m(O.wake)-O.goal*60-15,I=O.issue===''?ISS[4]:ISS[O.issue],low=O.cur!==''&&O.cur<=O.goal-1.4;
+ return '<div class="ob">'+lumi('proud','xl')+'<p class="kick">Ton plan est prêt</p><h1>'+(O.name?'À toi, '+esc(O.name)+' !':'À toi de jouer !')+'</h1><div class="card pl"><div><span>🌙</span><p><small>Au lit vers</small><b>'+m2hm(b)+'</b></p></div><div><span>⏰</span><p><small>Debout à</small><b>'+O.wake+'</b></p></div></div><div class="card pl2"><div><span>📅</span><p><small>Semaine 1</small><b>Se lever à heure régulière</b></p></div><div><span>'+I[0]+'</span><p><small>Pour toi</small><b>'+I[2].charAt(0).toUpperCase()+I[2].slice(1)+'</b></p></div></div>'+(low?'<p class="tipl">💡 Vas-y doucement : couche-toi 15 minutes plus tôt tous les 2 ou 3 jours.</p>':'')+'<button class="btn" data-a="ofin">Commencer le jour 1 ›</button><p class="disc">Un compagnon de bien-être, pas un traitement. Tu dors mal depuis des semaines, ou tu ronfles fort et tu es épuisé le jour ? Parles-en à un médecin.</p></div>'}
+function grabO(){var n=$('oname');if(n)O.name=n.value.trim().slice(0,20);var w=$('owake');if(w&&w.value)O.wake=w.value}
+A.onext=function(){grabO();O.s=Math.min(11,O.s+1);render();window.scrollTo(0,0)};
+A.oback=function(){grabO();O.s=Math.max(0,O.s-1);render();window.scrollTo(0,0)};
+A.ojump=function(){if(O.re){O.play=0;render();window.scrollTo(0,0);return}O.s=4;render()};
+A.oegg=function(){if(O.egg)return;O.egg=1;render();boom()};
+A.oset=function(v){grabO();var p=v.split(':'),k=p[0],x=k==='age'?p[1]:+p[1];if(k==='hab'){var i=O.hab.indexOf(x);if(i>=0)O.hab.splice(i,1);else if(x===5)O.hab=[5];else{O.hab=O.hab.filter(function(y){return y!==5});O.hab.push(x)}}else O[k]=x;if(k==='age')O.goal=x==='ado'?9:x==='senior'?7.5:8;render()};
+A.oquick=function(){A.ofin()};
+A.ofin=function(){load();var p=D.prof,nw=!p.onb;D.prof={name:O.name,goal:O.goal,wake:O.wake,cur:O.cur,issue:O.issue,hab:O.hab,age:O.age||'adulte',onb:1,ob2:1,since:p.since||today()};if(nw)gainXP(10);save();O.play=0;TAB='auj';render();window.scrollTo(0,0);toast('🌙 C\'est parti'+(O.name?', '+O.name:'')+' !')};
+A.intro=function(){oInit();O.re=1;O.play=1;render();window.scrollTo(0,0)};
 
 /* ============ utilitaires ============ */
 function sheet(h,noX){var c=$('shc');c.innerHTML=h;$('sh').classList.add('on');c.scrollTop=0;var b=c.querySelector('button');if(b)setTimeout(function(){b.focus()},50)}
 function close(){$('sh').classList.remove('on');clearTimeout(BT)}
 var TT;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(TT);TT=setTimeout(function(){e.classList.remove('on')},2600)}
 function boom(){var cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;inset:0;z-index:70;pointer-events:none';document.body.appendChild(cv);var x=cv.getContext('2d'),P=[];for(var i=0;i<70;i++)P.push({x:innerWidth/2,y:innerHeight*0.4,vx:(Math.random()-.5)*9,vy:Math.random()*-9-3,c:['#FFE08A','#FF9EC7','#B9A6FF','#8FE3C0','#8EC5FF'][i%5],s:4+Math.random()*5,r:Math.random()*6});var t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.28;p.r+=0.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);x.restore()});if(++t<90)requestAnimationFrame(f);else cv.remove()})()}
-function checkBadges(){var nw=[];BADGES.forEach(function(b){if(!D.badges[b[0]]&&b[3]()){D.badges[b[0]]=today();nw.push(b)}});if(nw.length){save();setTimeout(function(){toast('🏅 Nouveau badge : '+nw[0][2])},900)}}
+function checkBadges(){var nw=[];BADGES.forEach(function(b){if(!D.badges[b[0]]&&b[3]()){D.badges[b[0]]=today();nw.push(b)}});if(nw.length){save();setTimeout(function f(){if($('sh').classList.contains('on'))return setTimeout(f,400);toast('🏅 Nouveau badge : '+nw[0][2])},900)}}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');if(A[a]){e.preventDefault();A[a](t.getAttribute('data-v'))}});
 $('sh').addEventListener('click',function(e){if(e.target.id==='sh')close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
@@ -572,6 +688,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   if(!red)requestAnimationFrame(f)})(0)})();
 window.SP={D:function(){load();return D},stats:stats,nightCalc:nightCalc,logNight:function(d,f){load();logNight(d,f);close();render()},insights:insights,islIdx:islIdx,render:render};
 render();
+try{var hot=window.claude&&window.claude.hot;if(hot){hot.snapshot(function(){grabO();grabF();return {O:O,T:TAB,F:F}});hot.ready(function(d){if(d&&d.O){O=d.O;TAB=d.T||'auj';F=d.F||null;render()}})}}catch(e){}
 })();
 </script>
 </body>

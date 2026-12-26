@@ -8734,4 +8734,274 @@ var oT=ACT.tab;ACT.tab=function(){document.documentElement.classList.add('tabin'
 window.V29={MD:MD,TPL:TPL,ideas:function(){return ID},adapt:function(){return AD},adaptDue:adaptDue,media:function(){return MS}};
 try{render()}catch(e){}
 })();
-</script></body></html>
+</script><style>
+/* ===== v30 : intro → onboarding, carte « Nouveau », chapitres ===== */
+/* intro : 4 écrans juste pour le plaisir (le choix passe dans l'onboarding) */
+#wlc.v30 .wsec.s5,#wlc.v30 .wdots i:nth-child(5){display:none}
+#wlc.v30 .wskip{white-space:nowrap}
+#wlc .wnext.cta{width:auto;white-space:nowrap;min-width:0;padding:0 26px;border-radius:30px;font:700 18px var(--font);gap:8px;display:flex;align-items:center;justify-content:center;background:var(--accent,#ff4fa0);color:#fff;animation:obpulse 1.6s ease-in-out infinite}
+#wlc .wnext.cta i{font-style:normal;font-size:22px;line-height:1}
+@keyframes obpulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+
+/* onboarding */
+html.obopen,html.obopen body{overflow:hidden}
+html.obopen #ucel,html.obopen .funpop,html.obopen #toast{display:none!important}
+#onb{position:fixed;inset:0;z-index:9001;background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;animation:obfade .35s ease-out}
+#onb.out{animation:obout .4s ease-in forwards}
+@keyframes obfade{from{opacity:0}}@keyframes obout{to{opacity:0;transform:scale(1.03)}}
+#onb .obtop{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 6px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+#onb .obback{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 3px 0 var(--ol);font:700 24px/1 var(--font);color:var(--ink);padding:0 0 3px}
+#onb .obback.hide{visibility:hidden}
+#onb .obseg{flex:1;display:flex;gap:5px}
+#onb .obseg i{flex:1;height:10px;border-radius:6px;border:2px solid var(--ol);background:var(--trk,#ebe3f5);transition:background .3s}
+#onb .obseg i.ok{background:var(--mint,#8ee6c0)}#onb .obseg i.on{background:var(--accent,#ff4fa0)}
+#onb .obn{font:700 13px var(--font);opacity:.6;min-width:28px;text-align:right}
+#onb .obbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;-webkit-overflow-scrolling:touch}
+#onb .obstep{margin:auto;width:100%;max-width:460px;box-sizing:border-box;padding:6px 20px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative;animation:obin .38s cubic-bezier(.2,.9,.3,1.2)}
+#onb .obstep::before{content:'';position:absolute;z-index:-1;width:420px;height:420px;left:50%;top:70px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--wb,#ffd9ea) 0,transparent 68%);transition:background .4s;pointer-events:none}
+#onb .s2{--wb:#fff0b8}#onb .s4{--wb:#c9f2df}#onb .s5{--wb:#e7deff}#onb .s6{--wb:#ffe1d3}
+@keyframes obin{from{opacity:0;transform:translateX(26px)}}
+#onb .obart{height:clamp(100px,19vh,180px);display:flex;justify-content:center}
+#onb .oblm{display:block;height:100%!important;width:auto!important;aspect-ratio:64/74;animation:obbob 2.6s ease-in-out infinite}
+#onb .oblm svg{width:100%;height:100%;overflow:visible}
+#onb .oblm.pop{animation:obpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes obbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes obpop{0%{transform:scale(.7) rotate(-8deg)}100%{transform:none}}
+#onb .obsay{position:relative;background:var(--card);border:2.5px solid var(--ol);border-radius:18px;box-shadow:0 3px 0 var(--ol);padding:8px 14px;max-width:100%}
+#onb .obsay::before{content:'';position:absolute;left:50%;top:-9px;width:14px;height:14px;background:var(--card);border-left:2.5px solid var(--ol);border-top:2.5px solid var(--ol);transform:translateX(-50%) rotate(45deg)}
+#onb .obsay p{margin:0;font-weight:600;font-size:15px;line-height:1.3}
+#onb h2{margin:4px 0 2px;font-size:clamp(24px,7vw,30px);line-height:1.1;font-weight:700}
+#onb .obcount{display:inline-block;vertical-align:middle;font-size:14px;padding:2px 9px;border-radius:12px;background:var(--sun,#ffd84d);border:2px solid var(--ol)}
+#onb .obsmall{margin:2px 0 0;font-size:13px;opacity:.7;line-height:1.35}
+#onb .obin{width:100%;height:58px;box-sizing:border-box;border-radius:18px;border:3px solid var(--ol);background:var(--card);box-shadow:0 4px 0 var(--ol);padding:0 18px;font:700 22px var(--font);color:var(--ink);text-align:center;outline:none}
+#onb .obin:focus{box-shadow:0 4px 0 var(--ol),0 0 0 4px var(--pink,#ffc2dc)}
+#onb .obopts,#onb .obwin{width:100%;display:flex;flex-direction:column;gap:10px}
+#onb .obopts button,#onb .obwin button,#onb .obworlds button,#onb .obacts button{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 14px;border-radius:18px;border:2.5px solid var(--ol);background:var(--card);box-shadow:0 4px 0 var(--ol);font:700 16px/1.2 var(--font);color:var(--ink);text-align:left;transition:transform .12s,background .2s;position:relative}
+#onb button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+#onb .obopts button span,#onb .obworlds button span,#onb .obacts button span,#onb .obwin button>span:nth-child(2){font-size:24px;flex:0 0 auto}
+#onb .obopts button.on{background:var(--sun,#ffd84d)}
+#onb .obworlds{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#onb .obworlds button{min-height:62px;justify-content:center;flex-direction:column;gap:2px;text-align:center;background:var(--wb)}
+#onb .obworlds button:last-child{grid-column:1/-1;flex-direction:row}
+#onb .obworlds button.on{background:var(--wc);color:#fff;transform:scale(1.03)}
+#onb .obacts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#onb .obacts button{min-height:64px;font-size:14px;padding:8px 10px;gap:7px}
+#onb .obacts button span{font-size:22px}
+#onb .obacts button.on{background:var(--mint,#8ee6c0)}
+#onb .obacts button i,#onb .obwin em{position:absolute;right:-6px;top:-8px;font-style:normal;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--accent,#ff4fa0);color:#fff;border:2px solid var(--ol)}
+#onb .obwin em{width:auto;height:auto;padding:2px 8px;border-radius:10px;position:static;margin-left:auto;flex:0 0 auto;background:var(--sun,#ffd84d);color:var(--ink);animation:obpop .5s}
+#onb .obwin button.on{background:var(--mint,#8ee6c0)}
+#onb .obck{width:28px;height:28px;flex:0 0 28px;border-radius:9px;border:2.5px solid var(--ol);background:#fff;display:grid;place-items:center;font-size:16px}
+#onb .obwin button.on .obck{background:var(--accent,#ff4fa0);color:#fff;animation:obpop .45s}
+#onb .obpact{width:100%;box-sizing:border-box;padding:18px 16px;border-radius:20px;border:3px dashed var(--ol);background:var(--card);box-shadow:0 4px 0 var(--ol);font-size:20px;line-height:1.35;transform:rotate(-1deg)}
+#onb .obpact p{margin:0}
+#onb .obpact.ok{border-style:solid;background:#fffbe6}
+#onb .obsig{margin-top:10px;font:700 26px var(--font);color:var(--accent,#ff4fa0);transform:rotate(-4deg);animation:obpop .5s}
+#onb .obfoot{flex:0 0 auto;width:100%;max-width:460px;margin:0 auto;box-sizing:border-box;padding:8px 20px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:center}
+#onb .obgo{width:100%;height:58px;border-radius:20px;border:3px solid var(--ol);background:var(--accent,#ff4fa0);color:#fff;box-shadow:0 5px 0 var(--ol);font:700 19px var(--font);position:relative;overflow:hidden}
+#onb .obgo:disabled{background:var(--trk,#ebe3f5);color:var(--ink);opacity:.7;box-shadow:0 3px 0 var(--ol)}
+#onb .obskip{background:none;border:0;font:600 14px var(--font);color:var(--ink);opacity:.6;text-decoration:underline;padding:6px;min-height:34px}
+#onb .obhold{background:#7c5cff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#onb .obhold u{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);text-decoration:none}
+#onb .obhold.ing u{width:100%;transition:width 1.1s linear}
+#onb .obhold span{position:relative}
+#onb .obhold.shake{animation:obshake .35s}
+@keyframes obshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (max-height:640px){#onb .obart{height:84px}#onb h2{font-size:22px}#onb .obacts button{min-height:54px;font-size:13px}#onb .obopts button,#onb .obwin button{min-height:48px}#onb .obworlds button{min-height:50px}#onb .obgo{height:52px}#onb .obpact{font-size:17px;padding:12px}#onb .obstep{gap:7px}}
+@media (min-width:700px) and (min-height:800px){#onb .obstep{gap:16px;max-width:500px}#onb .obart{height:240px}#onb h2{font-size:36px}}
+
+/* accueil : carte « Nouveau : essaie-le » */
+.trycard{display:flex;align-items:center;gap:10px;padding:10px 12px!important;background:linear-gradient(100deg,#fff4c2,#ffe1ef)!important;animation:tyin .5s cubic-bezier(.3,1.5,.5,1)}
+.trycard.out{animation:tyout .26s ease-in forwards}
+@keyframes tyin{from{opacity:0;transform:scale(.92)}}@keyframes tyout{to{opacity:0;transform:scale(.9)}}
+.trycard .tyi{font-size:28px;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;background:var(--card);border:2.5px solid var(--ol)}
+.trycard .tyt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.trycard .tyt small{font-weight:700;font-size:12px;color:var(--accent,#ff4fa0)}
+.trycard .tyt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trycard button{flex:0 0 auto;height:42px;padding:0 14px;border-radius:14px;border:2.5px solid var(--ol);background:var(--accent,#ff4fa0);color:#fff;box-shadow:0 3px 0 var(--ol);font:700 15px var(--font)}
+.typulse{animation:typulse 1.2s ease-out 2}
+@keyframes typulse{0%{box-shadow:0 0 0 0 rgba(255,79,160,.6)}100%{box-shadow:0 0 0 16px rgba(255,79,160,0)}}
+html[data-theme=dark] .trycard{background:linear-gradient(100deg,#4a3f1c,#4a2438)!important}
+
+/* chemin : chapitres */
+.pchap{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 2px;padding:7px 10px;border-radius:12px;background:var(--trk,#f3edfb);border:2px solid var(--ol);box-shadow:0 2px 0 var(--ol);font:700 14px var(--font);color:var(--ink);text-align:left}
+.pchap i{font-style:normal;transition:transform .2s;transform:rotate(90deg)}.pchap.fold i{transform:none}
+#sheetin .pci.pcfold{display:none!important}
+.pchap:first-child{margin-top:0}
+.pchap span{font-size:18px}.pchap b{flex:1}.pchap em{font-style:normal;font-weight:700;font-size:13px}
+.pchap.ok{background:var(--mint,#c9f2df)}
+@media (prefers-reduced-motion:reduce){#onb *,#onb,.trycard,#wlc .wnext.cta{animation:none!important;transition:none!important}}
+/* fenêtre ouverte : rien ne passe par-dessus ni à côté (instantané, sans attendre le minuteur) */
+html:has(#sheet.on) #ucel{display:none!important}
+html:has(#sheet.on .pcel) #trycard{visibility:hidden}
+
+</style>
+<script>
+(function(){
+/* ===== New Test0 v30 : intro rigolote (sans question) → onboarding « On fait connaissance » (prénom, âge, monde, 3 actions, pacte, 1re victoire)
+   + chemin recalé par 3000 joueurs simulés (2 déblocages le 1er jour, routine dès le 3e jour), 2 nouvelles étapes (Boîte à idées, Top 10),
+   carte « Nouveau : essaie-le », chapitres du chemin, prénom sur l'accueil. Inspiré de Finch (quêtes qui présentent chaque fonction)
+   et Fabulous (pacte signé, 1re victoire tout de suite). ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function lm(m,id){try{return '<span class="lm oblm" aria-hidden="true">'+lumiSVG(m,id||('ob'+Math.random().toString(36).slice(2,7)))+'</span>'}catch(e){return ''}}
+function gear(w,id){try{return '<span class="lm oblm" aria-hidden="true">'+gearSVG(w,id)+'</span>'}catch(e){return lm('happy',id)}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---------------- 1. chemin : nouvel ordre, 2 nouvelles étapes, seuils recalés ---------------- */
+var U=PROG.U;
+function U_(id){return U.filter(function(u){return u[0]===id})[0]}
+if(!U_('n1'))U.push(['n1',0,'💡','tab',['ideas'],['Boîte à idées','Idea box'],['Note tes idées, pour ta vie ou pour l\'app.','Write down ideas, for your life or for the app.'],['Une idée devient une to-do en 1 touche.','An idea becomes a to-do in 1 tap.']]);
+if(!U_('n2'))U.push(['n2',0,'🎧','tab',['mdall'],['Top 10 à écouter','Top 10 to listen to'],['Les meilleurs podcasts et vidéos santé du moment.','The best health podcasts and videos right now.'],['Écoute un épisode en marchant.','Listen to an episode while walking.']]);
+/* ordre : les bases → s'organiser (routine tôt, c'est le cœur) → aller plus loin → maîtriser */
+var ORDER=['u1','u2','u3','u8','u6','u4','u5','n1','u7','u9','n2','u10','u11','u12','u13','u14','u15','u16','u17','u18','u19','u20','u21','u22','u23'];
+var TH30=[10,30,100,160,200,240,270,300,330,390,430,500,570,640,720,820,930,1050,1180,1320,1470,1630,1810,2000,2300];
+var CHAP=[[0,['Les bases','The basics','Az alapok'],'🌱'],[5,['T\'organiser','Get organised','Szervezés'],'🗂️'],[11,['Aller plus loin','Go further','Tovább'],'🚀'],[18,['Maîtriser','Master it','Mesterfok'],'👑']];
+(function(){var nu=ORDER.map(U_).filter(Boolean);U.forEach(function(u){if(nu.indexOf(u)<0)nu.push(u)});U.splice.apply(U,[0,U.length].concat(nu));
+ /* ce qui est déjà débloqué le reste (on ne reprend jamais rien) */
+ var seen=(PROG.state().seen||[]),x=S.xp|0;
+ U.forEach(function(u,i){var t=TH30[i]||u[1];if(seen.indexOf(u[0])>=0&&x<t)t=Math.max(0,x);u[1]=t});
+ /* garde l'ordre croissant pour « prochain déblocage » */
+ var hi=0;U.forEach(function(u){if(seen.indexOf(u[0])<0){if(u[1]<hi)u[1]=hi;hi=u[1]}})})();
+/* mode test : en sortant, on revient au vrai parcours */
+var oPt=ACT.ptest;ACT.ptest=function(){var r=oPt.apply(this,arguments);var P=PROG.state();if(!P.test){var x=S.xp|0;P.seen=U.filter(function(u){return x>=TH30[U.indexOf(u)]}).map(function(u){return u[0]});U.forEach(function(u,i){u[1]=TH30[i]||u[1]});ls('protocol_prog_v1',P);render()}return r};
+
+/* nouvelles étapes : Boîte à idées et Top 10 se débloquent comme le reste */
+function lockedId(id){return !PROG.ok(id)}
+['ideas'].forEach(function(a){var o=ACT[a];if(o)ACT[a]=function(){if(lockedId('n1')){ACT.plock('n1');return}mark('n1');return o.apply(this,arguments)}});
+['mdall','mdopen'].forEach(function(a){var o=ACT[a];if(o)ACT[a]=function(){if(lockedId('n2')){ACT.plock('n2');return}mark('n2');return o.apply(this,arguments)}});
+var oGo=ACT.pggo;ACT.pggo=function(v){if(v==='ideas'||v==='mdall'){try{shClose()}catch(e){}setTimeout(function(){ACT[v]()},60);return}return oGo.apply(this,arguments)};
+var oAs=ACT.aset;if(oAs)ACT.aset=function(){var r=oAs.apply(this,arguments);try{var b=document.querySelector('#sheetin .wset [data-a="ideas"]');if(b&&lockedId('n1')&&b.textContent.indexOf('🔒')<0){b.classList.add('lk');b.insertAdjacentText('afterbegin','🔒 ')}}catch(e){}return r};
+
+/* ---------------- 2. « Nouveau : essaie-le » (comme les quêtes de Finch) ---------------- */
+var TK='protocol_try_v1',T=ls(TK);
+if(!T||!T.t){T={t:(PROG.state().seen||[]).slice()};ls(TK,T)}
+function mark(id){if(!id||T.t.indexOf(id)>=0)return;T.t.push(id);ls(TK,T);var c=document.getElementById('trycard');if(c&&c.getAttribute('data-v')===id){c.classList.add('out');setTimeout(function(){try{if(S.tab==='dashb'&&!S.sub)render()}catch(e){}},260)}}
+function canTry(u){return u&&u[0]!=='u23'&&!(u[0]==='u21'&&!(window.AGEAPI&&AGEAPI.get()==='adult'))}
+var AT={};
+function toTry(){var P=PROG.state();if(!P.onb||P.test)return null;var s=(P.seen||[]).slice().reverse(),now=Date.now();for(var i=0;i<s.length;i++){var u=U_(s[i]);if(u&&PROG.ok(u[0])&&canTry(u)&&T.t.indexOf(u[0])<0){/* juste débloqué : on laisse d'abord la fête */if(!AT[u[0]]){AT[u[0]]=now;setTimeout(function(){try{placeTry()}catch(e){}},1700)}return now-AT[u[0]]>1500?u:null}}return null}
+function tryCard(){var u=toTry();if(!u)return '';
+ return '<div class="card trycard" id="trycard" data-v="'+u[0]+'"><span class="tyi">'+u[2]+'</span><span class="tyt"><small>✨ '+L('Nouveau','New','Új')+'</small><b>'+esc(L(u[5][0],u[5][1]))+'</b></span><button type="button" data-a="trygo" data-v="'+u[0]+'">'+L('Essayer','Try it','Kipróbálom')+' ›</button></div>'}
+ACT.trygo=function(id){var u=U_(id);if(!u)return;mark(id);var t=u[3],k=u[4][0];
+ if(t==='tile'){ACT.pgadd(id);setTimeout(function(){var e=document.querySelector('#main [data-ly="'+k+'"]');if(e){e.classList.remove('typulse');void e.offsetWidth;e.classList.add('typulse')}},420);return}
+ if(t==='tab'){if(k==='ideas'||k==='mdall')ACT[k]();else ACT.tab(k);return}
+ if(t==='tool'){S.sub=null;ACT.tab('tools');ACT.sub('tbx2');setTimeout(function(){try{ACT.tbopen(k)}catch(e){}},80);return}
+ if(id==='u5'){ACT.d4org();return}
+ if(id==='u17'){ACT.lcgo(10);return}
+ render()};
+/* on coche aussi la découverte quand la personne y va toute seule */
+var oTab=ACT.tab;ACT.tab=function(t){var r=oTab.apply(this,arguments);U.forEach(function(u){if(u[3]==='tab'&&u[4][0]===t&&PROG.ok(u[0]))mark(u[0])});return r};
+var oTbo=ACT.tbopen;if(oTbo)ACT.tbopen=function(k){var r=oTbo.apply(this,arguments);U.forEach(function(u){if(u[3]==='tool'&&u[4].indexOf(k)>=0&&PROG.ok(u[0]))mark(u[0])});return r};
+var oOrg=ACT.d4org;ACT.d4org=function(){var r=oOrg.apply(this,arguments);if(PROG.ok('u5'))mark('u5');return r};
+var oLg=ACT.lcgo;if(oLg)ACT.lcgo=function(m){var r=oLg.apply(this,arguments);if(+m===10&&PROG.ok('u17'))mark('u17');return r};
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#main [data-ly]');if(!t)return;var k=t.getAttribute('data-ly');U.forEach(function(u){if(u[3]==='tile'&&u[4].indexOf(k)>=0&&PROG.ok(u[0]))mark(u[0])})},true);
+
+/* ---------------- 3. accueil : prénom + carte « Nouveau » ---------------- */
+function name(){try{return ((PROTO.PROF&&PROTO.PROF.pseudo)||'').trim()}catch(e){return ''}}
+function placeTry(){var old=document.getElementById('trycard');if(S.tab!=='dashb'||S.sub){return}var sh=document.getElementById('sheet');var busy=sh&&sh.classList.contains('on');var u=busy?null:toTry();
+ if(old&&(!u||old.getAttribute('data-v')!==u[0])){old.remove();old=null}if(!u||old)return;var pn=document.getElementById('pnext');if(!pn)return;pn.insertAdjacentHTML('afterend',tryCard())}
+var oShc=window.shClose;if(oShc)window.shClose=function(){var r=oShc.apply(this,arguments);setTimeout(function(){try{placeTry()}catch(e){}},300);return r};
+function greet(){var n=name();if(!n||S.tab!=='dashb'||S.sub)return;var v=document.querySelector('#main .view');if(!v)return;
+ var w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,null),x,c=0,re=/^\s*(Bienvenue ?!|Welcome!|Üdv!)/;
+ while((x=w.nextNode())&&c++<400){if(re.test(x.nodeValue)){x.nodeValue=x.nodeValue.replace(re,L('Salut ','Hi ','Szia ')+n+(S.lang==='fr'?' !':'!'));break}}}
+function gate(){if(lockedId('n2')){var m=document.getElementById('mdbox');if(m)m.remove()}if(lockedId('n1')){var i=document.getElementById('idlink');if(i)i.remove()}}
+var oR=render;render=function(){var r=oR.apply(this,arguments);try{gate();greet();placeTry()}catch(e){}return r};
+new MutationObserver(function(){var m=document.getElementById('mdbox'),i=document.getElementById('idlink');if((m&&lockedId('n2'))||(i&&lockedId('n1')))gate()}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+
+/* ---------------- 4. chemin en 4 chapitres ---------------- */
+var oCh=ACT.pchemin;ACT.pchemin=function(){var r=oCh.apply(this,arguments);try{var it=document.querySelectorAll('#sheetin .pch > .pci');
+ CHAP.forEach(function(c,k){var a=c[0],b=(CHAP[k+1]||[U.length])[0],e=it[a];if(!e||e.previousElementSibling&&e.previousElementSibling.classList.contains('pchap'))return;
+  var n=U.slice(a,b).filter(function(u){return PROG.ok(u[0])}).length,tot=b-a;
+  var nx=PROG.next(),ni=nx?U.indexOf(nx):U.length-1,cur=ni>=a&&ni<b,fold=!cur;
+  e.insertAdjacentHTML('beforebegin','<button type="button" class="pchap'+(n>=tot?' ok':'')+(fold?' fold':'')+'" data-k="'+k+'" aria-expanded="'+!fold+'"><span>'+c[2]+'</span><b>'+L('Chapitre ','Chapter ','Fejezet ')+(k+1)+' · '+L(c[1][0],c[1][1],c[1][2])+'</b><em>'+(n>=tot?'✓':n+'/'+tot)+'</em><i>›</i></button>');
+  for(var q=a;q<b;q++)if(it[q])it[q].classList.toggle('pcfold',fold)});
+ [].forEach.call(document.querySelectorAll('#sheetin .pchap'),function(h){h.addEventListener('click',function(){var k=+h.getAttribute('data-k'),a=CHAP[k][0],b=(CHAP[k+1]||[U.length])[0],f=!h.classList.contains('fold');h.classList.toggle('fold',f);h.setAttribute('aria-expanded',!f);var it2=document.querySelectorAll('#sheetin .pch > .pci');for(var q=a;q<b;q++)if(it2[q])it2[q].classList.toggle('pcfold',f)})})}catch(e){}return r};
+
+/* ---------------- 5. intro : juste pour le plaisir, puis on fait connaissance ---------------- */
+var WD=[['perf','⚡','#3a7bff','#d9ecff',['Performance','Performance','Teljesítmény'],['Bouger, avoir de l\'énergie','Move, have energy','Mozgás, energia']],
+ ['sleep','🌙','#6b7cff','#e7deff',['Sommeil','Sleep','Alvás'],['Mieux dormir, récupérer','Sleep better, recover','Jobb alvás']],
+ ['food','🍎','#ff5c6c','#ffe1d3',['Nutrition','Nutrition','Táplálkozás'],['Mieux manger, sans régime','Eat better, no diet','Jobb étkezés']],
+ ['mind','🧘','#8458e0','#efe8ff',['Mental','Mind','Mentális'],['Moins de stress','Less stress','Kevesebb stressz']],
+ ['rout','⏰','#e0a400','#fff0b8',['Routine','Routine','Rutin'],['Des journées organisées','Organised days','Szervezett napok']]];
+var CAT={move:'perf',sleep:'sleep',food:'food',mind:'mind',rout:'rout'};
+function A(){return (window.WELC&&WELC.A)||[]}
+function replay(){try{return !!WELC.state().replay}catch(e){return false}}
+function wcur(){var sc=document.getElementById('wsc');return sc?Math.round(sc.scrollTop/Math.max(1,sc.clientHeight)):0}
+var oWn=ACT.wlnext;ACT.wlnext=function(){if(!replay()&&wcur()>=3){startOnb();return}return oWn.apply(this,arguments)};
+var oWg=ACT.wlgo;ACT.wlgo=function(v){if(!replay()&&+v>=4){startOnb();return}return oWg.apply(this,arguments)};
+function wdeco(){var el=document.getElementById('wlc');if(!el||el._v30)return;el._v30=1;if(!replay())el.classList.add('v30');
+ var sc=document.getElementById('wsc');if(!sc)return;var f=function(){var nx=document.getElementById('wnext');if(!nx||replay())return;var cta=wcur()>=3;if(cta!==nx.classList.contains('cta')){nx.classList.toggle('cta',cta);nx.innerHTML=cta?L('On fait connaissance','Let\'s meet','Ismerkedjünk')+' <i>›</i>':'↓'}};sc.addEventListener('scroll',f,{passive:true});f()}
+new MutationObserver(function(){if(document.getElementById('wlc'))wdeco()}).observe(document.body,{childList:true});
+
+/* ---------------- 6. onboarding « On fait connaissance » ---------------- */
+var OK='protocol_onb_v1',O=ls(OK)||{};
+function osv(){ls(OK,O)}
+var STEPS=6,HOLD=null;
+function startOnb(){var w=document.getElementById('wlc');if(w){w.classList.add('out');setTimeout(function(){w.remove()},420)}document.documentElement.classList.remove('wlcopen');
+ O.st=Math.max(1,O.st||1);O.go=1;osv();openOnb()}
+function openOnb(){var el=document.getElementById('onb');if(!el){el=document.createElement('div');el.id='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',L('On fait connaissance','Let\'s meet','Ismerkedjünk'));document.body.appendChild(el)}
+ document.documentElement.classList.add('obopen');draw()}
+function wsel(){return WD.filter(function(w){return w[0]===O.w})[0]}
+function defSel(){var a=A(),w=O.w||'perf',inW=[],out=[];a.forEach(function(x,i){(CAT[x[3]]===w?inW:out).push(i)});return inW.slice(0,2).concat(out.filter(function(i){return [0,1,2].indexOf(i)>=0}).slice(0,1)).concat(out).slice(0,3)}
+function list6(){var a=A(),w=O.w||'perf',inW=[],out=[];a.forEach(function(x,i){(CAT[x[3]]===w?inW:out).push(i)});var l=inW.concat(out);(O.sel||[]).forEach(function(i){if(l.slice(0,6).indexOf(i)<0)l.splice(5,0,i)});return l.slice(0,6)}
+function bar(){var h='<div class="obtop"><button type="button" class="obback'+(O.st>1&&O.st<6?'':' hide')+'" data-a="obback" aria-label="'+L('Retour','Back','Vissza')+'">‹</button><div class="obseg">';for(var i=1;i<=STEPS;i++)h+='<i class="'+(i<O.st?'ok':i===O.st?'on':'')+'"></i>';return h+'</div><span class="obn">'+O.st+'/'+STEPS+'</span></div>'}
+function say(t){return '<div class="obsay"><p>'+t+'</p></div>'}
+function draw(){var el=document.getElementById('onb');if(!el)return;var a=A(),n=esc(O.name||''),h='',art='happy',foot='';
+ if(O.st===1){art='happy';h=say(L('Coucou ! Moi c\'est Lumi 👋','Hi! I\'m Lumi 👋','Szia! Lumi vagyok 👋'))+'<h2>'+L('Comment je t\'appelle ?','What should I call you?','Hogy szólítsalak?')+'</h2><input id="obname" class="obin" maxlength="18" autocomplete="given-name" enterkeyhint="next" placeholder="'+L('Ton prénom','Your first name','Keresztneved')+'" value="'+n+'">';
+  foot='<button type="button" class="obgo" data-a="obnext"'+(O.name?'':' disabled')+'>'+L('Suivant','Next','Tovább')+'</button><button type="button" class="obskip" data-a="obnoname">'+L('Passer','Skip','Kihagyom')+'</button>'}
+ else if(O.st===2){art='celebrating';h=say((n?L('Enchantée, ','Nice to meet you, ','Örvendek, ')+'<b>'+n+'</b> 💛':L('Enchantée 💛','Nice to meet you 💛','Örvendek 💛')))+'<h2>'+L('Tu as quel âge ?','How old are you?','Hány éves vagy?')+'</h2><div class="obopts">'+
+  [['adult','🧑',L('18 ans ou plus','18 or over','18 vagy több')],['teen','🧒',L('Moins de 18 ans','Under 18','18 alatt')],['na','🤐',L('Je préfère ne pas dire','I\'d rather not say','Inkább nem mondom')]].map(function(o){return '<button type="button" class="'+(O.age===o[0]?'on':'')+'" data-a="obage" data-v="'+o[0]+'"><span>'+o[1]+'</span>'+o[2]+'</button>'}).join('')+'</div><p class="obsmall">'+L('Ça adapte l\'app à ton âge. Ça reste sur ton téléphone.','It adapts the app to your age. It stays on your phone.','Ez a korodhoz igazítja az appot. A telefonodon marad.')+'</p>'}
+ else if(O.st===3){var ws=wsel();h=say(ws?L(ws[5][0],ws[5][1],ws[5][2])+' '+ws[1]:L('Choisis, je m\'équipe !','Pick one, I\'ll gear up!','Válassz, felszerelkezem!'))+'<h2>'+L('Tu commences par quoi ?','Where do you start?','Mivel kezdesz?')+'</h2><div class="obworlds">'+
+  WD.map(function(w){return '<button type="button" class="'+(O.w===w[0]?'on':'')+'" style="--wc:'+w[2]+';--wb:'+w[3]+'" data-a="obw" data-v="'+w[0]+'"><span>'+w[1]+'</span>'+L(w[4][0],w[4][1],w[4][2])+'</button>'}).join('')+'</div>';
+  foot='<button type="button" class="obgo" data-a="obnext"'+(O.w?'':' disabled')+'>'+L('Suivant','Next','Tovább')+'</button>'}
+ else if(O.st===4){if(!O.sel)O.sel=defSel();var k=O.sel.length;h=say(L('Petites, faciles, chaque jour.','Small, easy, every day.','Kicsi, könnyű, minden nap.'))+'<h2>'+L('Tes 3 actions','Your 3 actions','A 3 lépésed')+' <span class="obcount">'+k+'/3</span></h2><div class="obacts">'+
+  list6().map(function(i){var x=a[i];if(!x)return '';var on=O.sel.indexOf(i)>=0;return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-a="obp" data-v="'+i+'"><span>'+x[0]+'</span>'+esc(L(x[1],x[2]))+(on?'<i>✓</i>':'')+'</button>'}).join('')+'</div><p class="obsmall">'+L('Tu pourras les changer.','You can change them.','Később módosíthatod.')+'</p>';
+  foot='<button type="button" class="obgo" data-a="obnext"'+(k===3?'':' disabled')+'>'+(k===3?L('Valider','Confirm','Rendben'):L('Encore ','Pick ','Még ')+(3-k))+'</button>'}
+ else if(O.st===5){art=O.pact?'celebrating':'encouraging';h=say(O.pact?L('Signé ! On est une équipe 🎉','Signed! We\'re a team 🎉','Aláírva! Csapat vagyunk 🎉'):L('Un petit pacte entre nous ?','A little pact between us?','Egy kis egyezség?'))+'<div class="obpact'+(O.pact?' ok':'')+'"><p>'+L('Moi, ','I, ','Én, ')+'<b>'+(n||L('moi','me','én'))+'</b>,<br>'+L('je fais 3 petits pas par jour.','do 3 small steps a day.','napi 3 kis lépést teszek.')+'</p><p class="obsmall">'+L('Un jour raté ? Je reprends demain. Zéro pression.','Missed a day? I start again tomorrow. Zero pressure.','Kimaradt egy nap? Holnap folytatom.')+'</p>'+(O.pact?'<div class="obsig">✍️ '+(n||'✓')+'</div>':'')+'</div>';
+  foot=O.pact?'<button type="button" class="obgo" data-a="obnext">'+L('Suivant','Next','Tovább')+'</button>':'<button type="button" class="obgo obhold" id="obhold" data-a="obholdkey"><u></u><span>'+L('Maintiens pour signer','Hold to sign','Tartsd az aláíráshoz')+' ✍️</span></button>'}
+ else if(O.st===6){var P=PROG.state(),dn=(P.done[td()]||[]),acts=(P.acts||[]),got=dn.length>0;art=got?'celebrating':'happy';
+  h=say(got?L('Bravo ! Ta 1re victoire 🎉','Well done! Your 1st win 🎉','Szuper! Az első győzelmed 🎉'):L('Une maintenant ? Ça fait du bien.','One now? It feels good.','Egyet most? Jólesik.'))+'<h2>'+(got?L('C\'est parti !','Let\'s go!','Indulás!'):L('Ta 1re victoire','Your 1st win','Első győzelem'))+'</h2><div class="obwin">'+
+  acts.map(function(x,i){var on=dn.indexOf(i)>=0;return '<button type="button" class="'+(on?'on':'')+'" data-a="obwin" data-v="'+i+'"><span class="obck">'+(on?'✓':'')+'</span><span>'+x[0]+'</span>'+esc(x[1])+(on&&O.gx&&O.gx[i]?'<em>+'+O.gx[i]+' XP</em>':'')+'</button>'}).join('')+'</div><p class="obsmall">'+(got?L('Ta 1re surprise t\'attend sur l\'accueil 🔓','Your 1st surprise is waiting at home 🔓','Az első meglepetés vár 🔓'):L('Déjà fait aujourd\'hui ? Coche-la.','Already done today? Tick it.','Ma már megvolt? Pipáld ki.'))+'</p>';
+  foot='<button type="button" class="obgo" data-a="obend">'+(got?L('Découvrir mon accueil','See my home','Kezdőlap')+' 🚀':L('Plus tard','Later','Később'))+'</button>'}
+ var lumiH=O.st===3&&O.w?gear(O.w,'obg'+O.w):lm(art,'obl'+O.st+art);
+ el.innerHTML=bar()+'<div class="obbody"><div class="obstep s'+O.st+'" style="'+(O.st===3&&wsel()?'--wb:'+wsel()[3]:'')+'"><div class="obart">'+lumiH+'</div>'+h+'</div></div><div class="obfoot">'+foot+'</div>';
+ var inp=document.getElementById('obname');if(inp){inp.addEventListener('input',function(){O.name=inp.value.replace(/[<>]/g,'').trim().slice(0,18);osv();var b=document.querySelector('#onb [data-a=obnext]');if(b)b.disabled=!O.name});inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&O.name)ACT.obnext()});if(!O._f){O._f=1;setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},350)}}
+ var hb=document.getElementById('obhold');if(hb)holdBind(hb)}
+function go(s){O.st=Math.max(1,Math.min(STEPS,s));osv();draw()}
+ACT.obnext=function(){if(O.st===1&&!O.name)return;if(O.st===3&&!O.w)return;if(O.st===4){if(!O.sel||O.sel.length!==3)return;commitActs()}if(O.st===1)saveName();go(O.st+1)};
+ACT.obback=function(){if(O.st>1&&O.st<6)go(O.st-1)};
+ACT.obnoname=function(){O.name='';osv();go(2)};
+ACT.obage=function(v){O.age=v;osv();try{var cur=AGEAPI.get();if(!(cur==='teen'&&v==='adult'))AGEAPI.set(v)}catch(e){}vib(15);draw();setTimeout(function(){if(O.st===2)go(3)},380)};
+ACT.obw=function(v){var ch=O.w!==v;O.w=v;if(ch)O.sel=null;osv();vib(15);draw();var g=document.querySelector('#onb .oblm');if(g){g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}};
+ACT.obp=function(v){var i=+v;O.sel=O.sel||[];var k=O.sel.indexOf(i);if(k>=0)O.sel.splice(k,1);else if(O.sel.length<3)O.sel.push(i);else{try{toast(L('3 actions maximum','3 actions max','Max 3'))}catch(e){}return}osv();vib(10);draw()};
+ACT.obsign=function(){if(O.pact)return;O.pact=Date.now();osv();vib([20,40,30]);try{window.confetti&&window.confetti()}catch(e){}draw()};
+ACT.obholdkey=function(){/* clavier / lecteur d'écran : signer d'un coup */if(!HOLD)ACT.obsign()};
+function holdBind(b){var t=null,st=0;function down(e){if(O.pact)return;e.preventDefault();st=Date.now();b.classList.add('ing');HOLD=1;t=setTimeout(function(){b.classList.remove('ing');ACT.obsign();setTimeout(function(){HOLD=null},300)},1100)}
+ function up(){if(t&&Date.now()-st<1100){clearTimeout(t);t=null;b.classList.remove('ing');b.classList.add('shake');setTimeout(function(){b.classList.remove('shake')},400);setTimeout(function(){HOLD=null},50)}}
+ b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);b.addEventListener('contextmenu',function(e){e.preventDefault()})}
+ACT.obwin=function(v){var i=+v,P=PROG.state(),dn=P.done[td()]||[];if(dn.indexOf(i)>=0)return;var x0=S.xp|0;ACT.pact(String(i));O.gx=O.gx||{};O.gx[i]=Math.max(0,(S.xp|0)-x0);osv();vib([15,30,15]);try{window.confetti&&window.confetti()}catch(e){}draw()};
+function saveName(){try{var PR=PROTO.PROF;if(PR&&O.name){PR.pseudo=O.name;localStorage.setItem('protocol_prof_v1',JSON.stringify(PR))}}catch(e){}}
+function commitActs(){var a=A(),P=PROG.state();P.acts=O.sel.map(function(i){var x=a[i];return [x[0],L(x[1],x[2])]});ls('protocol_prog_v1',P);var D2=PROTO.DASH2;if(D2){D2.rings=['a1','a2','a3'];ls('protocol_dash2_v1',D2)}}
+ACT.obend=function(){var P=PROG.state();if(!P.acts||P.acts.length!==3){O.sel=O.sel&&O.sel.length===3?O.sel:defSel();commitActs();P=PROG.state()}
+ P.onb=true;ls('protocol_prog_v1',P);
+ var I=ls('protocol_intro_v1')||{};I.seen=true;ls('protocol_intro_v1',I);
+ try{var D=PROTO.DASH;if(D&&!D.wel){D.wel=true;D.ws=0;PROTO.DASHX&&PROTO.DASHX.save&&PROTO.DASHX.save()}}catch(e){}
+ var W=ls('protocol_welc_v1')||{};W.done=Date.now();ls('protocol_welc_v1',W);
+ O.done=Date.now();O.go=0;osv();
+ var el=document.getElementById('onb');if(el){el.classList.add('out');setTimeout(function(){el.remove()},420)}
+ var wl=document.getElementById('wlc');if(wl)wl.remove();document.documentElement.classList.remove('wlcopen');
+ document.documentElement.classList.remove('obopen');document.documentElement.classList.add('wlcdone');
+ S.sub=null;ACT.tab('dashb');render();
+ if(!(P.done[td()]||[]).length)setTimeout(function(){try{toast('🚀 '+L('Coche ta 1re action pour débloquer la suite !','Tick your 1st action to unlock what\'s next!','Pipáld ki az első lépést!'))}catch(e){}},600)};
+/* rechargement au milieu : on reprend là où on était */
+function resume(){var P=PROG.state();if(P.onb||!O.go||O.done)return;var w=document.getElementById('wlc');if(w&&!replay()){w.remove();document.documentElement.classList.remove('wlcopen')}if(!document.getElementById('onb'))openOnb()}
+setTimeout(resume,250);
+[0,200,700].forEach(function(t){setTimeout(function(){try{gate();greet();placeTry()}catch(e){}},t)});
+window.ONB={state:function(){return O},open:startOnb,WD:WD,TH:TH30,ORDER:ORDER,toTry:toTry,tried:function(){return T.t}};
+})();
+
+</script>
+</body></html>

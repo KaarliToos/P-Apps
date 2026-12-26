@@ -9004,4 +9004,169 @@ window.ONB={state:function(){return O},open:startOnb,WD:WD,TH:TH30,ORDER:ORDER,t
 })();
 
 </script>
+<style>
+/* ===== v31 : to-do à pièces ===== */
+#d2_todo .dh{display:flex;align-items:center;gap:8px}
+#d2_todo .dh b{flex:1}
+#d2_todo .tcoin{flex:0 0 auto;height:30px;padding:0 10px;border-radius:15px;border:2px solid var(--ol);background:var(--sun,#ffd84d);box-shadow:0 2px 0 var(--ol);font:700 14px var(--font);color:#19163d}
+#d2_todo .tvic{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 4px;padding:7px 10px;border-radius:14px;border:2px dashed var(--ol);background:#fff8de;font:700 13px var(--font);color:var(--ink);text-align:left}
+#d2_todo .tvic.ok{border-style:solid;background:var(--mint,#c9f2df)}
+#d2_todo .tvb{font-size:20px}
+#d2_todo .tvd{display:flex;gap:4px}
+#d2_todo .tvd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ol);background:#fff;transition:background .3s}
+#d2_todo .tvd i.on{background:var(--accent,#ff4fa0);animation:tpop .4s cubic-bezier(.3,1.6,.5,1)}
+#d2_todo .tvt{flex:1;min-width:0}
+#d2_todo .tdi{position:relative}
+#d2_todo .tsz{flex:0 0 auto;min-width:40px;height:28px;padding:0 7px;border-radius:14px;border:2px solid var(--ol);font:700 13px var(--font);color:#19163d;box-shadow:0 2px 0 var(--ol)}
+#d2_todo .tsz::after{content:' 🪙';font-size:11px}
+#d2_todo .tsz.s{background:#c9f2df}#d2_todo .tsz.m{background:#ffe9a8}#d2_todo .tsz.l{background:#ffc4cc}
+#d2_todo .tsz.pop{animation:tpop .4s cubic-bezier(.3,1.6,.5,1)}
+#d2_todo .tdi.told{box-shadow:inset 4px 0 0 #ffb020}
+#d2_todo .tgot{flex:0 0 auto;font-style:normal;font:700 12px var(--font);opacity:.75}
+#d2_todo .ttip{margin:6px 0 0;font-size:12px;opacity:.7}
+#d2_todo .tgoal,.tshop{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:9px 12px;border-radius:16px;border:2.5px solid var(--ol);background:linear-gradient(100deg,#efe8ff,#ffe1ef);box-shadow:0 3px 0 var(--ol);font-family:var(--font);color:var(--ink);text-align:left}
+#d2_todo .tgoal.ready{background:linear-gradient(100deg,#fff1a8,#ffd1e6);animation:tglow 1.8s ease-in-out infinite}
+@keyframes tglow{50%{transform:scale(1.02)}}
+.tge,.tse{font-size:26px;flex:0 0 auto}
+.tgt,.tst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tgt b,.tst b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tgt small,.tst small{font-size:12px;opacity:.75}
+.tgb{display:block;height:9px;border-radius:5px;border:2px solid var(--ol);background:#fff;overflow:hidden}
+.tgb u{display:block;height:100%;background:var(--accent,#ff4fa0);text-decoration:none;transition:width .5s}
+.tgoal i,.tshop i{font-style:normal;font-size:20px;font-weight:700}
+.tshop{margin:0 0 12px}
+@keyframes tpop{0%{transform:scale(.6)}100%{transform:none}}
+.tfly{position:fixed;z-index:9500;transform:translate(-50%,-10px);pointer-events:none;font:700 18px var(--font);color:#19163d;background:var(--sun,#ffd84d);border:2px solid var(--ol);border-radius:12px;padding:2px 9px;box-shadow:0 3px 0 var(--ol);animation:tfly 1.1s ease-out forwards}
+@keyframes tfly{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,-22px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+.tchest{position:fixed;z-index:9500;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 26px;border-radius:24px;border:3px solid var(--ol);background:#fff8de;box-shadow:0 6px 0 var(--ol);font-family:var(--font);color:#19163d;animation:tchin .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.tchest span{font-size:56px;animation:tshake .6s .2s}
+.tchest b{font-size:20px;white-space:nowrap}.tchest em{font-style:normal;font-weight:700;font-size:18px;color:#e0007a}
+.tchest.out{animation:tchout .4s ease-in forwards}
+@keyframes tchin{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+@keyframes tchout{to{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+@keyframes tshake{25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+/* fenêtre « Mes récompenses » */
+#sheetin .trbal{display:flex;align-items:baseline;justify-content:center;gap:6px;font-family:var(--font)}
+#sheetin .trbal span{font-size:28px}#sheetin .trbal b{font-size:40px}#sheetin .trbal small{font-size:15px;opacity:.7}
+#sheetin .trnote{margin:0;text-align:center;font-size:13px;opacity:.75}
+#sheetin .trlist{display:flex;flex-direction:column;gap:8px}
+#sheetin .tri{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;border:2px solid var(--ol);background:var(--card)}
+#sheetin .tri.g{background:#fff4c2}
+#sheetin .tre{font-size:24px}
+#sheetin .trt{flex:1;min-width:0;display:flex;flex-direction:column}
+#sheetin .trt b{font-size:14px;line-height:1.2}#sheetin .trt small{font-size:12px;opacity:.7}
+#sheetin .trg,#sheetin .trx{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:2px solid var(--ol);background:var(--card);font-size:15px;padding:0}
+#sheetin .trg.on{background:var(--sun,#ffd84d)}
+#sheetin .trb{height:34px;padding:0 12px;border-radius:12px;border:2px solid var(--ol);background:var(--accent,#ff4fa0);color:#fff;box-shadow:0 2px 0 var(--ol);font:700 13px var(--font)}
+#sheetin .trb:disabled{background:var(--trk,#ebe3f5);color:var(--ink);opacity:.6;box-shadow:none}
+#sheetin .tradd{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;border:2px dashed var(--ol)}
+#sheetin .trrow input{width:100%;box-sizing:border-box}
+#sheetin .trps{display:flex;gap:6px;flex-wrap:wrap}
+#sheetin .trps button{flex:1;min-width:60px;height:34px;border-radius:12px;border:2px solid var(--ol);background:var(--card);font:700 13px var(--font);color:var(--ink)}
+#sheetin .trps button.on{background:var(--sun,#ffd84d)}
+#sheetin .trlog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+#sheetin .trlog span{padding:3px 8px;border-radius:10px;background:var(--trk,#f3edfb)}
+#sheetin .trwin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px}
+#sheetin .trwin span{font-size:64px;animation:tpop .5s cubic-bezier(.3,1.6,.5,1)}
+#sheetin .trwin b{font-size:22px}#sheetin .trwin p{margin:0;opacity:.8}
+html[data-theme=dark] #d2_todo .tvic{background:#3b3520}html[data-theme=dark] #d2_todo .tgoal,html[data-theme=dark] .tshop{background:linear-gradient(100deg,#2f2a4a,#4a2438)}html[data-theme=dark] #sheetin .tri.g{background:#4a3f1c}
+@media (prefers-reduced-motion:reduce){.tfly,.tchest,.tchest span,#d2_todo .tgoal.ready,#d2_todo .tvd i.on{animation:none!important}}
+
+</style>
+<script>
+(function(){
+/* ===== New Test0 v31 : la to-do qui donne envie
+   Inspiré de Habitica (pièces + récompenses perso, tâches plus grosses = plus de pièces, vieilles tâches qui valent plus),
+   SuperBetter (« gagner la journée » en 3 coups), Forest (une monnaie pour s'offrir des choses), Tiimo/Structured (ajout rapide).
+   Règles Notion : pas de hasard payant, pas de FOMO, rien de punitif — un coffre fixe, des récompenses choisies par toi. ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var K='protocol_td31_v1',C=ls(K)||{};
+function norm(){C.c=C.c|0;C.sp=C.sp|0;C.d=C.d||{};C.got=C.got||{};C.log=C.log||[];if(!C.rw)C.rw=DEF.map(function(r){return {id:r[0],e:r[1],t:[r[2],r[3],r[4]],p:r[5]}});
+ var ks=Object.keys(C.d).sort();if(ks.length>40)ks.slice(0,ks.length-40).forEach(function(k){delete C.d[k]});var gk=Object.keys(C.got);if(gk.length>400)gk.slice(0,gk.length-400).forEach(function(k){delete C.got[k]})}
+function sv(){ls(K,C)}
+var SZ={s:[5,'🟢'],m:[10,'🟡'],l:[20,'🔴']},OLD=5,CHEST=15,NEED=3,CAP=100;
+var DEF=[['r1','🎬','Un épisode de série','An episode of a show','Egy sorozatepizód',60],['r2','🎮','30 min de jeu','30 min of gaming','30 perc játék',80],['r3','🛁','Un bain détente','A relaxing bath','Egy pihentető fürdő',100],['r4','🍿','Une soirée ciné','A movie night','Egy mozis este',200],['r5','📚','Un nouveau livre','A new book','Egy új könyv',300],['r6','🎁','Un truc qui me fait envie','Something I really want','Valami, amire vágyom',500]];
+norm();
+function bal(){return Math.max(0,C.c-C.sp)}
+function day(){var d=C.d[td()];if(!d)d=C.d[td()]={n:0,c:0,ch:0};return d}
+function rwName(r){return r.t?L(r.t[0],r.t[1]||r.t[0],r.t[2]||r.t[1]||r.t[0]):''}
+function D2(){return PROTO.DASH2||{todo:[]}}
+function save2(){ls('protocol_dash2_v1',PROTO.DASH2)}
+function task(id){return (D2().todo||[]).filter(function(x){return x.id===id})[0]}
+function born(x){var n=parseInt(String(x.id||'').slice(1),36);return isFinite(n)&&n>1e12?n:Date.now()}
+function isOld(x){return !x.done&&Date.now()-born(x)>=2*864e5}
+function worth(x){return SZ[x.sz||'s'][0]+(isOld(x)?OLD:0)}
+
+/* ---------- cocher une tâche : des pièces, et le coffre du jour à 3 ---------- */
+var oCk=ACT.tdck;ACT.tdck=function(id){var x=task(id),was=x&&x.done,w=x?worth(x):0,btn=document.querySelector('#d2_todo [data-a=tdck][data-v="'+id+'"]'),r=btn?btn.getBoundingClientRect():null;
+ var res=oCk.apply(this,arguments);x=task(id);
+ if(x&&x.done&&!was&&!C.got[id]){var d=day(),g=Math.max(0,Math.min(w,CAP-d.c));C.got[id]=g||-1;d.n++;d.c+=g;C.c+=g;var chest=false;
+  if(d.n>=NEED&&!d.ch){d.ch=1;C.c+=CHEST;chest=true}sv();vib(chest?[20,40,30]:15);
+  if(r)fly(r,g?'+'+g+' 🪙':L('Plafond du jour 🙌','Daily cap 🙌','Napi plafon 🙌'));
+  render();
+  if(chest){setTimeout(function(){try{window.confetti&&window.confetti()}catch(e){}chestPop()},450)}}
+ return res};
+function fly(r,txt){var e=document.createElement('div');e.className='tfly';e.textContent=txt;e.style.left=Math.round(r.left+r.width/2)+'px';e.style.top=Math.round(r.top)+'px';document.body.appendChild(e);setTimeout(function(){e.remove()},1100)}
+function chestPop(){var e=document.createElement('div');e.className='tchest';e.innerHTML='<span>🎁</span><b>'+L('Coffre du jour !','Daily chest!','Napi kincsesláda!')+'</b><em>+'+CHEST+' 🪙</em>';document.body.appendChild(e);setTimeout(function(){e.classList.add('out')},1700);setTimeout(function(){e.remove()},2100)}
+/* taille d'une tâche : 🟢 petite 5 · 🟡 moyenne 10 · 🔴 grosse 20 */
+ACT.tsz=function(id){var x=task(id);if(!x||x.done)return;x.sz={s:'m',m:'l',l:'s'}[x.sz||'s'];save2();if(!C.tip){C.tip=1;sv()}vib(10);render();
+ var b=document.querySelector('#d2_todo [data-a=tsz][data-v="'+id+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}};
+
+/* ---------- la carte to-do, en plus vivant ---------- */
+function enhance(){var card=document.getElementById('d2_todo');if(!card||card._v31)return;card._v31=1;var d=day(),b=bal();
+ var hs=card.querySelector('.dh small');if(hs)hs.insertAdjacentHTML('afterend','<button type="button" class="tcoin" data-a="trwopen" aria-label="'+L('Mes pièces','My coins','Érméim')+'">🪙 '+b+'</button>');
+ var f=card.querySelector('form.tdin');
+ var vic='<button type="button" class="tvic'+(d.ch?' ok':'')+'" data-a="trwopen"><span class="tvb">🎁</span><span class="tvd">'+[0,1,2].map(function(i){return '<i class="'+(i<Math.min(d.n,NEED)?'on':'')+'"></i>'}).join('')+'</span><span class="tvt">'+(d.ch?L('Coffre ouvert · +','Chest opened · +','Láda nyitva · +')+CHEST+' 🪙':Math.min(d.n,NEED)+'/'+NEED+L(' tâches → coffre +',' tasks → chest +',' feladat → láda +')+CHEST+' 🪙')+'</span></button>';
+ if(f)f.insertAdjacentHTML('afterend',vic);
+ [].forEach.call(card.querySelectorAll('.tdi'),function(row){var ck=row.querySelector('[data-a=tdck]');if(!ck)return;var id=ck.getAttribute('data-v'),x=task(id);if(!x)return;var bt=row.querySelector('b');if(!bt)return;
+  if(x.done){var g=C.got[id];if(g>0)bt.insertAdjacentHTML('afterend','<em class="tgot">+'+g+' 🪙</em>');return}
+  var sz=x.sz||'s',old=isOld(x);if(old)row.classList.add('told');
+  bt.insertAdjacentHTML('afterend','<button type="button" class="tsz '+sz+'" data-a="tsz" data-v="'+id+'" aria-label="'+L('Taille de la tâche','Task size','Feladat mérete')+'">'+(old?'⭐':'')+worth(x)+'</button>')});
+ if(!C.tip&&card.querySelector('.tsz'))card.insertAdjacentHTML('beforeend','<p class="ttip">💡 '+L('Touche le chiffre : petite 5 · moyenne 10 · grosse 20 🪙','Tap the number: small 5 · medium 10 · big 20 🪙','Koppints a számra: kicsi 5 · közepes 10 · nagy 20 🪙')+'</p>');
+ card.insertAdjacentHTML('beforeend',goalBar())}
+function goal(){return C.rw.filter(function(r){return r.id===C.goal})[0]}
+function goalBar(){var g=goal(),b=bal();
+ if(!g)return '<button type="button" class="tgoal" data-a="trwopen"><span class="tge">🎯</span><span class="tgt"><b>'+L('Mes récompenses','My rewards','Jutalmaim')+'</b><small>'+L('Choisis ce que tu t\'offres avec tes pièces','Pick what you treat yourself to','Válaszd ki, mivel jutalmazod magad')+'</small></span><i>›</i></button>';
+ var ok=b>=g.p,pc=Math.min(100,Math.round(b/g.p*100));
+ return '<button type="button" class="tgoal'+(ok?' ready':'')+'" data-a="'+(ok?'trwbuy':'trwopen')+'" data-v="'+g.id+'"><span class="tge">'+esc(g.e)+'</span><span class="tgt"><b>'+esc(rwName(g))+'</b><span class="tgb"><u style="width:'+pc+'%"></u></span><small>'+(ok?L('Prêt ! Touche pour te l\'offrir 🎉','Ready! Tap to treat yourself 🎉','Kész! Koppints 🎉'):b+' / '+g.p+' 🪙')+'</small></span><i>'+(ok?'🎉':'›')+'</i></button>'}
+
+/* ---------- mes récompenses (comme les récompenses perso d'Habitica) ---------- */
+var NEW=null;
+function rwSheet(){var b=bal(),st=C.log.slice(-3).reverse();
+ var h=shx('🎁 '+L('Mes récompenses','My rewards','Jutalmaim'))+'<div class="trbal"><span>🪙</span><b>'+b+'</b><small>'+L('pièces','coins','érme')+'</small></div>'+
+  '<p class="trnote">'+L('Tes tâches de la to-do te donnent des pièces. Tu les dépenses ici, pour de vrai.','Your to-do tasks give you coins. You spend them here, for real.','A teendőid érmét adnak. Itt költöd el, igaziból.')+'</p><div class="trlist">'+
+  C.rw.slice().sort(function(a,c){return a.p-c.p}).map(function(r){var ok=b>=r.p,isg=C.goal===r.id;return '<div class="tri'+(isg?' g':'')+'"><span class="tre">'+esc(r.e)+'</span><span class="trt"><b>'+esc(rwName(r))+'</b><small>'+r.p+' 🪙'+(ok?'':' · '+L('encore ','','még ')+(r.p-b)+L('',' to go',''))+'</small></span>'+
+   '<button type="button" class="trg'+(isg?' on':'')+'" data-a="trwgoal" data-v="'+r.id+'" aria-label="'+L('En vue','Target','Cél')+'">🎯</button>'+
+   '<button type="button" class="trb" data-a="trwbuy" data-v="'+r.id+'"'+(ok?'':' disabled')+'>'+L('M\'offrir','Treat me','Megveszem')+'</button>'+(r.u?'<button type="button" class="trx" data-a="trwdel" data-v="'+r.id+'" aria-label="✕">✕</button>':'')+'</div>'}).join('')+'</div>'+
+  '<div class="tradd"><b>'+L('➕ Ma récompense','➕ My reward','➕ Saját jutalom')+'</b><div class="trrow"><input id="trname" class="wfld" maxlength="32" placeholder="'+L('Ex. : resto avec un ami','E.g. dinner with a friend','Pl. vacsora egy baráttal')+'" value="'+esc(NEW&&NEW.t||'')+'"></div><div class="trps">'+[50,100,200,500].map(function(p){return '<button type="button" class="'+((NEW&&NEW.p||100)===p?'on':'')+'" data-a="trwp" data-v="'+p+'">'+p+' 🪙</button>'}).join('')+'</div><button type="button" class="wbtn" data-a="trwadd">'+L('Ajouter','Add','Hozzáad')+'</button></div>'+
+  (st.length?'<div class="trlog"><b>'+L('Déjà offert','Already treated','Már megkaptad')+'</b>'+st.map(function(l){return '<span>'+esc(l.e)+' '+esc(l.t)+'</span>'}).join('')+'</div>':'');
+ sheet(h);var s=document.getElementById('sheet');if(s)s.classList.add('mid');var n=document.getElementById('trname');if(n)n.addEventListener('input',function(){NEW=NEW||{p:100};NEW.t=n.value})}
+ACT.trwopen=function(){rwSheet()};
+ACT.trwgoal=function(id){C.goal=C.goal===id?null:id;sv();vib(10);rwSheet();render()};
+ACT.trwp=function(v){var n=document.getElementById('trname');NEW=NEW||{};NEW.t=n?n.value:NEW.t;NEW.p=+v;rwSheet()};
+ACT.trwadd=function(){var n=document.getElementById('trname'),t=(n?n.value:'').replace(/[<>]/g,'').trim().slice(0,32);if(!t){if(n)n.focus();return}var p=(NEW&&NEW.p)||100,id='u'+Date.now().toString(36);C.rw.push({id:id,e:'⭐',t:[t],p:p,u:1});if(!C.goal)C.goal=id;NEW=null;sv();rwSheet();render();toast('⭐ '+L('Récompense ajoutée','Reward added','Jutalom hozzáadva'))};
+ACT.trwdel=function(id){C.rw=C.rw.filter(function(r){return r.id!==id});if(C.goal===id)C.goal=null;sv();rwSheet();render()};
+ACT.trwbuy=function(id){var r=C.rw.filter(function(x){return x.id===id})[0];if(!r)return;if(bal()<r.p){toast(L('Encore ','','Még ')+(r.p-bal())+' 🪙'+L(' et c\'est à toi !',' to go!',' és a tiéd!'));return}
+ C.sp+=r.p;C.log.push({e:r.e,t:rwName(r),p:r.p,ts:Date.now()});C.log=C.log.slice(-30);if(C.goal===id)C.goal=null;sv();vib([20,40,30]);try{window.confetti&&window.confetti()}catch(e){}
+ sheet(shx('🎉 '+L('Offert !','Treated!','Megkaptad!'))+'<div class="trwin"><span>'+esc(r.e)+'</span><b>'+esc(rwName(r))+'</b><p>'+L('Tu l\'as gagné. Profite à fond, sans culpabiliser 💛','You earned it. Enjoy it fully, guilt-free 💛','Megdolgoztál érte. Élvezd bűntudat nélkül 💛')+'</p></div><button type="button" class="wbtn" data-a="trwopen">'+L('Choisir la prochaine','Pick the next one','Válaszd a következőt')+' 🎯</button>');
+ var s=document.getElementById('sheet');if(s)s.classList.add('mid');render()};
+
+/* ---------- le Shop montre aussi mes récompenses perso ---------- */
+var oShop=PAGES.shop;if(oShop)PAGES.shop=function(){var h=oShop.apply(this,arguments),g=goal();
+ var card='<button type="button" class="card tshop" data-a="trwopen"><span class="tse">🎁</span><span class="tst"><b>'+L('Mes récompenses perso','My personal rewards','Saját jutalmaim')+'</b><small>'+(g?esc(g.e)+' '+esc(rwName(g))+' · '+bal()+'/'+g.p+' 🪙':L('Gagnées avec ta to-do · ','Earned with your to-do · ','A teendőiddel · ')+bal()+' 🪙')+'</small></span><i>›</i></button>';
+ var i=h.indexOf('</div>',h.indexOf('class="spts"'));if(i>=0){var j=h.indexOf('</div>',h.indexOf('data-a="tab" data-v="dashb"'));if(j>=0)return h.slice(0,j+6)+card+h.slice(j+6)}return h+card};
+
+var oR=render;render=function(){var r=oR.apply(this,arguments);try{enhance()}catch(e){}return r};
+setTimeout(function(){try{enhance()}catch(e){}},300);
+/* la carte peut être redessinée sans passer par render() (rechargement, tuile mise à jour) */
+new MutationObserver(function(){var c=document.getElementById('d2_todo');if(c&&!c._v31)try{enhance()}catch(e){}}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+window.TD31={state:function(){return C},bal:bal,worth:function(id){var x=task(id);return x?worth(x):0},CAP:CAP,CHEST:CHEST,NEED:NEED};
+})();
+
+</script>
 </body></html>

@@ -9118,7 +9118,7 @@ ACT.tsz=function(id){var x=task(id);if(!x||x.done)return;x.sz={s:'m',m:'l',l:'s'
  var b=document.querySelector('#d2_todo [data-a=tsz][data-v="'+id+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}};
 
 /* ---------- la carte to-do, en plus vivant ---------- */
-function enhance(){var card=document.getElementById('d2_todo');if(!card||card._v31)return;card._v31=1;var d=day(),b=bal();
+function enhance(){var card=document.getElementById('d2_todo');if(!card)return;if(card._v31){var cc=card.querySelector('.tcoin');if(cc&&cc.textContent!=='🪙 '+bal())cc.textContent='🪙 '+bal();return}card._v31=1;var d=day(),b=bal();
  var hs=card.querySelector('.dh small');if(hs)hs.insertAdjacentHTML('afterend','<button type="button" class="tcoin" data-a="trwopen" aria-label="'+L('Mes pièces','My coins','Érméim')+'">🪙 '+b+'</button>');
  var f=card.querySelector('form.tdin');
  var vic='<button type="button" class="tvic'+(d.ch?' ok':'')+'" data-a="trwopen"><span class="tvb">🎁</span><span class="tvd">'+[0,1,2].map(function(i){return '<i class="'+(i<Math.min(d.n,NEED)?'on':'')+'"></i>'}).join('')+'</span><span class="tvt">'+(d.ch?L('Coffre ouvert · +','Chest opened · +','Láda nyitva · +')+CHEST+' 🪙':Math.min(d.n,NEED)+'/'+NEED+L(' tâches → coffre +',' tasks → chest +',' feladat → láda +')+CHEST+' 🪙')+'</span></button>';
@@ -9126,8 +9126,8 @@ function enhance(){var card=document.getElementById('d2_todo');if(!card||card._v
  [].forEach.call(card.querySelectorAll('.tdi'),function(row){var ck=row.querySelector('[data-a=tdck]');if(!ck)return;var id=ck.getAttribute('data-v'),x=task(id);if(!x)return;var bt=row.querySelector('b');if(!bt)return;
   if(x.done){var g=C.got[id];if(g>0)bt.insertAdjacentHTML('afterend','<em class="tgot">+'+g+' 🪙</em>');return}
   var sz=x.sz||'s',old=isOld(x);if(old)row.classList.add('told');
-  bt.insertAdjacentHTML('afterend','<button type="button" class="tsz '+sz+'" data-a="tsz" data-v="'+id+'" aria-label="'+L('Taille de la tâche','Task size','Feladat mérete')+'">'+(old?'⭐':'')+worth(x)+'</button>')});
- if(!C.tip&&card.querySelector('.tsz'))card.insertAdjacentHTML('beforeend','<p class="ttip">💡 '+L('Touche le chiffre : petite 5 · moyenne 10 · grosse 20 🪙','Tap the number: small 5 · medium 10 · big 20 🪙','Koppints a számra: kicsi 5 · közepes 10 · nagy 20 🪙')+'</p>');
+  bt.insertAdjacentHTML('afterend','<button type="button" class="tsz '+sz+'" data-a="tsz" data-v="'+id+'" aria-label="'+L('Taille de la tâche','Task size','Feladat mérete')+'">'+(old?'⏳':'')+worth(x)+'</button>')});
+ if(!C.tip&&card.querySelector('.tsz'))card.insertAdjacentHTML('beforeend','<p class="ttip">💡 '+L('Touche le chiffre pour changer la taille','Tap the number to change the size','Koppints a számra a mérethez')+'</p>');
  card.insertAdjacentHTML('beforeend',goalBar())}
 function goal(){return C.rw.filter(function(r){return r.id===C.goal})[0]}
 function goalBar(){var g=goal(),b=bal();
@@ -9165,7 +9165,137 @@ var oR=render;render=function(){var r=oR.apply(this,arguments);try{enhance()}cat
 setTimeout(function(){try{enhance()}catch(e){}},300);
 /* la carte peut être redessinée sans passer par render() (rechargement, tuile mise à jour) */
 new MutationObserver(function(){var c=document.getElementById('d2_todo');if(c&&!c._v31)try{enhance()}catch(e){}}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+setInterval(function(){var cc=document.querySelector('#d2_todo .tcoin');if(cc&&cc.textContent!=='🪙 '+bal())cc.textContent='🪙 '+bal()},1000);
 window.TD31={state:function(){return C},bal:bal,worth:function(id){var x=task(id);return x?worth(x):0},CAP:CAP,CHEST:CHEST,NEED:NEED};
+})();
+
+</script>
+<style>
+/* ===== v32 : vider ma tête + ma n°1 ===== */
+#d2_todo .tbd{flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2.5px solid var(--ol);background:#efe8ff;box-shadow:0 3px 0 var(--ol);font-size:22px;padding:0;margin-right:6px}
+#d2_todo .tbd:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol)}
+#d2_todo .tstar{flex:0 0 auto;width:24px;height:28px;border-radius:50%;border:2px solid transparent;background:none;font-size:19px;line-height:1;color:#c9a200;padding:0}
+#d2_todo .tstar.on{color:#ffb000;animation:tpop .4s cubic-bezier(.3,1.6,.5,1)}
+#d2_todo .tdi.tone{background:linear-gradient(90deg,#fff4c2,transparent 70%);border-radius:12px;box-shadow:inset 4px 0 0 #ffb000}
+#d2_todo .tonel{margin:2px 0 0;font:700 12px var(--font);color:#b07800}
+.tfly.tone{background:#ffe27a}
+#sheetin .bdhint{margin:0;text-align:center;font-size:14px;opacity:.8}
+#sheetin .bdbox{position:relative}
+#sheetin #bdtx{width:100%;box-sizing:border-box;min-height:150px;border-radius:16px;border:2.5px solid var(--ol);background:var(--card);padding:12px 54px 12px 14px;font:500 16px/1.45 var(--font);color:var(--ink);resize:vertical;outline:none}
+#sheetin #bdtx:focus{box-shadow:0 0 0 4px var(--pink,#ffc2dc)}
+#sheetin .bdmic{position:absolute;right:8px;bottom:10px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ol);background:var(--sun,#ffd84d);box-shadow:0 3px 0 var(--ol);font-size:20px;padding:0}
+#sheetin .bdmic.on{background:#ff6b81;animation:bdpulse 1.2s ease-in-out infinite}
+@keyframes bdpulse{50%{box-shadow:0 3px 0 var(--ol),0 0 0 8px rgba(255,107,129,.25)}}
+#sheetin .bdrec{margin:0;text-align:center;color:#e5485a;font-weight:700;font-size:13px}
+#sheetin .bdlist{display:flex;flex-direction:column;gap:7px}
+#sheetin .bdi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;border:2px solid var(--ol);background:var(--card);opacity:.55;transition:opacity .2s;animation:bdin .35s cubic-bezier(.2,.9,.3,1.2) both}
+#sheetin .bdi.on{opacity:1}
+#sheetin .bdi:nth-child(2){animation-delay:.05s}#sheetin .bdi:nth-child(3){animation-delay:.1s}#sheetin .bdi:nth-child(4){animation-delay:.15s}#sheetin .bdi:nth-child(5){animation-delay:.2s}
+@keyframes bdin{from{opacity:0;transform:translateY(8px)}}
+#sheetin .bdck{width:28px;height:28px;flex:0 0 28px;border-radius:9px;border:2.5px solid var(--ol);background:#fff;font-size:15px;padding:0;color:#fff}
+#sheetin .bdi.on .bdck{background:var(--accent,#ff4fa0)}
+#sheetin .bde{font-size:22px}
+#sheetin .bdi b{flex:1;min-width:0;font-size:14px;line-height:1.25;word-break:break-word}
+#sheetin .bdi .tsz{flex:0 0 auto;min-width:40px;height:28px;padding:0 7px;border-radius:14px;border:2px solid var(--ol);font:700 13px var(--font);color:#19163d;box-shadow:0 2px 0 var(--ol)}
+#sheetin .bdi .tsz::after{content:' 🪙';font-size:11px}
+#sheetin .bdi .tsz.s{background:#c9f2df}#sheetin .bdi .tsz.m{background:#ffe9a8}#sheetin .bdi .tsz.l{background:#ffc4cc}
+#sheetin .bdrow{display:flex;gap:8px}
+#sheetin .bdrow .wbtn{flex:1}
+#sheetin .wbtn.ghost{background:var(--card);color:var(--ink)}
+html[data-theme=dark] #d2_todo .tdi.tone{background:linear-gradient(90deg,#4a3f1c,transparent 70%)}html[data-theme=dark] #d2_todo .tbd{background:#2f2a4a}
+@media (prefers-reduced-motion:reduce){#sheetin .bdi,#sheetin .bdmic.on,#d2_todo .tstar.on{animation:none!important}}
+
+/* rangée plus compacte : le texte garde la place */
+#d2_todo .tdi{gap:5px}
+#d2_todo .tdi .mv,#d2_todo .tdi .del,#d2_todo .tdi [data-a=tdrm],#d2_todo .tdi [data-a=tdlater]{width:28px;min-width:28px;padding:0}
+#d2_todo .tdi .tsz{min-width:34px;padding:0 5px}
+#d2_todo .tdi .tsz::after{font-size:9px}
+#d2_todo .tdi b{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+@media (max-width:360px){#d2_todo .tdi .tde{display:none}}
+
+</style>
+<script>
+(function(){
+/* ===== New Test0 v32 : « Vider ma tête » (inspiré de Todoist Ramble et Tiimo : tout écrire ou dire, Lumi en fait des tâches)
+   + « Ma n°1 du jour » (une seule tâche prioritaire, +10 🪙 en bonus quand elle est faite). ===== */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return ('0'+n).slice(-2)}
+function td(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var DOMS={sleep:['😴','#dde6ff','#4D6FE0'],food:['🍎','#d3f5e3','#1e9e63'],move:['🏃','#ffe0e4','#e5485a'],mind:['🧠','#fff0c2','#d18f00'],rout:['🚀','#ebe3ff','#7C59D1']};
+var KW=[[/dorm|sommeil|couch|sieste|sleep|\bnap\b|alv/i,'sleep'],[/mang|repas|cuisin|course|\beau\b|boire|fruit|légume|legume|petit[- ]déj|food|\beat|cook|grocer|water|drink|meal|ét(el|kez)|bevás/i,'food'],[/sport|cour(ir|s à pied)|marche|gym|vélo|velo|muscu|yoga|étire|run\b|running|walk|workout|stretch|bike|futás|edzés|séta/i,'move'],[/lire|livre|médit|medit|respir|journal|appel|ami|maman|papa|famille|read|book|breath|call|friend|mum|mom|dad|olvas|hív|barát/i,'mind']];
+var EM=[[/appel|téléphon|call|phone|hív/i,'📞'],[/mail|message|répondre|sms|text|email|üzen/i,'📧'],[/rang|ménage|nettoy|clean|tidy|vaisselle|lessive|laundry|takarít/i,'🧹'],[/course|grocer|supermarch|bevás/i,'🛒'],[/lire|livre|read|book|olvas/i,'📖'],[/gym|muscu|workout|edzés/i,'🏋️'],[/cour(ir|s)|run|futás/i,'🏃'],[/médecin|medecin|dentiste|rdv|rendez|doctor|dentist|orvos/i,'🩺'],[/payer|facture|impôt|banque|bill|pay|tax|bank|számla/i,'💳'],[/rapport|projet|présent|dossier|report|project|slides|projekt/i,'💼'],[/cadeau|anniv|gift|birthday|ajándék/i,'🎁'],[/eau|boire|water|drink/i,'💧'],[/médit|respir|medit|breath/i,'🧘']];
+var BIG=/rapport|projet|déménag|demenag|présentation|dossier|réviser|exam|report|project|presentation|move house|study|projekt|vizsga/i,QUICK=/rapide|vite|2 ?min|5 ?min|quick|fast|gyors/i;
+var FILL=/^(il faut (que je|que j'|absolument )?|faut (que je|que j')?|je dois |je dois |j'ai à |penser à |ne pas oublier (de |d')?|i need to |i have to |need to |remember to |don't forget to |kell |el kell |ne felejtsem el )/i;
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+/* découpe un texte libre en tâches */
+function parse(txt){var parts=String(txt||'').replace(/\r/g,'').split(/\n|;|•|\. +|, *(?:et )?puis |,? et puis |,? then |,? aztán /i),out=[],seen={};
+ parts.forEach(function(p){(p.indexOf(',')>0?p.split(','):[p]).forEach(function(q){var t=q.replace(/^\s*([-*–]|\d+[.)])\s*/,'').trim().replace(/[.!]+$/,'').replace(FILL,'').trim().replace(/[<>]/g,'');if(t.length<2)return;t=cap(t).slice(0,60);var k=t.toLowerCase();if(seen[k])return;seen[k]=1;out.push(t)})});
+ return out.slice(0,12).map(function(t){var d='rout';KW.some(function(k){if(k[0].test(t)){d=k[1];return true}});var e=DOMS[d][0];EM.some(function(k){if(k[0].test(t)){e=k[1];return true}});return {t:t,d:d,e:e,sz:BIG.test(t)?'l':QUICK.test(t)?'s':'s',on:true}})}
+window.BD_PARSE=parse;
+
+/* ---------- la fenêtre « Vider ma tête » ---------- */
+var BD={txt:'',items:null},REC=null;
+function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
+function bdSheet(){var h=shx('🧠 '+L('Vider ma tête','Brain dump','Agyürítés'));
+ if(!BD.items){h+='<p class="bdhint">'+L('Écris tout ce qui te passe par la tête. Une idée par ligne. Lumi trie.','Write everything on your mind. One idea per line. Lumi sorts it.','Írj le mindent. Soronként egy ötlet. Lumi rendez.')+'</p>'+
+  '<div class="bdbox"><textarea id="bdtx" rows="6" maxlength="1200" placeholder="'+L('appeler maman, courses pour ce soir\nfinir le rapport\nsport 20 min','call mum, groceries for tonight\nfinish the report\nworkout 20 min','felhívni anyát, bevásárlás\nbefejezni a jelentést\nedzés 20 perc')+'">'+esc(BD.txt)+'</textarea>'+
+  (SR()?'<button type="button" class="bdmic'+(REC?' on':'')+'" data-a="bdmic" aria-label="'+L('Dicter','Dictate','Diktálás')+'">'+(REC?'⏹️':'🎙️')+'</button>':'')+'</div>'+
+  (REC?'<p class="bdrec">● '+L('Je t\'écoute… parle librement','I\'m listening… speak freely','Figyelek… beszélj nyugodtan')+'</p>':'')+
+  '<button type="button" class="wbtn bdgo" data-a="bdsort"'+(BD.txt.trim()?'':' disabled')+'>✨ '+L('Trier avec Lumi','Sort with Lumi','Rendezd Lumival')+'</button>'}
+ else{var n=BD.items.filter(function(x){return x.on}).length;
+  h+='<p class="bdhint">'+(BD.items.length?L('Voilà ce que j\'ai compris. Décoche ce que tu ne veux pas.','Here\'s what I understood. Untick what you don\'t want.','Ezt értettem. Vedd ki, amit nem kérsz.'):L('Je n\'ai rien trouvé… essaie une idée par ligne.','I found nothing… try one idea per line.','Nem találtam semmit… soronként egy ötlet.'))+'</p><div class="bdlist">'+
+  BD.items.map(function(x,i){return '<div class="bdi'+(x.on?' on':'')+'"><button type="button" class="bdck" data-a="bdtog" data-v="'+i+'" aria-pressed="'+x.on+'">'+(x.on?'✓':'')+'</button><span class="bde">'+x.e+'</span><b>'+esc(x.t)+'</b><button type="button" class="tsz '+x.sz+'" data-a="bdsz" data-v="'+i+'">'+{s:5,m:10,l:20}[x.sz]+'</button></div>'}).join('')+'</div>'+
+  '<div class="bdrow"><button type="button" class="wbtn ghost" data-a="bdback">‹ '+L('Modifier','Edit','Szerkesztés')+'</button><button type="button" class="wbtn" data-a="bdadd"'+(n?'':' disabled')+'>'+L('Ajouter ','Add ','Hozzáad ')+n+' ✓</button></div>'}
+ sheet(h);var s=document.getElementById('sheet');if(s)s.classList.add('mid');
+ var tx=document.getElementById('bdtx');if(tx){tx.addEventListener('input',function(){BD.txt=tx.value;var b=document.querySelector('#sheetin .bdgo');if(b)b.disabled=!tx.value.trim()});if(!REC)setTimeout(function(){try{tx.focus({preventScroll:true});tx.setSelectionRange(tx.value.length,tx.value.length)}catch(e){}},250)}}
+ACT.bdopen=function(){if(window.PROG&&!PROG.ok('u6')){ACT.plock('u6');return}BD={txt:'',items:null};bdSheet()};
+ACT.bdsort=function(){var tx=document.getElementById('bdtx');if(tx)BD.txt=tx.value;stopRec();BD.items=parse(BD.txt);vib(15);bdSheet()};
+ACT.bdback=function(){BD.items=null;bdSheet()};
+ACT.bdtog=function(i){var x=BD.items&&BD.items[+i];if(!x)return;x.on=!x.on;bdSheet()};
+ACT.bdsz=function(i){var x=BD.items&&BD.items[+i];if(!x)return;x.sz={s:'m',m:'l',l:'s'}[x.sz];bdSheet()};
+ACT.bdadd=function(){var D=PROTO.DASH2,l=(BD.items||[]).filter(function(x){return x.on});if(!D||!l.length)return;D.todo=D.todo||[];var t0=Date.now();
+ l.slice().reverse().forEach(function(x,i){var m=DOMS[x.d];D.todo.unshift({id:'t'+(t0+l.length-i).toString(36),t:x.t,done:false,d:x.d,e:x.e,c:m[2],bg:m[1],sz:x.sz})});
+ ls('protocol_dash2_v1',D);try{UNI.grant('tool','braindump','life')}catch(e){}
+ BD={txt:'',items:null};shClose();vib([15,30,15]);render();toast('🧠 '+l.length+L(' tâches ajoutées. Tête vidée !',' tasks added. Mind cleared!',' feladat hozzáadva. Kiürítve!'))};
+function stopRec(){if(REC){try{REC.stop()}catch(e){}REC=null}}
+ACT.bdmic=function(){var C=SR();if(!C)return;if(REC){stopRec();bdSheet();return}
+ var tx=document.getElementById('bdtx');if(tx)BD.txt=tx.value;
+ try{var r=new C();r.lang={fr:'fr-FR',en:'en-US',hu:'hu-HU'}[S.lang]||'fr-FR';r.continuous=true;r.interimResults=false;
+  r.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){var t=e.results[i][0].transcript.trim();if(t)BD.txt=(BD.txt.trim()?BD.txt.replace(/\s+$/,'')+'\n':'')+t}var a=document.getElementById('bdtx');if(a){a.value=BD.txt;var b=document.querySelector('#sheetin .bdgo');if(b)b.disabled=!BD.txt.trim()}};
+  r.onerror=function(e){REC=null;bdSheet();toast(e&&e.error==='not-allowed'?L('Micro bloqué ici : écris plutôt 🙂','Mic blocked here: type instead 🙂','A mikrofon tiltva: írj inkább 🙂'):L('Micro indisponible : écris plutôt 🙂','Mic unavailable: type instead 🙂','Nincs mikrofon: írj inkább 🙂'))};
+  r.onend=function(){if(REC===r){REC=null;bdSheet()}};
+  REC=r;r.start();bdSheet()}catch(e){REC=null;toast(L('Micro indisponible : écris plutôt 🙂','Mic unavailable: type instead 🙂','Nincs mikrofon 🙂'))}};
+var oShc=window.shClose;if(oShc)window.shClose=function(){stopRec();return oShc.apply(this,arguments)};
+
+/* ---------- Ma n°1 du jour ---------- */
+var K='protocol_td32_v1',O=ls(K)||{};O.one=O.one||{};O.got=O.got||{};
+function sv(){var ks=Object.keys(O.one).sort();if(ks.length>30)ks.slice(0,ks.length-30).forEach(function(k){delete O.one[k];delete O.got[k]});ls(K,O)}
+var BONUS=10;
+function oneId(){return O.one[td()]||null}
+ACT.tone=function(id){var D=PROTO.DASH2,x=(D.todo||[]).filter(function(y){return y.id===id})[0];if(!x||x.done)return;O.one[td()]=oneId()===id?null:id;sv();vib(12);render();
+ if(O.one[td()]&&!O.tip){O.tip=1;sv();toast('⭐ '+L('Ta n°1 du jour : fais-la en premier, +'+BONUS+' 🪙 bonus','Your #1 today: do it first, +'+BONUS+' 🪙 bonus','A mai #1: csináld először, +'+BONUS+' 🪙'))}};
+var oCk=ACT.tdck;ACT.tdck=function(id){var D=PROTO.DASH2,x=(D.todo||[]).filter(function(y){return y.id===id})[0],was=x&&x.done,btn=document.querySelector('#d2_todo [data-a=tdck][data-v="'+id+'"]'),r=btn?btn.getBoundingClientRect():null;
+ var res=oCk.apply(this,arguments);x=(D.todo||[]).filter(function(y){return y.id===id})[0];
+ if(x&&x.done&&!was&&oneId()===id&&!O.got[td()]&&window.TD31){O.got[td()]=1;sv();var C=TD31.state();C.c=(C.c|0)+BONUS;ls('protocol_td31_v1',C);var c0=document.querySelector('#d2_todo .tcoin');if(c0)c0.textContent='🪙 '+TD31.bal();
+  setTimeout(function(){if(r){var e=document.createElement('div');e.className='tfly tone';e.textContent='⭐ +'+BONUS+' 🪙';e.style.left=Math.round(r.left+r.width/2+40)+'px';e.style.top=Math.round(r.top-24)+'px';document.body.appendChild(e);setTimeout(function(){e.remove()},1100)}try{toast('⭐ '+L('N°1 du jour faite ! +','#1 of the day done! +','A nap #1 kész! +')+BONUS+' 🪙')}catch(e){}var cc=document.querySelector('#d2_todo .tcoin');if(cc)cc.textContent='🪙 '+TD31.bal();render()},380)}
+ return res};
+function enhance(){var card=document.getElementById('d2_todo');if(!card||card._v32)return;card._v32=1;
+ var f=card.querySelector('form.tdin');if(f&&!f.querySelector('.tbd')){var sub=f.querySelector('button[type=submit],button:last-child');var b='<button type="button" class="tbd" data-a="bdopen" aria-label="'+L('Vider ma tête','Brain dump','Agyürítés')+'" title="'+L('Vider ma tête','Brain dump','Agyürítés')+'">🧠</button>';if(sub)sub.insertAdjacentHTML('beforebegin',b);else f.insertAdjacentHTML('beforeend',b)}
+ var one=oneId(),D=PROTO.DASH2,x=one&&(D.todo||[]).filter(function(y){return y.id===one})[0];if(one&&(!x||x.done)&&!O.got[td()]){/* tâche supprimée : on libère */}
+ [].forEach.call(card.querySelectorAll('.tdi'),function(row){var ck=row.querySelector('[data-a=tdck]');if(!ck)return;var id=ck.getAttribute('data-v'),t=(D.todo||[]).filter(function(y){return y.id===id})[0];if(!t)return;
+  var isOne=one===id;if(isOne)row.classList.add('tone');
+  if(t.done){if(isOne&&O.got[td()])row.querySelector('b')&&row.querySelector('b').insertAdjacentHTML('afterbegin','⭐ ');return}
+  var sz=row.querySelector('.tsz');var st='<button type="button" class="tstar'+(isOne?' on':'')+'" data-a="tone" data-v="'+id+'" aria-pressed="'+isOne+'" aria-label="'+L('Ma n°1 du jour','My #1 today','A mai #1')+'">'+(isOne?'★':'☆')+'</button>';
+  if(sz)sz.insertAdjacentHTML('beforebegin',st);else{var b=row.querySelector('b');b&&b.insertAdjacentHTML('afterend',st)}
+  if(isOne){var lst=row.parentElement;if(lst&&lst.firstElementChild!==row)lst.insertBefore(row,lst.querySelector('.tdi'))}});
+ if(one&&x&&!x.done){var vic=card.querySelector('.tvic');var lab='<p class="tonel">⭐ '+L('Ta n°1 d\'abord : +','Your #1 first: +','Előbb a #1: +')+BONUS+' 🪙</p>';if(vic)vic.insertAdjacentHTML('afterend',lab)}}
+var oR=render;render=function(){var r=oR.apply(this,arguments);try{enhance()}catch(e){}return r};
+new MutationObserver(function(){var c=document.getElementById('d2_todo');if(c&&!c._v32&&c._v31)try{enhance()}catch(e){}}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+setTimeout(function(){try{enhance()}catch(e){}},400);
+window.TD32={state:function(){return O},one:oneId,BONUS:BONUS,parse:parse};
 })();
 
 </script>

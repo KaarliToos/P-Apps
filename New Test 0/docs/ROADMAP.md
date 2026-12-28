@@ -1,20 +1,14 @@
-# ROADMAP — New Test 0 (protocole des 100 cycles)
+# ROADMAP — horizon X10000
 
-Travail par lots de 5 cycles, avec point de contrôle après chaque lot. Aucun cycle « pour faire du chiffre ».
+L'horizon de 10 000 cycles est un rythme, pas un compteur. Chaque cycle doit améliorer quelque chose de mesurable.
 
-| Cycles | Thème | État |
-|---|---|---|
-| 1–5 | Lot 1 · stabilité : police intégrée, icône iPhone, stockage protégé, sauvegarde complète | ✅ fait (avant ce chat, voir ITERATION_LOG) |
-| 6–10 | Lot 2 · iPhone : zoom des champs, haptique, barre d'état, hors connexion, test automatique, docs | ✅ fait |
-| 11–15 | Lot 3 · premier lancement en moins d'1 minute + outils essentiels ouverts dès le jour 1 | ⏳ attend les réponses Q2, Q3 |
-| 16–20 | Lot 4 · Taille dynamique iPhone (texte qui suit le réglage), VoiceOver sur les pages principales | prévu |
-| 21–25 | Lot 5 · Lumi : briefing du matin + bilan du soir (règles locales, sans IA payante) | prévu |
-| 26–30 | Lot 6 · Lumi IA (si Q1 = oui) avec consentement | ⏳ Q1 |
-| 31–40 | Performance : alléger les 2,1 Mo (traductions et Learning Lab chargés à la demande) | prévu |
-| 41–50 | Gamification : quêtes hebdo, arbre de compétences relié aux vraies actions | prévu |
-| 51–70 | Domaines, routines, personnalisation contextuelle | prévu |
-| 71–80 | Sécurité, sauvegarde chiffrée, accessibilité complète | prévu |
-| 81–90 | Rétention, notifications (Q4), premium (Q5) | ⏳ Q4, Q5 |
-| 91–100 | Tests complets, tests sur iPhone réel, préparation lancement | prévu |
+| Phase | Cycles (env.) | Thème | État |
+|---|---|---|---|
+| 0 | 1–10 + v33 | Stabilité, données, iPhone, accessibilité | ✅ |
+| 1 | A (6 cycles) | Fusion, labo de test, moments, studio | ✅ v34 |
+| 2 | B–D | Accueil simple (DISCOVER/PLAY/MASTER), 1er lancement court, Lumi matin/soir | en attente Q2/Q3 (B possible tout de suite) |
+| 3 | E–F | Économie unifiée + simulation 1 an ; version ordinateur | Q4 |
+| 4 | G–H | Notifications, compte/synchro, Premium | accords |
+| 5 | ensuite | Capacitor / App Store si l'usage est prouvé | accord + coût |
 
-Les 10 améliorations les plus importantes (diagnostic du 28/12/2026) sont dans QUALITY_SCORE.md.
+Technologie : rester PWA jusqu'à preuve d'usage quotidien, puis Capacitor (garde le code, ouvre Apple Santé, notifications natives, TestFlight ; compte Apple Developer payant).

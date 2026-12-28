@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · THE Protocol New Test 0</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--c:#F7F2E8;--n:#19163D;--y:#FFDA43;--p:#FF80B3;--b:#4D8FEB;--g:#2ECC8A;--v:#7C59D1;--r:#FF5C6C}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--c);color:var(--n);font:500 15px/1.4 "Fredoka",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:2.5px solid var(--n);background:#fff;position:sticky;top:0;z-index:2;flex-wrap:wrap}
+header b{font-size:18px}header small{color:#5a567a}
+nav{display:flex;gap:6px;margin-left:auto}
+button,select{font:600 14px "Fredoka",system-ui,sans-serif;min-height:40px;padding:0 12px;border:2px solid var(--n);border-radius:12px;background:#fff;color:var(--n);cursor:pointer}
+button.on{background:var(--y);box-shadow:0 2px 0 var(--n)}
+.wrap{display:grid;grid-template-columns:280px 1fr;min-height:calc(100% - 64px)}
+aside{padding:14px;border-right:2.5px solid var(--n);background:#fffaf0;display:flex;flex-direction:column;gap:14px}
+aside h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5a567a}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.stage{display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}
+.dev{background:var(--n);border-radius:34px;padding:12px;box-shadow:0 6px 0 rgba(25,22,61,.25);transform-origin:top center}
+.dev.desk{border-radius:12px;padding:8px 8px 18px}
+.dev iframe{display:block;border:0;border-radius:24px;background:var(--c)}.dev.desk iframe{border-radius:6px}
+.note{font-size:13px;color:#5a567a;margin:0}
+.warn{background:#fff3c4;border:2px solid var(--n);border-radius:12px;padding:8px 10px;font-size:13px}
+#state{display:none;padding:18px;max-width:980px;margin:0 auto}
+#state section{background:#fff;border:2.5px solid var(--n);border-radius:18px;box-shadow:0 3px 0 var(--n);padding:14px 16px;margin-bottom:16px;overflow:auto}
+#state h1,#state h2,#state h3{margin:.4em 0}#state table{border-collapse:collapse;font-size:14px}#state td,#state th{border:1px solid #d8d2c4;padding:4px 8px;text-align:left;vertical-align:top}
+#state pre{white-space:pre-wrap;font-size:13px}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}aside{border-right:0;border-bottom:2.5px solid var(--n)}}
+</style></head>
+<body>
+<header><b>🛠️ Studio du fondateur</b><small>New Test 0 · aperçu par appareil et état du projet</small>
+<nav><button id="tA" class="on" type="button">📱 Appareils</button><button id="tB" type="button">📊 État du projet</button></nav></header>
+
+<div class="wrap" id="dev">
+<aside>
+ <div><h3>Appareil</h3><div class="chips" id="devs"></div></div>
+ <div><h3>Profil (données fictives)</h3><div class="chips" id="profs"></div></div>
+ <div><h3>Thème</h3><div class="chips" id="themes"></div></div>
+ <div><h3>Langue</h3><div class="chips" id="langs"></div></div>
+ <div><h3>Connexion</h3><div class="chips" id="nets"></div></div>
+ <div class="chips"><button type="button" id="reset">↺ Repartir de zéro</button><button type="button" id="newtab">↗ Ouvrir en grand</button></div>
+ <p class="warn">Bac à sable : tout se passe dans des données à part (préfixe <code>NT0SBX_</code>). Tes vraies données ne sont jamais lues ni modifiées.</p>
+ <p class="note">« Hors connexion » et « lente » simulent seulement les appels externes (météo, polices…). Pour un vrai test : mode avion sur l'iPhone. Ce studio ne remplace pas un test sur un vrai téléphone.</p>
+</aside>
+<div class="stage" id="stage"></div>
+</div>
+
+<div id="state"></div>
+
+<script>
+const DEV = [['iphone-se', 'iPhone SE', 320, 568], ['iphone', 'iPhone 15', 390, 844], ['iphone-max', 'iPhone Pro Max', 430, 932], ['android', 'Android', 412, 915], ['ipad', 'iPad', 768, 1024], ['ipad-l', 'iPad paysage', 1024, 768], ['desktop', 'Ordinateur', 1440, 900], ['resp', 'Responsive', 0, 0]];
+const PROF = [['new', '🐣 Nouvel utilisateur'], ['regular', '🙂 Habituel'], ['expert', '🧠 Expert']];
+const THEMES = [['light', '☀️ Clair'], ['dark', '🌙 Sombre']], LANGS = [['fr', 'FR'], ['en', 'EN'], ['hu', 'HU']], NETS = [['on', '✅ Normale'], ['slow', '🐢 Lente'], ['off', '✈️ Hors connexion']];
+const st = Object.assign({ dev: 'iphone', prof: 'regular', theme: 'light', lang: 'fr', net: 'on' }, JSON.parse(sessionStorage.getItem('studio') || '{}'));
+const $ = id => document.getElementById(id);
+function chips(id, list, k) { $(id).innerHTML = ''; for (const [v, l] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.className = st[k] === v ? 'on' : ''; b.onclick = () => { st[k] = v; draw(); }; $(id).appendChild(b); } }
+const sbx = () => `${st.prof}-${st.theme}-${st.lang}`;
+/* Données fictives écrites seulement sous NT0SBX_<profil>__ (jamais NEWTEST__) */
+function seed(force) {
+  const P = 'NT0SBX_' + sbx() + '__', has = Object.keys(localStorage).some(k => k.startsWith(P));
+  if (has && !force) return; for (const k of Object.keys(localStorage)) if (k.startsWith(P)) localStorage.removeItem(k);
+  const set = (k, v) => localStorage.setItem(P + k, typeof v === 'string' ? v : JSON.stringify(v));
+  set('protocol_base_v1', { lang: st.lang, theme: st.theme, xp: st.prof === 'expert' ? 2400 : st.prof === 'regular' ? 320 : 0, tab: 'dashb' });
+  set('protocol_v23_light', '1');
+  if (st.prof === 'new') return;
+  const today = new Date(), d = n => { const x = new Date(today); x.setDate(x.getDate() - n); return x.toISOString().slice(0, 10); };
+  set('protocol_welc_v1', { done: Date.now() }); set('protocol_intro_v1', { seen: true }); set('protocol_age_v1', 'adult');
+  set('protocol_onb_v1', { st: 6, go: 0, _f: 1, name: st.prof === 'expert' ? 'Alex' : 'Sam', age: 'adult', w: 'perf', sel: [1, 7, 0] });
+  const done = {}; for (let i = 1; i < (st.prof === 'expert' ? 40 : 6); i++) if (i % 4) done[d(i)] = [0, 1, 2].slice(0, 1 + (i % 3));
+  set('protocol_prog_v1', { acts: [['🚶', 'Marcher 10 minutes'], ['🤸', '5 minutes de mouvement'], ['💧', "Boire 1,5 L d'eau"]], done, seen: ['u1'], onb: true, test: st.prof === 'expert' });
+}
+function draw() {
+  sessionStorage.setItem('studio', JSON.stringify(st));
+  chips('devs', DEV.map(x => [x[0], x[1]]), 'dev'); chips('profs', PROF, 'prof'); chips('themes', THEMES, 'theme'); chips('langs', LANGS, 'lang'); chips('nets', NETS, 'net');
+  seed(false);
+  const [, , w, h] = DEV.find(x => x[0] === st.dev), stage = $('stage'), url = `index.html?sandbox=${sbx()}${st.net !== 'on' ? '&net=' + st.net : ''}`;
+  stage.innerHTML = ''; const box = document.createElement('div'); box.className = 'dev' + (w >= 1000 ? ' desk' : ''); const f = document.createElement('iframe'); f.src = url; f.title = 'Aperçu ' + st.dev;
+  if (w) { f.width = w; f.height = h; } else { f.style.width = (stage.clientWidth - 60) + 'px'; f.style.height = (innerHeight - 140) + 'px'; }
+  box.appendChild(f); stage.appendChild(box);
+  if (w) { const k = Math.min(1, (stage.clientWidth - 40) / (w + 24), (innerHeight - 110) / (h + 30)); box.style.transform = `scale(${k})`; box.style.marginBottom = `${-(1 - k) * (h + 30)}px`; }
+  $('newtab').onclick = () => open(url, '_blank');
+}
+$('reset').onclick = () => { seed(true); draw(); };
+addEventListener('resize', () => draw());
+/* ---- État du projet : lu dans les fichiers du dépôt, rien d'inventé ---- */
+function md(t) {
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  const L = t.split('\n'); let h = '', tbl = null, ul = false;
+  const flush = () => { if (tbl) { h += '<table>' + tbl.map((r, i) => '<tr>' + r.map(c => i ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table>'; tbl = null; } if (ul) { h += '</ul>'; ul = false; } };
+  for (const l of L) {
+    if (/^\|/.test(l)) { if (/^\|[\s|:-]+\|$/.test(l)) continue; (tbl ||= []).push(l.replace(/^\||\|$/g, '').split('|').map(x => x.trim())); continue; }
+    if (/^\s*[-*] /.test(l)) { if (tbl) flush(); if (!ul) { h += '<ul>'; ul = true; } h += `<li>${inl(l.replace(/^\s*[-*] /, ''))}</li>`; continue; }
+    flush(); const m = l.match(/^(#{1,3}) (.*)/); h += m ? `<h${m[1].length}>${inl(m[2])}</h${m[1].length}>` : l.trim() ? `<p>${inl(l)}</p>` : '';
+  } flush(); return h;
+}
+async function state() {
+  const S = $('state'); S.innerHTML = '<p>Chargement…</p>'; let h = '';
+  for (const f of ['PROJECT_STATE', 'QUALITY_SCORE', 'FOUNDER_QUESTIONS', 'TEST_REPORT', 'ITERATION_LOG']) {
+    try { const r = await fetch(`docs/${f}.md`, { cache: 'no-store' }); h += `<section>${r.ok ? md(await r.text()) : `<p>docs/${f}.md introuvable</p>`}</section>`; } catch (e) { h += `<section><p>docs/${f}.md : lecture impossible (${e.message})</p></section>`; }
+  }
+  try { const r = await fetch('tests/lab-result.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); h += `<section><h2>🧪 Dernier laboratoire d'utilisateurs virtuels</h2><p>${j.sessions.length} sessions · ${j.sessions.reduce((a, x) => a + x.acts, 0)} actions · graine ${j.seed}</p><p>${Object.keys(j.issues).length ? Object.entries(j.issues).map(([k, v]) => `⚠️ ${k} ×${v.n}`).join('<br>') : '✅ Aucun problème trouvé'}</p><p class="note">Résultat d'un robot qui clique au hasard, pas de vrais utilisateurs.</p></section>`; } } catch (e) { }
+  S.innerHTML = h;
+}
+$('tA').onclick = () => { $('tA').className = 'on'; $('tB').className = ''; $('dev').style.display = ''; $('state').style.display = 'none'; draw(); };
+$('tB').onclick = () => { $('tB').className = 'on'; $('tA').className = ''; $('dev').style.display = 'none'; $('state').style.display = 'block'; state(); };
+draw();
+</script>
+</body></html>

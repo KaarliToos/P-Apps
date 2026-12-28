@@ -8,3 +8,9 @@
 - **Barre du bas :** Accueil · Outils · Shop · Roue · Profil (onglets verrouillés grisés avec cadenas).
 - **Thème sombre :** fond #19163D, barre d'état assortie (Lot 2). Clair par défaut, « Auto » disponible dans Réglages.
 - **Mouvement :** respecte « Réduire les animations » (26 règles `prefers-reduced-motion`).
+
+## Ajouts v34
+- **Chips de choix** (moments) : 44 px de haut, contour 2 px, sélection = jaune #FFDA43 + ombre 2 px.
+- **Lien d'action secondaire** dans une carte : bouton pointillé pleine largeur (`.x1plan`), jamais au-dessus d'un autre bouton.
+- **Zones tactiles agrandies** (`::after` inset −7 px) : le bouton doit être `position:relative`, sinon la zone s'étale sur le parent.
+- **Badge SIMULATION** violet #7C59D1 quand l'app tourne dans le studio.

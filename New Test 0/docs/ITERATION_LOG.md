@@ -1,21 +1,24 @@
 # ITERATION LOG — New Test 0
 
-Format par cycle : problème → solutions envisagées → choix → test → résultat.
+## Lot 1 · cycles 1–5 (autre conversation, 28/12 matin)
+Fredoka intégrée, icône iPhone, stockage protégé, carte « Mes données », zones tactiles.
 
-## Lot 1 · cycles 1–5 (fait avant le 28/12 13:30, trouvé dans le code, pas encore poussé sur GitHub)
-- Police Fredoka intégrée dans le fichier (plus besoin d'internet).
-- Icône iPhone (apple-touch-icon) + manifeste.
-- Stockage protégé : `navigator.storage.persist()` au premier toucher (Safari peut vider le stockage d'un site peu visité).
-- Sauvegarde complète : Profil → « Mes données » → code `UNLOCK1.…` à copier / restaurer (sauvegarde automatique avant restauration).
-- Zones tactiles ≥ 44 px sur les petits boutons, textes jamais sous 11 px.
+## v33 · 10 corrections (autre conversation, branche `dev/new-test-0-v33`, 28/12 13h35–14h08)
+Police sans Google, effacement complet des données, alerte si la sauvegarde échoue, import vérifié avec retour arrière, installable + hors connexion + annonce de mise à jour, fenêtres VoiceOver, taille du texte Auto/A/A+/A++, 47 défauts axe-core → 0, niveau cohérent, crayon déplacé.
 
-## Lot 2 · cycles 6–10 (28/12/2026)
-**Audit avant :** chargement 0,5 s en local, 52 scripts, 2,1 Mo, aucune erreur JS sur le parcours complet.
+## Lot 2 · cycles 6–10 (cette conversation, 28/12 14h)
+Champs sans zoom iOS, haptique iOS 18+, barre d'état qui suit le thème de l'app, test `smoke.mjs`.
+⚠️ Les deux conversations ont travaillé en même temps : fusion faite dans la v34.
 
-- **Cycle 6 · zoom iPhone.** Problème : le champ de sauvegarde du Lot 1 est en 13 px → Safari zoome la page quand on le touche. Solutions : agrandir ce champ seulement / règle générale iOS. Choix : règle générale limitée à iOS (`@supports (-webkit-touch-callout:none)`) → tous les champs ≥ 16 px sur iPhone, rien ne change ailleurs. + zone tactile 44 px pour « Autre conseil ›» (17 px de haut).
-- **Cycle 7 · haptique.** Problème : 35 vibrations dans l'app, mais Safari iOS n'a pas `navigator.vibrate` → rien ne vibrait sur iPhone. Choix : sur iOS 18+, un interrupteur natif invisible (`<input switch>`) donne un « tic » ; on l'active quand l'app demande une vibration, pendant un geste. Limite : pas de vibration hors geste (ex. fin de pomodoro écran éteint).
-- **Cycle 8 · barre d'état.** Ajout de `theme-color` qui suit le thème (crème / bleu nuit) ; style de barre d'état ajusté en sombre.
-- **Cycle 9 · hors connexion (Vercel).** `sw.js` : réseau d'abord (toujours la dernière version), copie gardée pour ouvrir l'app sans connexion depuis l'écran d'accueil. Inactif dans l'aperçu Claude.
-- **Cycle 10 · test automatique + docs.** `tests/smoke.mjs` : premier lancement complet, puis tous les onglets à 360/390/430 px, clair et sombre, tout verrouillé et tout débloqué ; vérifie erreurs JS, débordement horizontal, champs < 16 px, données gardées, barre d'état. 9 docs créés.
+## Lot 3 (autre conversation, publié dans l'artifact vers 16 h, pas sur GitHub)
+Croix des fenêtres toujours visible (iPhone SE), points de l'accueil plus faciles à toucher, messages jamais plus larges que l'écran, texte des annonces corrigé. **Repris tel quel dans la v34.**
 
-**Résultat :** test automatique ✓ sur la nouvelle version (l'ancienne échoue seulement sur la barre d'état). Non vérifié sur iPhone réel : haptique et hors connexion à tester par Charles.
+## X10000 · lot A (28/12 après-midi)
+| Cycle | Problème | Choix | Vérifié |
+|---|---|---|---|
+| A1 | Deux versions concurrentes sur GitHub et l'artifact | Fusion : v33 comme base + Lot 2 en module ; `sw.js` de la v33 gardé, double enregistrement retiré ; haptique seulement iOS ≥ 18 (avant : l'interrupteur reste masqué comme dans la v33) | smoke ✓ |
+| A2 | Pas de test de masse reproductible | `tests/lab.mjs` : 20 personas (débutant → fondateur), graines enregistrées, saisies piégées (XSS, emoji, 400 caractères, négatifs), absence de 30 jours simulée, hors connexion, 320 → 1440 px | 60 sessions, 2 327 actions, 0 problème |
+| A3 | Les 3 actions du jour sans moment précis | « 🧭 Quand vas-tu les faire ? » : un moment par action (réveil, café, déjeuner, retour, coucher), affiché sous l'action. Base : plans « si-alors », 94 études, d ≈ 0,65 | clic, sauvegarde, rechargement ✓ |
+| A4 | iPhone SE (320 px) : actions tassées à côté de l'anneau | Sous 350 px, les actions passent sous l'anneau | capture ✓ |
+| A5 | **Bug** : toucher n'importe où dans la carte « 3 anneaux » ouvrait « Modifier mes anneaux » (zone tactile ::after du bouton ⚙ étalée sur toute la carte) | Le bouton redevient `position:relative` | `elementFromPoint` ✓ |
+| A6 | Pas d'outil pour voir l'app sur plusieurs appareils sans toucher ses données | `studio.html` : appareils, profils fictifs, thème, langue, connexion, état du projet lu dans `docs/` ; bac à sable `?sandbox=` isolé (`NT0SBX_`) | ouvert dans le navigateur ✓ |

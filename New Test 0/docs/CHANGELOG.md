@@ -1,11 +1,13 @@
 # CHANGELOG — New Test 0
-
-## Lot 2 · 28/12/2026
-- iPhone : les champs ne font plus zoomer la page ; « Autre conseil › » plus facile à toucher.
-- iPhone : les vibrations de l'app marchent (iOS 18+).
-- La barre d'état prend la couleur de l'app (clair / sombre).
-- Version Vercel : s'ouvre aussi sans réseau (`sw.js`).
-- Nouveau test automatique `tests/smoke.mjs` et dossier `docs/`.
-
+## v34 · X10000 lot A (28/12/2026)
+- Nouveau : « Quand vas-tu les faire ? » pour les 3 actions du jour.
+- Corrigé : toucher la carte des anneaux n'ouvre plus les réglages par erreur.
+- iPhone SE : les 3 actions passent sous l'anneau.
+- Fusion v33 + Lot 2 (un seul cache hors connexion, haptique iOS 18+).
+- Nouveau pour le fondateur : `studio.html` (aperçu par appareil + état du projet), `tests/lab.mjs`.
+## v33 (autre conversation)
+Données protégées, import sûr, installable, VoiceOver, taille du texte, accessibilité.
+## Lot 2
+Champs sans zoom, haptique, barre d'état.
 ## Lot 1
-- Fredoka intégrée, icône iPhone, stockage protégé, sauvegarde complète par code.
+Fredoka intégrée, icône, stockage protégé, sauvegarde.

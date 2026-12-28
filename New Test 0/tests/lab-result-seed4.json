@@ -1,0 +1,127 @@
+{
+ "url": "http://localhost:8765/index.html",
+ "seed": 4,
+ "sessions": [
+  {
+   "persona": "debutant",
+   "seed": 4000,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "perdu",
+   "seed": 4001,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "expert",
+   "seed": 4002,
+   "acts": 30,
+   "errs": 0
+  },
+  {
+   "persona": "stats",
+   "seed": 4003,
+   "acts": 30,
+   "errs": 0
+  },
+  {
+   "persona": "sportif",
+   "seed": 4004,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "demotive",
+   "seed": 4005,
+   "acts": 29,
+   "errs": 0
+  },
+  {
+   "persona": "presse",
+   "seed": 4006,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "deux-minutes",
+   "seed": 4007,
+   "acts": 29,
+   "errs": 0
+  },
+  {
+   "persona": "ado",
+   "seed": 4008,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "senior",
+   "seed": 4009,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "accessibilite",
+   "seed": 4010,
+   "acts": 29,
+   "errs": 0
+  },
+  {
+   "persona": "anti-jeu",
+   "seed": 4011,
+   "acts": 30,
+   "errs": 0
+  },
+  {
+   "persona": "gamer",
+   "seed": 4012,
+   "acts": 29,
+   "errs": 0
+  },
+  {
+   "persona": "retour-30j",
+   "seed": 4013,
+   "acts": 30,
+   "errs": 0
+  },
+  {
+   "persona": "fidele-1an",
+   "seed": 4014,
+   "acts": 30,
+   "errs": 0
+  },
+  {
+   "persona": "hors-ligne",
+   "seed": 4015,
+   "acts": 30,
+   "errs": 0
+  },
+  {
+   "persona": "prive",
+   "seed": 4016,
+   "acts": 28,
+   "errs": 0
+  },
+  {
+   "persona": "tablette",
+   "seed": 4017,
+   "acts": 29,
+   "errs": 0
+  },
+  {
+   "persona": "desktop",
+   "seed": 4018,
+   "acts": 29,
+   "errs": 0
+  },
+  {
+   "persona": "fondateur",
+   "seed": 4019,
+   "acts": 28,
+   "errs": 0
+  }
+ ],
+ "issues": {}
+}

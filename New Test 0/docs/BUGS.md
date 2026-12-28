@@ -1,12 +1,16 @@
-# BUGS
+# BUGS / PROBLÈMES OUVERTS
 
-| # | Statut | Description | Lot |
-|---|---|---|---|
-| 1 | ✅ corrigé | Champ « code de sauvegarde » en 13 px → zoom de Safari sur iPhone | Lot 2 · C6 |
-| 2 | ✅ corrigé | Lien « Autre conseil › » : zone tactile de 17 px | Lot 2 · C6 |
-| 3 | ✅ corrigé | Aucune vibration sur iPhone (navigator.vibrate absent sur iOS) | Lot 2 · C7 |
-| 4 | ✅ corrigé | Pas de couleur de barre d'état (theme-color absent) | Lot 2 · C8 |
-| 5 | ✅ corrigé | Version Vercel inutilisable sans réseau | Lot 2 · C9 |
-| 6 | ouvert | Météo affiche « 🌤️ ? » sans ville ni réseau : peu clair | — |
-| 7 | ouvert | Le code de sauvegarde n'est pas chiffré (base64) : quiconque le lit voit les données | Lot 8 |
-| 8 | à vérifier | Haptique : nécessite iOS 18+ (l'iPhone de test est en 16.7 → rien ne change dessus) | — |
+| Gravité | Problème | État |
+|---|---|---|
+| Haute | Données seulement dans le navigateur ; Safari peut les effacer si l'app n'est pas installée et pas ouverte longtemps | Ouvert — parade : installer + exporter ; vraie solution = compte / synchro (accord) |
+| Moyenne | Trois monnaies (XP, LumiCoin, pièces de to-do) + ancienne formule de niveau pour tenues / codes | Ouvert — Q4 |
+| Moyenne | Accueil très long une fois tout débloqué (~2 900 px) | Lot B |
+| Moyenne | Rappels seulement app ouverte | Plan G |
+| Moyenne | Ordinateur : colonne de téléphone au milieu de l'écran | Plan F |
+| Moyenne | 2 Mo, ~60 modules empilés | Suivi |
+| Basse | Bouton Réglages sur une 2e ligne en haut | Lot B |
+| Basse | Quelques textes à 9–10 px (roue, avancement) | Ouvert |
+| Basse | Codes promo « bientôt » affichés comme débloqués | Ouvert |
+| — | ✅ Carte des anneaux : toucher le vide ouvrait « Modifier mes anneaux » | Corrigé v34 |
+| — | ✅ iPhone SE : actions tassées | Corrigé v34 |
+| — | ✅ Champs < 16 px (zoom), vibration absente sur iPhone, barre d'état | Corrigé Lot 2 / v33 |

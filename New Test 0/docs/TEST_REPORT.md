@@ -1,10 +1,26 @@
 # TEST REPORT
 
-## 28/12/2026 · Lot 2
-- `node tests/smoke.mjs` (Chromium headless, mode mobile tactile) : **✓ tout bon**.
-  - Premier lancement complet : Bienvenue → onboarding (prénom, âge, domaine, 3 actions, maintenir, 1re victoire) → accueil.
-  - Onglets ouverts sans erreur JS ni débordement : 360, 390, 430 px clair, 390 px sombre (profil neuf : 2 onglets ouverts) ; 360 clair et 390 sombre tout débloqué (5 pages).
-  - Données gardées (17 clés), barre d'état #F7F2E8.
-- Même test sur la version d'avant : échoue seulement sur l'absence de `theme-color` (attendu).
-- **Pas testé :** iPhone réel, Safari WebKit (seulement Chromium), VoiceOver, hors connexion réel sur Vercel, haptique. Ce sont des tests à faire par Charles (voir rapport).
-- Aucun test utilisateur réel : les notes de QUALITY_SCORE sont une évaluation interne.
+## v34 · 28/12/2026 (Chromium headless, mode mobile tactile — **pas un vrai iPhone, pas Safari**)
+| Test | Résultat |
+|---|---|
+| `tests/smoke.mjs` : 1er lancement complet + onglets à 360/390/430, clair/sombre, verrouillé/tout débloqué | ✓ tout bon |
+| `tests/lab.mjs` graines 1, 2, 3 : 80 sessions (graines 1–4), 20 personas, 2 905 actions au hasard, saisies piégées, absence 12 / 30 j, hors connexion, 320 → 1 440 px | 0 erreur JS, 0 XSS, 0 écran bloqué, 0 débordement, 0 perte au rechargement |
+| Moments « Quand… » : choisir, fermer, recharger | ✓ gardé |
+| Carte des anneaux : ce qui est sous le doigt | ✓ le bon bouton |
+| Captures 320 / 390 / 768 / 1 440 | 320 corrigé ; 1 440 = colonne étroite (connu) |
+| Studio : ouverture, profils, bac à sable | ✓ dans Chromium |
+Pas de lint / typage : pas d'outillage dans ce projet (fichier HTML unique).
+
+## v33 (autre conversation)
+26/26 contrôles, 16 000 actions, axe-core 47 → 0 défaut. Scripts dans `tests/new-test-0/` (racine du dépôt).
+
+## Tester sur ton iPhone (2 min)
+1. Safari → https://new-test-0.vercel.app → Partager → « Sur l'écran d'accueil ».
+2. Ouvre l'app depuis l'icône. Mode avion → ferme → rouvre : elle doit s'ouvrir.
+3. Accueil → « 🧭 Quand vas-tu les faire ? » → choisis un moment → il s'affiche sous l'action.
+4. Touche le blanc de la carte des anneaux : rien ne doit s'ouvrir.
+5. Touche un champ (ex. Profil → Mes données) : l'écran ne doit pas zoomer.
+6. Réglages iOS → Accessibilité → texte plus grand → reviens : le texte suit (réglage « Auto »).
+
+## Tester sur ordinateur
+https://new-test-0.vercel.app/studio.html → choisis l'appareil, le profil, clair/sombre, la connexion. Les données du studio sont à part.

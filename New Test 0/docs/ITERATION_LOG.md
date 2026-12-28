@@ -19,3 +19,8 @@ Format par cycle : problème → solutions envisagées → choix → test → r�
 - **Cycle 10 · test automatique + docs.** `tests/smoke.mjs` : premier lancement complet, puis tous les onglets à 360/390/430 px, clair et sombre, tout verrouillé et tout débloqué ; vérifie erreurs JS, débordement horizontal, champs < 16 px, données gardées, barre d'état. 9 docs créés.
 
 **Résultat :** test automatique ✓ sur la nouvelle version (l'ancienne échoue seulement sur la barre d'état). Non vérifié sur iPhone réel : haptique et hors connexion à tester par Charles.
+
+## Lot 3 · cycles 11–13 (28/12/2026) — moteur X10000
+- **Cycle 11 · Virtual User Lab.** `tests/virtual_users.mjs` : 7 profils (pressé, explorateur, nuit, petit écran 320, grand iPhone, tablette, bureau), gestes au hasard mais **rejouables par graine**, actions destructives exclues. Signale : erreurs JS, blocages, débordements, zones < 24 px. Résultat réel sur main : 21 utilisateurs, 1 025 gestes, 0 erreur JS, **1 blocage**, **2 débordements**, points de l'accueil à 9 px.
+- **Cycle 12 · corrections.** (a) Blocage : sur 375×667, « Mon chemin » fait défiler la fenêtre et la croix ✕ sortait de l'écran (−171 px) → titre + croix collés en haut de toutes les fenêtres. (b) Message de gain : il collait les textes (« +1 LCQuête terminéeTon aventure… ») car il lisait le texte d'un élément caché → lit seulement la ligne principale ; les messages ne dépassent plus l'écran (débordait de 67 px de chaque côté). (c) Points de l'accueil : zone 9 → 33 px de haut.
+- **Cycle 13 · vérification.** Même graine #7 : avant bloqué après 26 gestes, après 50/50. 28 utilisateurs / 1 399 gestes : 0 erreur, 0 blocage, 0 débordement. Smoke ✓. 8 tailles du brief capturées (`tests/baseline.py`) : 0 débordement, 0 erreur.

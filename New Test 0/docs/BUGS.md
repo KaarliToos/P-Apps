@@ -10,3 +10,8 @@
 | 6 | ouvert | Météo affiche « 🌤️ ? » sans ville ni réseau : peu clair | — |
 | 7 | ouvert | Le code de sauvegarde n'est pas chiffré (base64) : quiconque le lit voit les données | Lot 8 |
 | 8 | à vérifier | Haptique : nécessite iOS 18+ (l'iPhone de test est en 16.7 → rien ne change dessus) | — |
+| 9 | ✅ corrigé | Petit iPhone : fenêtre « Mon chemin » sans croix visible → utilisateur bloqué (trouvé par l'utilisateur virtuel n°7) | Lot 3 · C12 |
+| 10 | ✅ corrigé | Message de gain : textes collés + 67 px hors écran | Lot 3 · C12 |
+| 11 | ✅ corrigé | Points de l'accueil : zone tactile 9 px | Lot 3 · C12 |
+| 12 | ouvert | 7 petits textes < 11 px dans l'onboarding (toutes tailles) | — |
+| 13 | ouvert | Sur ordinateur, l'onboarding reste une colonne étroite au milieu d'un grand vide | — |

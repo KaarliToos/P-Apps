@@ -9,3 +9,8 @@
 
 ## Lot 1
 - Fredoka intégrée, icône iPhone, stockage protégé, sauvegarde complète par code.
+
+## Lot 3 — 28/12/2026 (branche dev/x10000-lot3)
+- Virtual User Lab (utilisateurs virtuels rejouables) + captures aux 8 tailles.
+- Fenêtres : titre et croix toujours visibles. Messages de gain lisibles et dans l'écran. Points de l'accueil plus faciles à toucher.
+- AGENTS.md, PROJECT_STATE.md, RESEARCH_DATABASE.md.

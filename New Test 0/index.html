@@ -17,6 +17,15 @@ window.__TEST_APP=1})();</script><style>.top .logo small::after{content:' · NEW
 nav b,.tabbar b{font-size:max(11px,1em)}
 .bk-card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bk-card textarea{width:100%;min-height:70px;margin-top:8px;font:500 13px Fredoka,system-ui;border:2px solid #19163D;border-radius:12px;padding:8px;background:#fff;color:#19163D}
 .bk-card .bk-btn{min-height:44px;padding:8px 14px;border:3px solid #19163D;border-radius:14px;background:#FFDA43;font:700 15px Fredoka,system-ui;color:#19163D;box-shadow:0 3px 0 #19163D}.bk-card .bk-btn.alt{background:#fff}
+</style><style id="lot3-css">
+/* Lot 3 · trouvé par le Virtual User Lab (tests/virtual_users.mjs) */
+/* le titre et la croix des fenêtres restent visibles quand on fait défiler (iPhone SE : la croix sortait de l'écran) */
+#sheetin>h2:first-child{position:sticky;top:0;z-index:5;background:inherit;margin-top:0;padding-top:6px;padding-bottom:6px}
+/* points de l'accueil : 9 px de haut → zone de 33 px */
+#wlc .wdots i{position:relative}
+#wlc .wdots i::after{content:'';position:absolute;inset:-12px -3px}
+/* messages : jamais plus larges que l'écran */
+.toast{white-space:normal!important;max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center}
 </style></head><body>
 <title>New Test0</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -8738,7 +8747,7 @@ var oAs=ACT.aset;if(oAs)ACT.aset=function(){var r=oAs.apply(this,arguments);try{
 var oT=ACT.tab;ACT.tab=function(){document.documentElement.classList.add('tabin');clearTimeout(window.__tabin);window.__tabin=setTimeout(function(){document.documentElement.classList.remove('tabin')},700);return oT.apply(this,arguments)};
 /* gains d'XP pendant qu'une fenêtre est ouverte : petit toast au lieu d'un grand pop-up par-dessus */
 (function(){var last='',lt=0;setInterval(function(){var u=document.getElementById('ucel');if(!u||!u.classList.contains('on')||!document.querySelector('#sheet.on'))return;document.documentElement.classList.add('ucq');clearTimeout(window.__ucq);window.__ucq=setTimeout(function(){document.documentElement.classList.remove('ucq')},2600);
- var t=(u.innerText||'').split('\n').filter(Boolean)[0]||'';t=t.trim();if(t&&(t!==last||Date.now()-lt>4000)){last=t;lt=Date.now();try{toast('✨ '+t)}catch(e){}}},150)})();
+ var t=((u.querySelector('b')||u.querySelector('small')||u).textContent||'');/* lot3 : innerText d'un élément caché colle tout le texte */t=t.trim();if(t&&(t!==last||Date.now()-lt>4000)){last=t;lt=Date.now();try{toast('✨ '+t)}catch(e){}}},150)})();
 window.V29={MD:MD,TPL:TPL,ideas:function(){return ID},adapt:function(){return AD},adaptDue:adaptDue,media:function(){return MS}};
 try{render()}catch(e){}
 })();

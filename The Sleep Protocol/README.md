@@ -1,3 +1,3 @@
-# The Sleep Protocol
+# THE Protocol Sleep Test 3
 
-App sommeil de THE Protocol : présentation par Lumi, protocole de 31 jours, journal de sommeil, outils et aventure.
+App sommeil de THE Protocol, avec Lumi : 31 jours, journal, outils et aventure. Pour reprendre le projet, commencer par docs/ROADMAP.md.

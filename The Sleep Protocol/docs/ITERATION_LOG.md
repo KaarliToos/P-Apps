@@ -1,0 +1,12 @@
+# Journal des cycles
+## Lot 1, 28/12/2026
+| Cycle | Problème trouvé | Choix | Preuve |
+|---|---|---|---|
+| 1 | Une sauvegarde abîmée bloquait l'app ou effaçait tout | Lecture qui répare, copie de secours gardée | 3 sauvegardes abîmées ouvertes sans erreur |
+| 2 | Les nuits ne vivent que dans un navigateur, sans rappel | Rappel de copie dès 7 nuits, alerte si rien ne s'enregistre, restauration confirmée avec ancienne copie | tests lot 1 |
+| 3 | Clavier et VoiceOver sortaient des fenêtres et perdaient leur place | Focus gardé, fond bloqué, titres et noms | 12 tabulations restent dans la fenêtre |
+| 4 | Textes trop pâles ou petits, boutons sous 44 px | Couleurs, tailles et zones agrandies | axe : 4 types de défauts, puis 0 |
+| 5 | Le texte ne suivait pas la taille choisie | Réglage Auto, Normal, Grand, Max. Auto suit iPhone | 320, 375 et 390 px sans débordement en Max |
+| 6 | Lumi disait la même chose à tout le monde | Message selon l'heure et la dernière nuit (règles locales) | messages différents vérifiés |
+| 7 | Histoires seulement à lire, écran qui s'éteint | Voix du téléphone, écran allumé pendant respiration et scan | simulé, à vérifier sur iPhone |
+| 8 | Pas installable, rien sans réseau | Icône, manifeste, mode hors connexion (version web seulement) | rouverte serveur coupé dans Chrome |

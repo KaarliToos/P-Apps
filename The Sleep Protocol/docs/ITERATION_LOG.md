@@ -10,3 +10,13 @@
 | 6 | Lumi disait la même chose à tout le monde | Message selon l'heure et la dernière nuit (règles locales) | messages différents vérifiés |
 | 7 | Histoires seulement à lire, écran qui s'éteint | Voix du téléphone, écran allumé pendant respiration et scan | simulé, à vérifier sur iPhone |
 | 8 | Pas installable, rien sans réseau | Icône, manifeste, mode hors connexion (version web seulement) | rouverte serveur coupé dans Chrome |
+
+## Lot 2, 28/12/2026
+| Cycle | Problème trouvé | Choix | Preuve |
+|---|---|---|---|
+| 9 | Mal dormir rapportait moins, et il fallait de mauvaises nuits pour finir le bestiaire | Gain fixe, poses indépendantes | EXPERIMENTS.md, E1 |
+| 10 | Une seule expérience pour tout le monde | Simple, Jeu, Expert | lot2.py |
+| 11 | Retour après une absence sans un mot | Accueil doux, on reprend au même jour | lot2.py |
+| 12 | Safari peut effacer les données d'un site peu visité | Guide « écran d'accueil », version web | affichage non testé sur iPhone |
+| 13 | Ordinateur : colonne étroite de téléphone | Menu à gauche, deux colonnes, Alt+1 à 4 | 144 écrans |
+| 14 | Les chiffres peuvent stresser | Phrase sur le ressenti, détails et export en Expert | lot2.py |

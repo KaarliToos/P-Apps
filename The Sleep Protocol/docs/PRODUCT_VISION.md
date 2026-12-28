@@ -7,4 +7,4 @@ THE Protocol Sleep Test 3 : mieux dormir, un petit pas par jour, avec Lumi. Modu
 - Bien-être, pas de diagnostic ni de promesse médicale. Mode protecteur pour les 13-17 ans.
 - Pas de pay-to-win, pas de FOMO, pas de récompense juste pour ouvrir l'app.
 
-À confirmer par le fondateur : voir QUESTIONS_FOR_FOUNDER.md.
+À confirmer par le fondateur : voir FOUNDER_QUESTIONS.md.

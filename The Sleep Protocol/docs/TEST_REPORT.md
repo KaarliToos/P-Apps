@@ -1,12 +1,19 @@
 # Tests du 28/12/2026
-Outil : Playwright avec Chrome sur ordinateur, taille téléphone. **Aucun test sur un vrai iPhone ni avec VoiceOver.**
+Playwright avec Chrome sur ordinateur, tailles simulées. **Aucun vrai iPhone, ni VoiceOver, ni utilisateur.** Pas de lint, de types ni de build dans ce projet.
 
-- Audit axe (WCAG A et AA, bonnes pratiques) : 10 écrans en clair et en nuit, plus l'intro. 0 défaut restant. Un outil automatique ne voit pas tout.
-- Parcours complet des 31 jours, minuit passé, effacement, ancien utilisateur ado en 320 px : réussi.
-- 16 contrôles des nouveautés : 16 réussis. Voix et écran allumé testés avec des simulations.
-- Texte Max en 320, 375 et 390 px : aucun débordement.
-- Rendu avec 365 nuits : environ 4 ms sur ordinateur.
-- Hors connexion : l'app se rouvre avec le serveur coupé (Chrome).
+| Test | Résultat |
+|---|---|
+| parcours.py, graines 1001 à 2000, 14 jours chacun | 1000 parcours, 265 803 actions, 10 095 nuits, 0 erreur |
+| economie.py, 5 profils, 365 jours | voir EXPERIMENTS.md |
+| ecrans.py, 8 tailles, clair et nuit, 9 écrans | 144 écrans, aucun débordement |
+| axe sur 36 de ces écrans | 1 alerte : le message « Nouveau badge » mesuré pendant qu'il s'efface. Pas un défaut. |
+| audit.py | 0 défaut |
+| lot1.py et lot2.py | 16 sur 16 et 9 sur 9 |
+| 31jours.py | réussi |
+| Hors connexion | l'app se rouvre serveur coupé |
+
+Simulé : voix, écran qui reste allumé. Non vérifié : guide d'installation sur iPhone, taille du texte iOS.
+10 000 parcours étaient l'horizon demandé : 1000 lancés. Le simulateur accepte n'importe quel nombre.
 
 ## À faire sur iPhone
 1. Ajouter à l'écran d'accueil et ouvrir en mode avion.

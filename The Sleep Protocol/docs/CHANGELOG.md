@@ -1,4 +1,10 @@
 # Versions
+## Test 3, lot 2 (28/12/2026)
+- Chaque nuit notée rapporte pareil. Bestiaire à compléter sans mauvaise nuit.
+- Affichage Simple, Jeu ou Expert.
+- Version tablette et ordinateur.
+- Accueil après une absence, guide d'installation iPhone, export pour tableur.
+
 ## Test 3, lot 1 (28/12/2026)
 - Sauvegarde réparée toute seule, rappel de copie, restauration confirmée.
 - Histoires lues à voix haute, écran allumé pendant les exercices.

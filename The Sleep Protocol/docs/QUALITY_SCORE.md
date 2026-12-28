@@ -1,16 +1,20 @@
-# Note interne
-Notre propre évaluation, sans test utilisateur.
+# Note interne sur 1000
+Aucun test utilisateur. La note /100 du lot 1 (68) utilisait une autre grille : ne pas comparer.
 
-| Critère | Avant | Après | Pourquoi |
-|---|---|---|---|
-| Design | 7 | 7 | inchangé, Aventure encore longue |
-| UX | 6 | 7 | fenêtres qui gardent leur place |
-| iPhone | 4 | 6 | installable, texte réglable, pas encore testé en vrai |
-| Utilité quotidienne | 6 | 7 | histoires à écouter |
-| Intelligence de Lumi | 3 | 4 | quelques règles, pas d'IA |
-| Gamification | 7 | 7 | monnaie sans usage |
-| Performances | 8 | 8 | environ 4 ms par écran |
-| Stabilité | 5 | 8 | sauvegardes abîmées réparées |
-| Sécurité et confidentialité | 6 | 6 | tout reste local, pas de chiffrement ni de synchronisation |
-| Accessibilité | 4 | 8 | 0 défaut axe, VoiceOver à tester |
-| **Total** | **56** | **68** | |
+Grille par domaine : 0-25 absent, 26-50 partiel, 51-70 correct, 71-85 solide et testé, 86-100 prouvé avec de vrais utilisateurs ou appareils.
+
+| Domaine | Avant lot 2 | Après | Preuve ou manque | Confiance |
+|---|---|---|---|---|
+| Utilité réelle | 65 | 68 | outils et 31 jours ; effet jamais mesuré | faible |
+| Expérience utilisateur | 68 | 73 | 1000 parcours, 3 affichages | moyenne |
+| Direction artistique | 70 | 72 | captures 8 tailles | moyenne |
+| Mobile | 62 | 63 | jamais essayé sur iPhone | faible |
+| Web | 25 | 68 | deux colonnes, clavier | moyenne |
+| Gamification | 62 | 72 | économie simulée ; poussière sans usage | moyenne |
+| Lumi et personnalisation | 38 | 42 | règles locales seulement | moyenne |
+| Performance et stabilité | 78 | 82 | 0 erreur sur 265 803 actions | bonne |
+| Sécurité et confidentialité | 58 | 58 | tout est local, sans chiffrement ni synchronisation | moyenne |
+| Accessibilité | 76 | 78 | axe sans défaut réel ; VoiceOver non testé | moyenne |
+| **Total** | **602** | **676** | | |
+
+Bloquant pour valider : perte de données, faille, plantage. Aucun connu.

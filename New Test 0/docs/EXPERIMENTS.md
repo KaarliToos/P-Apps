@@ -13,3 +13,12 @@
 
 ## E2 · Semaines actives au lieu de séries (proposée)
 Inspirée de R2. Variante A : série actuelle · B : « 4 jours sur 7 » · C : calendrier sans chiffre. À tester d'abord dans le studio, puis chez Charles.
+
+## E3 · Lumi du jour (v35, à lancer)
+- **Hypothèse :** une seule action adaptée à l'énergie fait agir plus les jours « énergie basse ».
+- **Mesure :** part des jours « basse » avec au moins 1 action cochée (`protocol_mem_v1` + `protocol_prog_v1`), 14 jours, chez Charles et des testeurs volontaires.
+- **Réussite :** au moins 1 jour bas sur 2. **Abandon :** « Pas aujourd'hui » plus d'un jour sur deux.
+- **Limite :** les robots du labo cliquent au hasard : ils prouvent que rien ne casse, pas que ça aide.
+
+## E4 · Découvrir par défaut pour les nouveaux ? (proposée)
+Aujourd'hui « Jouer » reste le réglage de départ, pour ne rien changer sans accord.

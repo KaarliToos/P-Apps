@@ -12,6 +12,7 @@ Instructions permanentes pour toute IA qui reprend ce dossier.
    node tests/smoke.mjs http://localhost:8765/index.html
    node tests/lab.mjs http://localhost:8765/index.html 20 40 <graine>
    ```
+   Sur la durée (Python + Playwright, dans `tests/`) : `python3 journeys.py 4 30`, puis `python3 studio.py`.
    (Playwright requis : `npm i playwright`.)
 6. **Publier** : branche → PR → squash merge sur `main` (Vercel `new-test-0` se met à jour), puis artifact New Test0. Pas de production ailleurs sans accord.
 7. **Données** : préfixe `NEWTEST__` (vraies données), `NT0SBX_*` (studio). Ne jamais effacer de vraies données.

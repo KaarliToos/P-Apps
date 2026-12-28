@@ -6,8 +6,8 @@ L'horizon de 10 000 cycles est un rythme, pas un compteur. Chaque cycle doit am�
 |---|---|---|---|
 | 0 | 1–10 + v33 | Stabilité, données, iPhone, accessibilité | ✅ |
 | 1 | A (6 cycles) | Fusion, labo de test, moments, studio | ✅ v34 |
-| 2 | B–D | Accueil simple (DISCOVER/PLAY/MASTER), 1er lancement court, Lumi matin/soir | en attente Q2/Q3 (B possible tout de suite) |
-| 3 | E–F | Économie unifiée + simulation 1 an ; version ordinateur | Q4 |
+| 2 | B–D | Accueil simple ✅ et Lumi matin/soir ✅ (v35) ; 1er lancement court | Q3 |
+| 3 | E–F | Version ordinateur ✅ (v35) ; économie unifiée, buts après 3 000 XP | Q4 |
 | 4 | G–H | Notifications, compte/synchro, Premium | accords |
 | 5 | ensuite | Capacitor / App Store si l'usage est prouvé | accord + coût |
 

@@ -35,6 +35,8 @@ aside h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.
  <div><h3>Appareil</h3><div class="chips" id="devs"></div></div>
  <div><h3>Profil (données fictives)</h3><div class="chips" id="profs"></div></div>
  <div><h3>Thème</h3><div class="chips" id="themes"></div></div>
+ <div><h3>Moment</h3><div class="chips" id="hours"></div></div>
+ <div><h3>Affichage</h3><div class="chips" id="views"></div></div>
  <div><h3>Langue</h3><div class="chips" id="langs"></div></div>
  <div><h3>Connexion</h3><div class="chips" id="nets"></div></div>
  <div class="chips"><button type="button" id="reset">↺ Repartir de zéro</button><button type="button" id="newtab">↗ Ouvrir en grand</button></div>
@@ -49,30 +51,31 @@ aside h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.
 <script>
 const DEV = [['iphone-se', 'iPhone SE', 320, 568], ['iphone', 'iPhone 15', 390, 844], ['iphone-max', 'iPhone Pro Max', 430, 932], ['android', 'Android', 412, 915], ['ipad', 'iPad', 768, 1024], ['ipad-l', 'iPad paysage', 1024, 768], ['desktop', 'Ordinateur', 1440, 900], ['resp', 'Responsive', 0, 0]];
 const PROF = [['new', '🐣 Nouvel utilisateur'], ['regular', '🙂 Habituel'], ['expert', '🧠 Expert']];
+const HOURS = [['9', 'Matin'], ['14', 'Après-midi'], ['20', 'Soir']], VIEWS = [['d', 'Découvrir'], ['p', 'Jouer'], ['m', 'Maîtriser']];
 const THEMES = [['light', '☀️ Clair'], ['dark', '🌙 Sombre']], LANGS = [['fr', 'FR'], ['en', 'EN'], ['hu', 'HU']], NETS = [['on', '✅ Normale'], ['slow', '🐢 Lente'], ['off', '✈️ Hors connexion']];
-const st = Object.assign({ dev: 'iphone', prof: 'regular', theme: 'light', lang: 'fr', net: 'on' }, JSON.parse(sessionStorage.getItem('studio') || '{}'));
+const st = Object.assign({ dev: 'iphone', prof: 'regular', theme: 'light', lang: 'fr', net: 'on', h: '9', view: 'p' }, JSON.parse(sessionStorage.getItem('studio') || '{}'));
 const $ = id => document.getElementById(id);
 function chips(id, list, k) { $(id).innerHTML = ''; for (const [v, l] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.className = st[k] === v ? 'on' : ''; b.onclick = () => { st[k] = v; draw(); }; $(id).appendChild(b); } }
-const sbx = () => `${st.prof}-${st.theme}-${st.lang}`;
+const sbx = () => `${st.prof}-${st.theme}-${st.lang}-${st.view}`;
 /* Données fictives écrites seulement sous NT0SBX_<profil>__ (jamais NEWTEST__) */
 function seed(force) {
   const P = 'NT0SBX_' + sbx() + '__', has = Object.keys(localStorage).some(k => k.startsWith(P));
   if (has && !force) return; for (const k of Object.keys(localStorage)) if (k.startsWith(P)) localStorage.removeItem(k);
   const set = (k, v) => localStorage.setItem(P + k, typeof v === 'string' ? v : JSON.stringify(v));
   set('protocol_base_v1', { lang: st.lang, theme: st.theme, xp: st.prof === 'expert' ? 2400 : st.prof === 'regular' ? 320 : 0, tab: 'dashb' });
-  set('protocol_v23_light', '1');
+  set('protocol_v23_light', '1'); set('protocol_mem_v1', { d: {}, on: true, lv: st.view });
   if (st.prof === 'new') return;
   const today = new Date(), d = n => { const x = new Date(today); x.setDate(x.getDate() - n); return x.toISOString().slice(0, 10); };
-  set('protocol_welc_v1', { done: Date.now() }); set('protocol_intro_v1', { seen: true }); set('protocol_age_v1', 'adult');
+  set('protocol_welc_v1', { done: Date.now() }); set('protocol_dash_v1', { ci: {}, pri: {}, eve: {}, wel: true, tip: 0 }); set('protocol_intro_v1', { seen: true }); set('protocol_age_v1', 'adult');
   set('protocol_onb_v1', { st: 6, go: 0, _f: 1, name: st.prof === 'expert' ? 'Alex' : 'Sam', age: 'adult', w: 'perf', sel: [1, 7, 0] });
   const done = {}; for (let i = 1; i < (st.prof === 'expert' ? 40 : 6); i++) if (i % 4) done[d(i)] = [0, 1, 2].slice(0, 1 + (i % 3));
   set('protocol_prog_v1', { acts: [['🚶', 'Marcher 10 minutes'], ['🤸', '5 minutes de mouvement'], ['💧', "Boire 1,5 L d'eau"]], done, seen: ['u1'], onb: true, test: st.prof === 'expert' });
 }
 function draw() {
   sessionStorage.setItem('studio', JSON.stringify(st));
-  chips('devs', DEV.map(x => [x[0], x[1]]), 'dev'); chips('profs', PROF, 'prof'); chips('themes', THEMES, 'theme'); chips('langs', LANGS, 'lang'); chips('nets', NETS, 'net');
+  chips('devs', DEV.map(x => [x[0], x[1]]), 'dev'); chips('profs', PROF, 'prof'); chips('themes', THEMES, 'theme'); chips('langs', LANGS, 'lang'); chips('nets', NETS, 'net'); chips('hours', HOURS, 'h'); chips('views', VIEWS, 'view');
   seed(false);
-  const [, , w, h] = DEV.find(x => x[0] === st.dev), stage = $('stage'), url = `index.html?sandbox=${sbx()}${st.net !== 'on' ? '&net=' + st.net : ''}`;
+  const [, , w, h] = DEV.find(x => x[0] === st.dev), stage = $('stage'), url = `index.html?sandbox=${sbx()}&h=${st.h}${st.net !== 'on' ? '&net=' + st.net : ''}`;
   stage.innerHTML = ''; const box = document.createElement('div'); box.className = 'dev' + (w >= 1000 ? ' desk' : ''); const f = document.createElement('iframe'); f.src = url; f.title = 'Aperçu ' + st.dev;
   if (w) { f.width = w; f.height = h; } else { f.style.width = (stage.clientWidth - 60) + 'px'; f.style.height = (innerHeight - 140) + 'px'; }
   box.appendChild(f); stage.appendChild(box);

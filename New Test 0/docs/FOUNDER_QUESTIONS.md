@@ -14,3 +14,14 @@ Les deux conversations avaient posé 10 questions : voici les 5 qui changent le 
    A) gratuit + Premium de contenu (programmes, livres, Lumi IA, synchro), sans pay-to-win — ✅ recommandé · B) achat unique · C) 100 % gratuit, l'app fait vendre box et livres.
 
 Tu peux répondre autre chose que A/B/C. Groupe suivant : moment clé (matin / soir), notifications, compte et données, intégrations Apple, ce que tu utilises toi-même chaque jour.
+
+## Avantages et inconvénients (ajout v35)
+| Question | Recommandé | Pour | Contre |
+|---|---|---|---|
+| 1 | A | toutes les fonctions permises | moins de jeunes |
+| 2 | A | gratuit, privé, sans dépendance | moins bluffant qu'une vraie IA |
+| 3 | B | première action plus vite | moins de réglages au départ |
+| 4 | A | plus clair | change l'économie, il faut convertir les pièces |
+| 5 | A | revenu régulier | il faut du contenu Premium régulier |
+
+La v35 contient déjà la partie réversible de la Q2 (matin + soir, règles locales). Si tu choisis B ou C, on l'adapte ou on la coupe.

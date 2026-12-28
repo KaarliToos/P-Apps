@@ -22,3 +22,19 @@ Croix des fenêtres toujours visible (iPhone SE), points de l'accueil plus facil
 | A4 | iPhone SE (320 px) : actions tassées à côté de l'anneau | Sous 350 px, les actions passent sous l'anneau | capture ✓ |
 | A5 | **Bug** : toucher n'importe où dans la carte « 3 anneaux » ouvrait « Modifier mes anneaux » (zone tactile ::after du bouton ⚙ étalée sur toute la carte) | Le bouton redevient `position:relative` | `elementFromPoint` ✓ |
 | A6 | Pas d'outil pour voir l'app sur plusieurs appareils sans toucher ses données | `studio.html` : appareils, profils fictifs, thème, langue, connexion, état du projet lu dans `docs/` ; bac à sable `?sandbox=` isolé (`NT0SBX_`) | ouvert dans le navigateur ✓ |
+
+## X10000 · lots B, D, F (v35, conversation de la v33, 28/12 soir)
+Développés en parallèle de la v34, puis reconstruits par-dessus elle. Le studio et les documents de la v34 sont gardés ; le deuxième studio que j'avais écrit est abandonné.
+
+| Cycle | Problème | Choix | Vérifié |
+|---|---|---|---|
+| 7 | L'énergie du matin était notée mais ne servait à rien | Carte « Lumi du jour » : énergie → une seule action adaptée. Lit les moments « Quand… » de la v34 | robot ✓ |
+| 8 | Le soir ne menait nulle part | Journée en un mot → ce qui a gêné → « Tu peux fermer l'app » ; un obstacle noté 3 fois en 14 jours change le conseil | robot ✓ |
+| 9 | Mémoire de Lumi invisible | « Ce que Lumi retient » : voir, effacer un jour, tout effacer, couper | robot ✓ |
+| 10 | Accueil trop long | Découvrir / Jouer / Maîtriser | 3 090 → 903 px |
+| 11 | Colonne de téléphone sur ordinateur | 2 colonnes, touches 1 à 5 | 1 024 → 1 920 px ✓ |
+| 12 | PILLZ visible quand l'âge est inconnu | Masqué partout sauf adulte (Shop, codes, récompenses, montée de niveau) | robot ✓ |
+| 13 | **Bug** : en mode « Agencer », cocher une action ne comptait pas, sans rien dire | Changer de page termine ce mode | labo ✓ |
+| 14 | Pas de test sur la durée | `tests/journeys.py` : 20 profils jour par jour, horloge simulée, 30 ou 365 jours | voir TEST_REPORT |
+| 15 | Fusion avec la v34 | Règle iOS `max(16px,1em)` du Lot 2 retirée : elle ramenait les grands champs à 16 px (raisonné, pas vu dans Safari). Les champs restent à 16 px minimum grâce à la v33 | robot ✓ |
+| 16 | Studio : pas d'heure ni de mode d'affichage, visite d'accueil par-dessus l'aperçu | Moment (matin / après-midi / soir), Affichage, visite déjà faite pour les profils connus | 11/11 |

@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>New Test0</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="THE Protocol"><meta name="theme-color" content="#FBF6ED" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#120f24" media="(prefers-color-scheme:dark)"><style></style><script>/* THE Protocol New Test : stockage séparé (préfixe NEWTEST__) */
 (function(){var P='NEWTEST__',sb=(location.search.match(/[?&]sandbox=([a-z0-9-]{1,20})/)||[])[1],net=(location.search.match(/[?&]net=(off|slow)/)||[])[1];
 /* Studio du fondateur (X10000) : ?sandbox=nom → données de simulation à part (préfixe NT0SBX_nom__), jamais les vraies */
-if(sb){P='NT0SBX_'+sb+'__';document.documentElement.setAttribute('data-sandbox',sb);
+if(sb){P='NT0SBX_'+sb+'__';document.documentElement.setAttribute('data-sandbox',sb);var hh=(location.search.match(/[?&]h=(\d{1,2})\b/)||[])[1];if(hh){var R=Date,b0=new R();b0.setHours(+hh,30,0,0);var of=b0-R.now();window.Date=class extends R{constructor(){arguments.length?super(...arguments):super(R.now()+of)}static now(){return R.now()+of}}}
  if(net){var F=window.fetch;Object.defineProperty(navigator,'onLine',{configurable:true,get:function(){return net!=='off'}});
   window.fetch=function(u){var x=String(u&&u.url||u),same=x.indexOf('http')!==0||x.indexOf(location.origin)===0;if(net==='off'&&!same)return Promise.reject(new TypeError('offline (simulation)'));
    var a=arguments,t=this;return new Promise(function(ok,ko){setTimeout(function(){F.apply(t,a).then(ok,ko)},net==='slow'?2500:0)})}}}
@@ -193,19 +193,19 @@ var TXT={
   tips:['Coucou, moi c\'est Lumi 👋 Je t\'accompagne chaque jour.','Fais tes actions, gagne de l\'XP et monte de niveau ⭐','Ton niveau est en haut à droite. Touche-le pour voir ta progression.','En bas, tu trouves tous les espaces de l\'app.'],
   daily:['DAILY · Ma journée','Check-in · habitudes · priorités'],special:['SPÉCIAL · Smart Reminders','Rappels · alarmes'],fasting:['FASTING · Jeûne intermittent','Découvrir · suivre'],
   soon:'Bientôt ici',slot:'Zone à remplir',slotTxt:'Ce contenu arrive bientôt.',
-  sub:{tools:'Tes outils pour avancer chaque jour.',shop:'La box THE Protocol et PILLZ.',dash:'Ta progression en un coup d\'œil.',wheel:'L\'équilibre de ta vie, domaine par domaine.',prof:'Ton niveau, tes réglages.'},
+  sub:{tools:'Tes outils pour avancer chaque jour.',shop:'La box THE Protocol.',dash:'Ta progression en un coup d\'œil.',wheel:'L\'équilibre de ta vie, domaine par domaine.',prof:'Ton niveau, tes réglages.'},
   level:'Mon niveau',xpNext:'XP avant le niveau suivant',lang:'Langue',theme:'Thème',light:'Clair',dark:'Sombre',sys:'Auto',reset:'Effacer mes données',resetQ:'Tout effacer sur cet appareil ?',keep:'Garder',erase:'Effacer',erased:'Données effacées',settings:'Réglages',close:'Fermer',page:'Page'},
  en:{home:'Home',tools:'Tools',shop:'Shop',dash:'Dashboard',wheel:'Wheel',prof:'Profile',lvl:'Lvl',open:'Open',back:'Back',
   tips:['Hi, I\'m Lumi 👋 I\'m with you every day.','Do your actions, earn XP and level up ⭐','Your level is at the top right. Tap it to see your progress.','At the bottom you\'ll find every space of the app.'],
   daily:['DAILY · My day','Check-in · habits · priorities'],special:['SPECIAL · Smart Reminders','Reminders · alarms'],fasting:['FASTING · Intermittent fasting','Discover · track'],
   soon:'Coming soon',slot:'Space to fill',slotTxt:'This content is coming soon.',
-  sub:{tools:'Your tools to move forward every day.',shop:'THE Protocol box and PILLZ.',dash:'Your progress at a glance.',wheel:'Your life balance, area by area.',prof:'Your level, your settings.'},
+  sub:{tools:'Your tools to move forward every day.',shop:'THE Protocol box.',dash:'Your progress at a glance.',wheel:'Your life balance, area by area.',prof:'Your level, your settings.'},
   level:'My level',xpNext:'XP to next level',lang:'Language',theme:'Theme',light:'Light',dark:'Dark',sys:'Auto',reset:'Erase my data',resetQ:'Erase everything on this device?',keep:'Keep',erase:'Erase',erased:'Data erased',settings:'Settings',close:'Close',page:'Page'},
  hu:{home:'Kezdőlap',tools:'Eszközök',shop:'Bolt',dash:'Panel',wheel:'Kerék',prof:'Profil',lvl:'Szint',open:'Megnyitás',back:'Vissza',
   tips:['Szia, Lumi vagyok 👋 Minden nap veled vagyok.','Teljesítsd a feladataidat, gyűjts XP-t és lépj szintet ⭐','A szinted jobb felül látható. Koppints rá a haladásodért.','Lent megtalálod az app összes részét.'],
   daily:['DAILY · A napom','Bejelentkezés · szokások · prioritások'],special:['SPECIÁL · Smart Reminders','Emlékeztetők · ébresztők'],fasting:['FASTING · Időszakos böjt','Felfedezés · követés'],
   soon:'Hamarosan',slot:'Kitöltendő rész',slotTxt:'Ez a tartalom hamarosan érkezik.',
-  sub:{tools:'Eszközeid a mindennapi fejlődéshez.',shop:'THE Protocol doboz és PILLZ.',dash:'A haladásod egy pillantással.',wheel:'Az életed egyensúlya, területenként.',prof:'A szinted, a beállításaid.'},
+  sub:{tools:'Eszközeid a mindennapi fejlődéshez.',shop:'THE Protocol doboz.',dash:'A haladásod egy pillantással.',wheel:'Az életed egyensúlya, területenként.',prof:'A szinted, a beállításaid.'},
   level:'A szintem',xpNext:'XP a következő szintig',lang:'Nyelv',theme:'Téma',light:'Világos',dark:'Sötét',sys:'Auto',reset:'Adataim törlése',resetQ:'Mindent törölsz ezen az eszközön?',keep:'Megtartom',erase:'Törlés',erased:'Adatok törölve',settings:'Beállítások',close:'Bezárás',page:'Oldal'}
 };
 var LOC={fr:'fr-FR',en:'en-GB',hu:'hu-HU'},LNAME={fr:'Français',en:'English',hu:'Magyar'};
@@ -2042,7 +2042,7 @@ function check(){if(busy)return;var nw=[];BD.forEach(function(b){if(!G.b[b[0]]){
 var base=PROTO.addXP;
 function sheetOpen(){return document.getElementById('sheet').classList.contains('on')}
 function lvSheet(n){if(sheetOpen()){setTimeout(function(){lvSheet(n)},600);return}
- var got=RW.filter(function(r){return r[0]===n});
+ var got=RW.filter(function(r){return r[0]===n&&(r[2]!=='pillz'||(window.AGEAPI&&AGEAPI.get()==='adult'))});
  if(window.confetti)window.confetti();sheet(shx('')+'<div class="glv">'+lumi('celebrating')+'<h3>'+g('lvUp').replace('{n}',n)+'</h3><p>'+g('lvTxt')+'</p>'+(got.length?'<p style="color:var(--ink);font-weight:700">'+g('lvNew')+' '+got.map(function(r){return r[1]+' '+g('rw')[r[2]][0]}).join(', ')+'</p>':'')+'</div><button type="button" class="wbtn" data-a="close">'+g('cont')+'</button>')}
 function addRaw(n){var l0=lv();base(n);var l1=lv();if(l1>l0)setTimeout(function(){lvSheet(l1)},1200)}
 PROTO.addXP=function(n){G.days[dk()]=1;saveG();addRaw(n);setTimeout(check,400)};
@@ -2053,7 +2053,7 @@ function dashBlock(){var Q=quests(),done=qd(),st=streak(),C=['var(--sky)','var(-
   Q.map(function(q,i){var ok=done.indexOf(i)>=0,ty=g('types')[i];return '<div class="gq'+(ok?' ok':'')+'"><span class="e" style="background:'+C[i]+'">'+ty.split(' ')[0]+'</span><span><small>'+ty.replace(/^\S+\s/,'')+'</small>'+q+'</span><button type="button" data-a="gq" data-v="'+i+'"'+(ok?' disabled':'')+'>'+(ok?g('done'):g('doIt')+' · +15')+'</button></div>'}).join('')+
   '<p class="gbonus">'+(done.length>=3?g('bonusOk'):g('bonus'))+'</p></div>'}
 function rwBlock(){var l=lv(),R=g('rw');
- var h='<div class="gsub"><span>'+g('rwT')+'</span></div><div>'+RW.map(function(r){var un=l>=r[0];return '<div class="grw'+(un?'':' lock')+'"><span class="lv">'+(un?r[1]:'🔒')+'<small>'+r[0]+'</small></span><span>'+R[r[2]][0]+'<small>'+(un?(r[3]?R[r[2]][1]:g('codeSoon')):g('locked').replace('{n}',r[0])+' · '+R[r[2]][1])+'</small></span>'+(un&&r[3]?'<button type="button" class="'+(G.skin===r[3]?'on':'')+'" data-a="gskin" data-v="'+r[3]+'">'+(G.skin===r[3]?g('equipped'):g('equip'))+'</button>':'')+'</div>'}).join('')+'</div>';
+ var h='<div class="gsub"><span>'+g('rwT')+'</span></div><div>'+RW.filter(function(r){return r[2]!=='pillz'||(window.AGEAPI&&AGEAPI.get()==='adult')}).map(function(r){var un=l>=r[0];return '<div class="grw'+(un?'':' lock')+'"><span class="lv">'+(un?r[1]:'🔒')+'<small>'+r[0]+'</small></span><span>'+R[r[2]][0]+'<small>'+(un?(r[3]?R[r[2]][1]:g('codeSoon')):g('locked').replace('{n}',r[0])+' · '+R[r[2]][1])+'</small></span>'+(un&&r[3]?'<button type="button" class="'+(G.skin===r[3]?'on':'')+'" data-a="gskin" data-v="'+r[3]+'">'+(G.skin===r[3]?g('equipped'):g('equip'))+'</button>':'')+'</div>'}).join('')+'</div>';
  var nb=BD.filter(function(b){return G.b[b[0]]}).length;
  h+='<div class="gsub"><span>🏅 '+g('badT')+'</span><span>'+nb+'/'+BD.length+'</span></div><div class="gbad">'+BD.map(function(b){var ok=!!G.b[b[0]];return '<div class="'+(ok?'':'lock')+'"><b>'+b[1]+'</b><small>'+g('bad')[b[0]]+'</small></div>'}).join('')+'</div>';
  return h}
@@ -2203,9 +2203,9 @@ PAGES.shop=function(){var h='<h1 class="sh1">'+t('shop')+'</h1>';
  h+=tileS('sboutique','','👑','var(--pink)','#ff9fc8',s('boutique').replace('👑 ',''),s('boutS'),s('open'));
  h+='<div class="sec">'+s('products')+'</div>'+
   tileS('ssoon','box','🎁','var(--sun)','#ffd45e',s('box')[0],s('box')[1],s('see'))+
-  tileS('ssoon','pillz','💊','var(--pink)','#ff9fc8',s('pillz')[0],s('pillz')[1],s('disc'))+
+  ((window.AGEAPI&&AGEAPI.get()==='adult')?tileS('ssoon','pillz','💊','var(--pink)','#ff9fc8',s('pillz')[0],s('pillz')[1],s('disc')):'')+
   tileS('ssoon','cards','🃏','var(--sky)','#9cc8ff',s('cards')[0],s('cards')[1],s('disc'));
- var RWp=[[3,'🎁','-10 %',s('box')[0]],[5,'🛍️','-15 %','Shop'],[7,'💊','-20 % + PILLZ',s('pillz')[0]]];
+ var RWp=[[3,'🎁','-10 %',s('box')[0]],[5,'🛍️','-15 %','Shop'],[7,'💊','-20 % + PILLZ',s('pillz')[0]]].filter(function(r){return r[0]!==7||(window.AGEAPI&&AGEAPI.get()==='adult')});
  h+='<div class="card"><div class="dh"><b>'+s('codes')+'</b><small>'+S.xp+' XP</small></div>'+RWp.map(function(r){var un=lv()>=r[0];return '<div class="scode'+(un?'':' lock')+'"><span class="e">'+(un?r[1]:'🔒')+'</span><span>'+r[2]+' · '+r[3]+'<small>'+(un?s('unlocked'):((r[0]-1)*100)+' XP')+'</small></span></div>'}).join('')+'</div>';
  return h};
 function boutique(){var cs=curSkin();
@@ -9468,7 +9468,7 @@ window.V33={size:size,keys:keys};
 </script>
 <style id="lot2-css">
 /* Lot 2 · cycle 6 : iPhone ne zoome plus quand on touche un champ (texte ≥ 16 px sur iOS) */
-@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:max(16px,1em)!important}}
+
 .bk-card textarea{font-size:16px}
 /* zone tactile 44 px pour les petits liens texte */
 .lcnext{position:relative}.lcnext::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
@@ -9542,6 +9542,115 @@ if(window.ACT){ACT.x1plan=open;ACT.x1set=function(v){var p=String(v).split('|'),
 var mo=new MutationObserver(function(){paint()});function start(){var m=document.getElementById('main');if(m)mo.observe(m,{childList:true,subtree:true});paint()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 window.__X1={paint:paint,CUES:CUES};
+})();
+</script>
+<style id="v35-css">/* ===== v35 : Lumi du jour, niveaux d'affichage, ordinateur ===== */
+#lmday{display:flex;flex-direction:column;gap:10px}
+#lmday h2{margin:0;font:700 17px/1.25 var(--font);color:var(--ink)}
+#lmday p{margin:0;font:500 15px/1.4 var(--font);color:var(--soft)}#lmday p b{color:var(--ink);font-weight:700}
+.lmr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lmr.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lmr button,.lmb{min-height:48px;padding:6px 8px;border:2.5px solid var(--ol);border-radius:16px;background:var(--card);box-shadow:0 3px 0 var(--ol);color:var(--ink);font:600 14px/1.2 var(--font);overflow-wrap:anywhere}
+.lmr button:active,.lmb:active{transform:translateY(3px);box-shadow:none}
+.lmb{background:#FFDA43;color:#19163D;font-size:16px;font-weight:700}
+.lml{align-self:flex-start;min-height:44px;padding:0 2px;border:0;background:none;color:var(--soft);font:600 14px var(--font);text-decoration:underline;text-underline-offset:3px}
+#lmstat dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0}#lmstat dd{margin:0;font:700 24px var(--font);color:var(--ink)}#lmstat dt{font:500 13px/1.25 var(--font);color:var(--soft)}
+#lmstat>b{font:700 17px var(--font)}
+#lmmore{min-height:48px;border:2.5px dashed var(--ol);border-radius:18px;background:none;color:var(--ink);font:600 15px var(--font)}
+html.pdash.lvd:not(.lvall):not(.lyon) #main .view>*:not(.d2top):not(.dsep):not(.say):not(#lmday):not(.d2card):not(#pnext):not(#adbox):not(#lmmore){display:none!important}
+.lmm{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.lmm li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:2.5px solid var(--ol);border-radius:16px;background:var(--card);font:600 14px/1.3 var(--font);color:var(--ink)}.lmm span{flex:1}.lmm button{width:44px;height:44px;flex:none;border:0;background:none;color:var(--ink);font:700 18px var(--font)}
+@media (min-width:1000px){
+ #app{max-width:1080px!important}
+ #main .view{width:100%;max-width:560px;margin-inline:auto}
+ html.pdash:not(.lyon):not(.lvd) #main .view,html.pdash.lvall:not(.lyon) #main .view{display:block;max-width:1040px;columns:2;column-gap:24px}
+ html.pdash:not(.lyon):not(.lvd) #main .view>*,html.pdash.lvall:not(.lyon) #main .view>*{break-inside:avoid;margin:0 0 16px;width:100%;box-sizing:border-box}
+ html.pdash #main .view>.d2top,html.pdash #main .view>.dsep,html.pdash #main .view>.say{column-span:all}
+ #sheetin{max-width:560px!important;margin-inline:auto!important}
+}
+</style>
+<script id="v35-js">(function(){
+/* ===== New Test0 v35 : Lumi du jour · mémoire visible · niveaux d'affichage · ordinateur =====
+   Règles locales, sans IA et sans réseau. Rien n'est envoyé. Aucune récompense nouvelle : seules les actions déjà récompensées rapportent des XP. */
+function L(f,e,h){return S.lang==='en'?e:S.lang==='hu'?(h||e):f}
+var D=document,H=D.documentElement,K='protocol_mem_v1';
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function day(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+var M=rd(K);if(!M||typeof M!=='object'||Array.isArray(M))M={};if(!M.d||typeof M.d!=='object'||Array.isArray(M.d))M.d={};if(M.on===undefined)M.on=true;if(['d','p','m'].indexOf(M.lv)<0)M.lv='p';
+function save(){var k=Object.keys(M.d).sort();while(k.length>60)delete M.d[k.shift()];try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
+function T(){var k=day();return M.d[k]||(M.d[k]={})}
+function P(){return PROG.state()}
+function acts(){return (P().acts||[]).filter(function(a){return Array.isArray(a)&&a[1]})}
+function done(k){return (P().done||{})[k||day()]||[]}
+function eve(){var o=rd('protocol_dash_v1');return o&&o.eve?o.eve[day()]:undefined}
+
+/* ---------- ce que Lumi comprend ---------- */
+var OB={time:['⏳','Pas le temps','No time','Nem volt idő'],tired:['🥱','Fatigue','Tired','Fáradtság'],forgot:['💭','Oubli','Forgot','Elfelejtettem'],mood:['😶','Pas envie','Didn\'t feel like it','Nem volt kedvem']};
+/* moments « Quand… » déjà choisis dans la v34 (protocol_ifthen_v1) : on les relit, on n'en crée pas d'autres */
+function cueOf(a){try{var c=((rd('protocol_ifthen_v1')||{}).c||{})[(a[0]||'')+' '+(a[1]||'')],l=window.__X1.CUES;for(var i=0;i<l.length;i++)if(l[i][0]===c)return L(l[i][2][0],l[i][2][1],l[i][2][2])}catch(e){}return ''}
+function nm(o){return L(o[1],o[2],o[3])}
+function hard(){var c={},b=null;for(var i=1;i<=14;i++){var x=(M.d[day(i)]||{}).ob;if(OB[x]){c[x]=(c[x]||0)+1;if(c[x]>=3&&(!b||c[x]>c[b]))b=x}}return b}
+function away(){var h=Object.keys(P().done||{}).filter(function(k){return P().done[k].length}).concat(Object.keys(M.d).filter(function(k){return M.d[k].en!==undefined})).filter(function(k){return k<day()}).sort();if(!h.length)return 0;return Math.round((new Date(day()+'T12:00')-new Date(h[h.length-1]+'T12:00'))/864e5)-1}
+/* énergie basse : l'action la plus facile pour toi. Haute : celle que tu fais le moins. */
+function pick(en){var A=acts(),dn=done(),n=A.map(function(_,i){var c=0;for(var d=1;d<=14;d++)if(done(day(d)).indexOf(i)>=0)c++;return c}),l=A.map(function(_,i){return i}).filter(function(i){return dn.indexOf(i)<0});if(!l.length)return -1;if(en===1)return l[0];return l.sort(function(a,b){return (en===0?n[b]-n[a]:n[a]-n[b])||a-b})[0]}
+function tip(h){return {time:L('Le temps te manque souvent. Aujourd\'hui, 2 minutes suffisent.','Time is often short. Today, 2 minutes is enough.','Gyakran kevés az idő. Ma 2 perc is elég.'),tired:L('La fatigue revient souvent. Essaie plutôt avant midi.','You\'re often tired in the evening. Try before noon.','Este gyakran fáradt vagy. Próbáld délelőtt.'),forgot:L('Accroche-la à un moment fixe, tu y penseras mieux.','Tie it to a fixed moment, it\'s easier to remember.','Kösd egy állandó pillanathoz.'),mood:L('Cette action ne te tente plus ? Tu peux la changer.','Not feeling this action? You can change it.','Már nincs kedved hozzá? Lecserélheted.')}[h]||''}
+
+/* ---------- la carte du jour ---------- */
+function row(a,o,two){return '<div class="lmr'+(two?' two':'')+'">'+Object.keys(o).map(function(k){return '<button type="button" data-a="'+a+'" data-v="'+k+'">'+o[k][0]+' '+nm(o[k])+'</button>'}).join('')+'</div>'}
+function card(){
+ if(!M.on||!P().onb||!acts().length)return '';
+ var t=M.d[day()]||{},A=acts(),dn=done().filter(function(i){return i<A.length}),hr=new Date().getHours(),past=Object.keys(P().done||{}).some(function(k){return P().done[k].length});
+ if(!past)return ''; /* premier jour : une seule chose à faire, les 3 anneaux */
+ if(t.skip)return '';
+ var h='';
+ if(hr>=17||hr<4){
+  if(eve()===undefined)h='<h2>🌙 '+L('Ta journée ?','Your day?','Milyen napod volt?')+'</h2><div class="lmr"><button type="button" data-a="lmeve" data-v="0">😵 '+L('Dure','Hard','Nehéz')+'</button><button type="button" data-a="lmeve" data-v="1">😐 '+L('Moyenne','Okay','Közepes')+'</button><button type="button" data-a="lmeve" data-v="2">😌 '+L('Bonne','Good','Jó')+'</button></div>';
+  else if(dn.length<A.length&&t.ob===undefined)h='<h2>'+L('Qu\'est-ce qui a gêné ?','What got in the way?','Mi akadályozott?')+'</h2>'+row('lmob',OB,true)+'<button type="button" class="lml" data-a="lmob" data-v="none">'+L('Rien de spécial','Nothing special','Semmi különös')+'</button>';
+  else h='<h2>'+(dn.length?L('Bien joué pour aujourd\'hui.','Well done today.','Szép munka mára.'):L('Demain est un autre jour.','Tomorrow is another day.','Holnap új nap.'))+'</h2><p>'+L('C\'est tout pour ce soir. Tu peux fermer l\'app.','That\'s all for tonight. You can close the app.','Ennyi mára. Bezárhatod az appot.')+'</p>';
+ }else if(dn.length>=A.length)h='<h2>'+L('Tes 3 actions sont faites.','Your 3 actions are done.','Kész a 3 lépésed.')+'</h2><p>'+L('Profite de ta journée.','Enjoy your day.','Élvezd a napod.')+'</p>';
+ else if(t.en===undefined){var g=away();h=(g>=3?'<p><b>'+L('Contente de te revoir.','Good to see you again.','Örülök, hogy itt vagy.')+'</b> '+L('Rien n\'est perdu.','Nothing is lost.','Semmi sem veszett el.')+'</p>':'')+'<h2>'+L('Ton énergie, là ?','Your energy right now?','Mennyi energiád van most?')+'</h2><div class="lmr"><button type="button" data-a="lmen" data-v="0">🪫 '+L('Basse','Low','Kevés')+'</button><button type="button" data-a="lmen" data-v="1">🔋 '+L('Moyenne','Medium','Közepes')+'</button><button type="button" data-a="lmen" data-v="2">⚡ '+L('Haute','High','Sok')+'</button></div>'}
+ else{var i=t.act;if(!(i>=0&&i<A.length)||dn.indexOf(i)>=0)i=pick(t.en);var a=A[i],nmA=esc(a[0]+' '+a[1]),hd=hard();
+  h='<h2>'+(cueOf(a)?cueOf(a)+', ':'')+nmA+'</h2><p>'+(hd?tip(hd):t.en===0?L('Juste le début : 2 minutes, ça compte.','Just start: 2 minutes counts.','Csak kezdd el: 2 perc is számít.'):t.en===2?L('Tu as de l\'élan, c\'est le bon jour pour celle-ci.','You\'ve got momentum, good day for this one.','Van lendületed, ma jó nap erre.'):L('Une seule chose à la fois.','One thing at a time.','Egyszerre csak egy dolog.'))+'</p>'
+   +'<button type="button" class="lmb" data-a="lmdo" data-v="'+i+'">'+L('C\'est fait','Done','Kész')+'</button>'+(hd==='mood'?'<button type="button" class="lml" data-a="d2rings">'+L('Changer mes actions','Change my actions','Lépéseim cseréje')+'</button>':'')}
+ return '<div class="card" id="lmday" role="group" aria-label="'+L('Lumi du jour','Lumi today','Lumi ma')+'">'+h+(hr>=4&&hr<17&&dn.length<A.length?'<button type="button" class="lml" data-a="lmskip">'+L('Pas aujourd\'hui','Not today','Ma nem')+'</button>':'')+'</div>'}
+ACT.lmen=function(v){var t=T();t.en=+v;t.act=pick(+v);save();render()};
+ACT.lmob=function(v){T().ob=OB[v]?v:'none';save();render()};
+ACT.lmskip=function(){T().skip=1;save();render()};
+ACT.lmeve=function(v){try{ACT.deveok(v)}catch(e){}render()};
+var xs=ACT.x1set;if(xs)ACT.x1set=function(){var r=xs.apply(this,arguments);try{put()}catch(e){}return r};
+ACT.lmdo=function(v){if(done().indexOf(+v)<0)ACT.pact(v);render()};
+
+/* ---------- statistiques (niveau Maîtriser) : uniquement des données notées ---------- */
+function stat(){var a7=0,n30=0,s=0,c=0;for(var i=0;i<30;i++){var n=done(day(i)).length,e=(M.d[day(i)]||{}).en;if(n){if(i<7)a7++;n30+=n}if(e!==undefined){s+=e+1;c++}}
+ return '<div class="card" id="lmstat"><b>'+L('Mes chiffres','My numbers','Számaim')+'</b><dl><div><dd>'+a7+'/7</dd><dt>'+L('jours actifs','active days','aktív nap')+'</dt></div><div><dd>'+n30+'</dd><dt>'+L('actions en 30 jours','actions in 30 days','lépés 30 nap alatt')+'</dt></div><div><dd>'+(c?(s/c).toFixed(1)+'/3':'–')+'</dd><dt>'+L('énergie moyenne','average energy','átlagos energia')+'</dt></div></dl></div>'}
+
+/* ---------- pose sur l'accueil ---------- */
+function put(){var v=D.querySelector('#main .view'),home=S.tab==='dashb'&&!S.sub;H.classList.toggle('pdash',!!home);H.classList.toggle('lvd',M.lv==='d');['lmday','lmstat','lmmore'].forEach(function(i){var e=D.getElementById(i);if(e)e.remove()});if(!home||!v||H.classList.contains('lyon'))return;
+ var a=v.querySelector(':scope>.d2card'),y=v.querySelector(':scope>.say');if(!a)return;var c=card();if(c)(y||a).insertAdjacentHTML(y?'afterend':'beforebegin',c);
+ if(M.lv==='m')a.insertAdjacentHTML('afterend',stat());
+ if(M.lv==='d')v.insertAdjacentHTML('beforeend','<button type="button" id="lmmore" data-a="lmmore" aria-expanded="'+H.classList.contains('lvall')+'">'+(H.classList.contains('lvall')?L('Voir moins','Show less','Kevesebb'):L('Tout voir','Show all','Összes'))+'</button>')}
+var r0=window.render;window.render=function(){var r=r0.apply(this,arguments);try{put()}catch(e){console.warn('v35',e)}return r};
+ACT.lmmore=function(){H.classList.toggle('lvall');put()};
+
+/* ---------- réglages : affichage et mémoire ---------- */
+var LV={d:['🌱','Découvrir','Discover','Felfedezés'],p:['🎮','Jouer','Play','Játék'],m:['🔭','Maîtriser','Master','Mester']};
+ACT.lmlv=function(v){if(!LV[v])return;M.lv=v;H.classList.remove('lvall');save();render();ACT.aset()};
+ACT.lmon=function(){M.on=!M.on;save();render();ACT.lmmem()};
+var as0=ACT.aset;ACT.aset=function(){as0.apply(this,arguments);var a=D.querySelector('#sheetin .aset');if(!a||a.querySelector('#v35lv'))return;
+ var x=D.createElement('div');x.className='asec';x.id='v35lv';x.innerHTML='<h3>👁️ '+L('Mon affichage','My view','Nézetem')+'</h3><div class="aseg">'+Object.keys(LV).map(function(k){return '<button type="button" data-a="lmlv" data-v="'+k+'" aria-pressed="'+(M.lv===k)+'" class="'+(M.lv===k?'on':'')+'">'+LV[k][0]+' '+nm(LV[k])+'</button>'}).join('')+'</div><small>'+{d:L('L\'essentiel seulement.','Only the essentials.','Csak a lényeg.'),p:L('Tout ce que tu as débloqué.','Everything you\'ve unlocked.','Minden, amit feloldottál.'),m:L('Tout, avec tes chiffres.','Everything, with your numbers.','Minden, a számaiddal.')}[M.lv]+'</small><button type="button" class="arow" data-a="lmmem"><span>🧠 '+L('Ce que Lumi retient','What Lumi remembers','Mire emlékszik Lumi')+'</span><em>›</em></button>';
+ var t=a.querySelector('#v33txt');if(t)t.after(x);else a.appendChild(x)};
+ACT.lmmem=function(){var EN=[L('énergie basse','low energy','kevés energia'),L('énergie moyenne','medium energy','közepes energia'),L('énergie haute','high energy','sok energia')];
+ var li=Object.keys(M.d).sort().reverse().map(function(k){var x=M.d[k],p=[];if(EN[x.en])p.push(EN[x.en]);if(OB[x.ob])p.push(nm(OB[x.ob]).toLowerCase());if(!p.length)return '';var dd=new Date(k+'T12:00').toLocaleDateString(LOC[S.lang],{day:'numeric',month:'short'});return '<li><span><b>'+dd+'</b> : '+p.join(', ')+'</span><button type="button" data-a="lmdel" data-v="'+k+'" aria-label="'+L('Oublier le ','Forget ','Elfelejteni: ')+dd+'">✕</button></li>'}).join('');
+ sheet(shx('🧠 '+L('Ce que Lumi retient','What Lumi remembers','Mire emlékszik Lumi'))+'<div class="v33sec"><p>'+L('Lumi garde 60 jours, sur ce téléphone seulement, pour choisir ton action. Ce n\'est pas une IA.','Lumi keeps 60 days, on this phone only, to pick your action. This is not AI.','Lumi 60 napot őriz, csak ezen a telefonon. Ez nem MI.')+'</p></div><div class="aseg" style="grid-template-columns:1fr 1fr;margin:12px 0"><button type="button" data-a="lmon" aria-pressed="'+M.on+'" class="'+(M.on?'on':'')+'">'+(M.on?L('Lumi conseille : oui','Lumi suggests: on','Lumi tanácsol: igen'):L('Lumi conseille : non','Lumi suggests: off','Lumi tanácsol: nem'))+'</button><button type="button" data-a="lmdel" data-v="all"'+(li?'':' disabled')+'>'+L('Tout oublier','Forget all','Mindent elfelejt')+'</button></div>'+(li?'<ul class="lmm">'+li+'</ul>':'<div class="v33sec"><p>'+L('Rien pour l\'instant.','Nothing yet.','Még semmi.')+'</p></div>'))};
+ACT.lmdel=function(v){if(v==='all')M.d={};else delete M.d[v];save();render();ACT.lmmem()};
+
+/* ---------- « Agencer » se termine quand on change de page : sinon cocher une action ne comptait plus, sans rien dire ---------- */
+['tab','sub','back'].forEach(function(k){var o=ACT[k];if(!o)return;ACT[k]=function(v){try{if(window.LAYOUTAPI&&LAYOUTAPI.on()&&(k==='back'||v!==(S.sub||S.tab))){var p=[S.tab,S.sub];ACT.lyoff();S.tab=p[0];S.sub=p[1]}}catch(e){}return o.apply(this,arguments)}});
+/* l'âge change : l'écran suit tout de suite */
+var ag0=ACT.agset;if(ag0)ACT.agset=function(){var r=ag0.apply(this,arguments);try{render()}catch(e){}return r};
+
+/* ---------- ordinateur : touches 1 à 5 ---------- */
+D.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey||!/^[1-5]$/.test(e.key)||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName)||D.getElementById('sheet').classList.contains('on')||D.getElementById('wlc')||D.getElementById('onb'))return;var b=[].filter.call(D.querySelectorAll('#bnav button'),function(x){return x.offsetWidth})[+e.key-1];if(b&&!b.disabled)b.click()});
+put();window.V35=window.V34={mem:function(){return M},card:card,away:away,hard:hard};
 })();
 </script>
 </body></html>

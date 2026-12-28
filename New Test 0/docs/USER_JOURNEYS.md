@@ -16,3 +16,9 @@
 | Désactiver les notifications | ~ | Rappels internes ; pas de vraies notifications (R5) |
 | Export / suppression | ✓ | v33 : export fichier, import vérifié, effacement complet |
 | Hors connexion | ~ | Labo : appels externes coupés, 0 erreur ; vrai mode avion à tester sur iPhone |
+
+## Ajouts v35
+- **Matin :** ouvrir → énergie (1 toucher) → une action et son moment → fait.
+- **Soir :** journée en un mot → ce qui a gêné (facultatif) → « Tu peux fermer l'app ».
+- **Retour après 3 jours ou plus :** « Contente de te revoir. Rien n'est perdu. » → une action.
+- **Trop chargé :** Découvrir → le reste derrière un bouton.

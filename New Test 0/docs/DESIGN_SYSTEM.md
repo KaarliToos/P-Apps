@@ -14,3 +14,7 @@
 - **Lien d'action secondaire** dans une carte : bouton pointillé pleine largeur (`.x1plan`), jamais au-dessus d'un autre bouton.
 - **Zones tactiles agrandies** (`::after` inset −7 px) : le bouton doit être `position:relative`, sinon la zone s'étale sur le parent.
 - **Badge SIMULATION** violet #7C59D1 quand l'app tourne dans le studio.
+
+## Ajouts v35
+- **Carte Lumi du jour** : une question, 3 réponses de même taille, un seul bouton jaune. Se replie en une ligne une fois faite.
+- **Ordinateur ≥ 1 000 px** : 2 colonnes, une seule en mode Découvrir.

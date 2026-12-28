@@ -2,7 +2,7 @@
 Deux conversations ont travaillé en même temps. Cette version part du « Lot 1 » déjà en ligne (branche `dev/v100-lot1`, cycles 1 à 5 : Fredoka, icône, stockage protégé, carte « Mes données », zones tactiles) et le garde.
 | # | Problème constaté | Solution retenue | Vérifié |
 |---|---|---|---|
-| 1 | Fredoka déclarée mais jamais chargée : police système affichée | Police intégrée (reprise du Lot 1) ; appel à Google Fonts retiré | Oui |
+| 1 | Fredoka venait de Google : absente hors connexion, et un appel à Google à chaque ouverture | Police intégrée (reprise du Lot 1), lien Google retiré | Oui |
 | 2 | « Effacer mes données » laissait la plupart des données (âge, habitudes, progression…) | Tout est supprimé, photos comprises, avec « Exporter d'abord » | Oui |
 | 3 | Sauvegarde impossible = perte silencieuse | Message visible et bouton Exporter | Oui |
 | 4 | Import mal contrôlé, et il mélangeait anciennes et nouvelles données | Contrôle avant écriture, remplacement complet, retour arrière | Oui |

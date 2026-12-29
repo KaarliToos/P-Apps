@@ -20,3 +20,12 @@
 | 12 | Safari peut effacer les données d'un site peu visité | Guide « écran d'accueil », version web | affichage non testé sur iPhone |
 | 13 | Ordinateur : colonne étroite de téléphone | Menu à gauche, deux colonnes, Alt+1 à 4 | 144 écrans |
 | 14 | Les chiffres peuvent stresser | Phrase sur le ressenti, détails et export en Expert | lot2.py |
+
+## Lot 3, 29/12/2026 (demande du fondateur)
+| Cycle | Problème | Choix | Preuve |
+|---|---|---|---|
+| 15 | L'app s'ouvrait en mode nuit | Clair par défaut, nuit au choix | lot3.py |
+| 16 | Carte, poussière, bestiaire, quêtes, lanterne : personne ne comprend | Retirés. Niveaux, récompenses utiles (histoires, sons), semaine, 10 badges | lot3.py |
+| 17 | Longue liste de nuits | Calendrier du mois, un visage par nuit (idée de Daylio) | lot3.py |
+
+Bug trouvé par le simulateur (graine 3148) et corrigé : « Corriger ma nuit » sur une page ouverte depuis la veille.

@@ -14,9 +14,8 @@ Lire d'abord docs/PROJECT_STATE.md.
 
 ## Validation
 Il n'y a ni lint, ni types, ni build. Tests dans tests/ (Python, Playwright, Chrome). Ils attendent sleep.html, axe-core et la police Fredoka dans le dossier courant.
-- audit.py sleep.html, ecrans.py, 31jours.py, lot1.py, lot2.py : après chaque lot.
+- audit.py sleep.html, ecrans.py, 31jours.py, lot1.py, lot2.py, lot3.py : après chaque lot.
 - parcours.py sleep.html GRAINE NOMBRE : 200 après un petit changement, 1000 avant une livraison.
-- economie.py sleep.html sortie.json : si les gains changent.
 
 ## Commandes de conversation
 AUDIT, RESEARCH, EVOLVE, DESIGN, MOBILE, WEB, GAME, LUMI, SIMULATE, TEST, CRITIC, FOUNDER, RELEASE, CONTINUE.

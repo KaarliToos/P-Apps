@@ -20,3 +20,6 @@ Simulé : voix, écran qui reste allumé. Non vérifié : guide d'installation s
 2. Écouter une histoire, écran allumé puis verrouillé.
 3. Changer la taille du texte dans les réglages iPhone.
 4. Parcourir l'accueil avec VoiceOver.
+
+## Lot 3, 29/12/2026
+400 parcours (graines 3101 à 3500), 0 erreur après correction. 144 écrans sans débordement. lot1 16 sur 16, lot2 9 sur 9, lot3 12 sur 12.

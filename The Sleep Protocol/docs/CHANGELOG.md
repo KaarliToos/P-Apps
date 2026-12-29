@@ -1,4 +1,7 @@
 # Versions
+## Test 3, lot 3 (29/12/2026)
+- Départ en clair. Jeu simplifié : niveaux, récompenses, semaine, badges. Calendrier des nuits.
+
 ## Test 3, lot 2 (28/12/2026)
 - Chaque nuit notée rapporte pareil. Bestiaire à compléter sans mauvaise nuit.
 - Affichage Simple, Jeu ou Expert.

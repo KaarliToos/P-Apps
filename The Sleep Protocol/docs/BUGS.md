@@ -11,7 +11,5 @@
 - Code inutilisé retiré.
 
 ## Ouverts
-- La poussière de rêve ne sert à rien d'autre qu'avancer sur la carte.
-- Les anciennes nuits ajoutées à la main ne donnent pas de créature au bestiaire.
 - Après le jour 31, pas de suite.
 - Aucune synchronisation entre la version Claude et la version web.

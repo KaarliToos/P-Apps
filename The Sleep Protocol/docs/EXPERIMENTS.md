@@ -12,3 +12,5 @@
 
 - Abandon si : un profil ne peut plus finir la carte. Ce n'est pas arrivé.
 - Limite : simulation. Ne dit rien de l'envie de vrais joueurs.
+
+E1 est clos : la poussière et les créatures ont été retirées au lot 3.
